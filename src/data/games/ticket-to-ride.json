@@ -127,6 +127,16 @@
           "note": "3장 받아 2장 이상 남깁니다"
         }
       ]
+    },
+    {
+      "src": "/images/games/ticket-to-ride/photo.webp",
+      "alt": "티켓 투 라이드 유럽판 실제 사진. 유럽 지도 게임판 위 노선 몇 곳에 기차가 놓였고, 오른쪽에 공개 카드, 앞쪽에 파란 기차 무더기",
+      "width": 1200,
+      "height": 800,
+      "caption": "실제 사진(유럽판이라 지도가 이 페이지의 클래식판과 다릅니다): 시작 직후 모습. 아직 노선 몇 개에만 기차가 놓였습니다.",
+      "credit": "사진: JIP · CC BY-SA 4.0 · Wikimedia Commons (일부를 잘라 씀, 같은 라이선스)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ticket_to_Ride_Europe_starting.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   ],
   "scoring": {

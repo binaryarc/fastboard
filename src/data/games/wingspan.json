@@ -128,6 +128,16 @@
           "label": "시작 플레이어 토큰"
         }
       ]
+    },
+    {
+      "src": "/images/games/wingspan/photo.webp",
+      "alt": "윙스팬 실제 사진. 하늘색 새 카드 트레이에 새 카드 3장이 꽂혀 있고, 왼쪽에 라운드 목표판, 오른쪽에 알과 먹이 토큰",
+      "width": 1200,
+      "height": 800,
+      "caption": "실제 사진: 세팅 직후의 공용 공간. 새 카드 트레이에 카드 3장, 옆에 라운드 목표판과 먹이·알 공급처가 있습니다.",
+      "credit": "사진: Pongrácz Zsolt · CC BY-SA 3.0 · Wikimedia Commons (일부를 잘라 씀, 같은 라이선스)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cards_in_Wingspan_board_game.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
     }
   ],
   "scoring": {

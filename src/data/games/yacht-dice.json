@@ -70,6 +70,15 @@
           "note": "컵이나 트레이 중 편한 것을 씁니다"
         }
       ]
+    },
+    {
+      "src": "/images/games/yacht-dice/photo.webp",
+      "alt": "요트 다이스류 게임 실제 사진. 나무 탁자 위 빈 점수표에 흰 주사위 5개",
+      "width": 1200,
+      "height": 800,
+      "caption": "실제 사진: 시작 전 모습. 빈 점수표와 주사위 5개만 있으면 됩니다.",
+      "credit": "사진: Troica · 퍼블릭 도메인 · Wikimedia Commons (일부를 잘라 씀)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yathzee.jpg"
     }
   ],
   "scoring": {

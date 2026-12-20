@@ -81,6 +81,16 @@
           "label": "손패 10장"
         }
       ]
+    },
+    {
+      "src": "/images/games/six-nimmt/photo.webp",
+      "alt": "젝스님트 실제 플레이 사진. 유리 탁자 위에 카드 4줄이 왼쪽에서 오른쪽으로 놓여 있다",
+      "width": 1200,
+      "height": 800,
+      "caption": "실제 사진: 진행 중 모습. 4줄에 카드가 오름차순으로 이어집니다.",
+      "credit": "사진: JIP · CC BY-SA 4.0 · Wikimedia Commons (일부를 잘라 씀, 같은 라이선스)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sechs_nimmt!.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   ],
   "scoring": {

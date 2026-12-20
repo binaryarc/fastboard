@@ -131,6 +131,16 @@
           "note": "응원(+1)·야유(-1) 양면"
         }
       ]
+    },
+    {
+      "src": "/images/games/camel-up/photo.webp",
+      "alt": "카멜 업 2판 실제 플레이 사진. 사막 트랙 위에 여러 색 낙타가 한 칸에 높이 쌓여 있고, 뒤쪽에 피라미드와 주사위, 오른쪽에 베팅 타일",
+      "width": 1200,
+      "height": 800,
+      "caption": "실제 사진(2판): 경주 중 모습. 같은 칸에 낙타가 쌓여 있고, 트랙 가운데 피라미드에서 주사위가 나옵니다.",
+      "credit": "사진: Tsmyther · CC BY-SA 4.0 · Wikimedia Commons (일부를 잘라 씀, 같은 라이선스)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Camel_Up_Second_Edition.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   ],
   "scoring": {
