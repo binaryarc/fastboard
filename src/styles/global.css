@@ -354,6 +354,55 @@ body[data-theme='home'] .site-footer { background: rgb(0 0 0 / 0.4); }
 body[data-theme='decrypto'] .site-footer { background: rgb(0 0 0 / 0.35); }
 [data-theme='decrypto'] .breadcrumb a, [data-theme='decrypto'] figcaption a { color: #cfd3da; }
 
+/* ── 추가 게임 테마(2026-12-21) ─────────────────── */
+/* 위쪽에 장면이 몰린 배경은 제목이 겹치므로 위쪽 색막을 진하게 덮는다 */
+:root { --tint-top-strong: linear-gradient(rgb(255 250 238 / 0.62), rgb(255 250 238 / 0.45) 22%, rgb(255 248 232 / 0.35) 45%, rgb(255 248 232 / 0.4)); }
+/* 스컬킹: 달밤의 해적선, 남색 막대, 금빛 포인트, 어두운 바다 */
+[data-theme='skull-king'] {
+  --bar: #0f1a2b; --bar-accent: #e0b04a; --felt: #a3283a;
+  --ink: #edf0f5; --muted: #a9b3c2; --line: #33405a; --surface: #1c2840; --bg: #16213a;
+  --theme-base: #0b1220;
+  --theme-img: url('/images/games/skull-king/bg.webp');
+  --theme-tint: linear-gradient(rgb(6 10 20 / 0.1), rgb(6 10 20 / 0.4));
+}
+body[data-theme='skull-king'] .site-footer { background: rgb(0 0 0 / 0.35); }
+[data-theme='skull-king'] .breadcrumb a, [data-theme='skull-king'] figcaption a { color: #d4dbe6; }
+/* 요트 다이스: 햇살 비치는 항구와 요트, 바다색 막대 */
+[data-theme='yacht-dice'] {
+  --bar: #0e6aa8; --bar-accent: #ffd166; --felt: #0a8fbf;
+  --theme-base: #e3f1fa;
+  --theme-img: url('/images/games/yacht-dice/bg.webp');
+  --theme-tint: var(--tint-top-strong);
+}
+/* 루미큐브: 나무 탁자 위 숫자 타일, 청록 막대, 주황 포인트 */
+[data-theme='rummikub'] {
+  --bar: #12746b; --bar-accent: #ffcf6b; --felt: #d0612f;
+  --theme-base: #f6e2cb;
+  --theme-img: url('/images/games/rummikub/bg.webp');
+  --theme-tint: var(--tint-top-strong);
+}
+/* 젝스님트: 소가 있는 초원, 자홍 막대 */
+[data-theme='six-nimmt'] {
+  --bar: #a8295e; --bar-accent: #ffd36e; --felt: #c2185b;
+  --theme-base: #eef4dc;
+  --theme-img: url('/images/games/six-nimmt/bg.webp');
+  --theme-tint: var(--tint-top-strong);
+}
+/* 윙스팬: 수채화 숲과 새, 세이지 녹색 막대 */
+[data-theme='wingspan'] {
+  --bar: #3f6b4a; --bar-accent: #f2d27a; --felt: #5b8a3c;
+  --theme-base: #eef1e2;
+  --theme-img: url('/images/games/wingspan/bg.webp');
+  --theme-tint: var(--tint-top-strong);
+}
+/* 티켓 투 라이드: 고가교를 건너는 증기기관차, 버건디 막대, 황동 포인트 */
+[data-theme='ticket-to-ride'] {
+  --bar: #6e1f2b; --bar-accent: #e8c27a; --felt: #8a2f2f;
+  --theme-base: #f1e6cf;
+  --theme-img: url('/images/games/ticket-to-ride/bg.webp');
+  --theme-tint: var(--tint-top-strong);
+}
+
 /* ── 스컬킹 점수표 ───────────────────────────────── */
 .sk-round-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
 .sk-round-head .pad-sub { margin: 0; }
