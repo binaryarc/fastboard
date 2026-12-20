@@ -2,6 +2,7 @@
 // 게임 가이드: 세팅 → 진행 → 점수 계산 순서. 검색 키워드 "<게임명> 세팅/룰/점수 계산"을 겨냥한다.
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
+import SetupFigure from '../../../components/SetupFigure.astro';
 
 export async function getStaticPaths() {
   const games = await getCollection('games');
@@ -44,11 +45,8 @@ const jsonLd = {
     {
       g.images.length > 0 && (
         <div class="gallery">
-          {g.images.map((img) => (
-            <figure>
-              <img src={img.src} alt={img.alt} loading="lazy" decoding="async" />
-              <figcaption>{img.credit}</figcaption>
-            </figure>
+          {g.images.map((img, i) => (
+            <SetupFigure img={img} eager={i === 0} />
           ))}
         </div>
       )

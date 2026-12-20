@@ -3,7 +3,26 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const category = z.object({ id: z.string(), label: z.string(), hint: z.string().optional() });
+const category = z.object({
+  id: z.string(),
+  label: z.string(),
+  hint: z.string().optional(),
+  // 기록지 행 색 띠. #rrggbb만 허용(인라인 style에 들어가므로 임의 문자열 금지)
+  color: z
+    .string()
+    .regex(/^#[0-9a-fA-F]{6}$/)
+    .optional(),
+});
+
+// 세팅 이미지 위 동그라미 표시. 좌표·반지름은 원본 이미지 픽셀 기준(width·height와 같은 좌표계)
+const marker = z.object({
+  x: z.number(),
+  y: z.number(),
+  rx: z.number().positive(),
+  ry: z.number().positive(),
+  label: z.string(),
+  note: z.string().optional(),
+});
 
 const games = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/data/games' }),
@@ -19,7 +38,20 @@ const games = defineCollection({
     flow: z.array(z.string()).min(1),
     scoringNotes: z.array(z.string()).default([]),
     images: z
-      .array(z.object({ src: z.string(), alt: z.string(), credit: z.string() }))
+      .array(
+        z.object({
+          src: z.string(),
+          alt: z.string(),
+          width: z.number().int().positive(),
+          height: z.number().int().positive(),
+          caption: z.string().optional(),
+          credit: z.string(),
+          // 외부 자료는 원본 페이지·라이선스 링크를 반드시 남긴다(docs/CONTENT_GUIDE.md)
+          sourceUrl: z.string().url().optional(),
+          licenseUrl: z.string().url().optional(),
+          markers: z.array(marker).default([]),
+        }),
+      )
       .default([]),
     scoring: z.discriminatedUnion('type', [
       z.object({

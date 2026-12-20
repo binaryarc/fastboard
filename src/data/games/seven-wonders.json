@@ -1,8 +1,14 @@
 {
   "name": "세븐 원더스",
   "nameEn": "7 Wonders",
-  "aliases": ["7원더스", "세븐원더스"],
-  "players": { "min": 3, "max": 7 },
+  "aliases": [
+    "7원더스",
+    "세븐원더스"
+  ],
+  "players": {
+    "min": 3,
+    "max": 7
+  },
   "playMinutes": 30,
   "age": 10,
   "summary": "세 시대에 걸쳐 카드를 고르고 옆 사람에게 넘기며 문명을 키우는 드래프팅 게임. 7가지 항목 점수를 종이 없이 바로 합산하세요.",
@@ -27,17 +33,133 @@
     "과학은 같은 기호 개수의 제곱을 기호별로 더하고, 서로 다른 기호 3종 한 세트마다 7점을 더합니다.",
     "동점이면 금화가 많은 사람이 이깁니다."
   ],
-  "images": [],
+  "images": [
+    {
+      "src": "/images/games/seven-wonders/setup-3p.webp",
+      "alt": "3인 세팅 예시. 가운데에 I·II·III시대 카드 덱과 금화 더미, 빨간 군사 토큰이 있고, 세 자리마다 불가사의 보드와 금화 3개, 손패 7장이 놓여 있다",
+      "width": 1200,
+      "height": 800,
+      "caption": "3인 기준 세팅 예시입니다. 동그라미 번호는 아래 목록의 번호와 같습니다.",
+      "credit": "그림: fastboard 자체 제작 예시 (실제 구성물과 그림·색이 다릅니다)",
+      "markers": [
+        {
+          "x": 483,
+          "y": 672,
+          "rx": 188,
+          "ry": 82,
+          "label": "불가사의 보드",
+          "note": "각자 1장. A면·B면 중 하나를 정합니다"
+        },
+        {
+          "x": 490,
+          "y": 564,
+          "rx": 82,
+          "ry": 31,
+          "label": "시작 금화 3개",
+          "note": "각자 보드 옆에 둡니다"
+        },
+        {
+          "x": 770,
+          "y": 660,
+          "rx": 129,
+          "ry": 102,
+          "label": "손패 7장",
+          "note": "I시대 덱을 섞어 각자 7장씩"
+        },
+        {
+          "x": 314,
+          "y": 397,
+          "rx": 64,
+          "ry": 92,
+          "label": "I시대 덱",
+          "note": "인원에 맞는 카드만 남깁니다"
+        },
+        {
+          "x": 440,
+          "y": 397,
+          "rx": 64,
+          "ry": 92,
+          "label": "II시대 덱"
+        },
+        {
+          "x": 564,
+          "y": 397,
+          "rx": 64,
+          "ry": 92,
+          "label": "III시대 덱",
+          "note": "길드 카드를 '인원 수 + 2'장 섞어 넣습니다"
+        },
+        {
+          "x": 727,
+          "y": 395,
+          "rx": 95,
+          "ry": 77,
+          "label": "금화 은행",
+          "note": "모두가 함께 쓰는 금화"
+        },
+        {
+          "x": 887,
+          "y": 391,
+          "rx": 59,
+          "ry": 51,
+          "label": "군사 토큰",
+          "note": "시대가 끝날 때 전투 결과로 받습니다"
+        }
+      ]
+    },
+    {
+      "src": "/images/games/seven-wonders/play-photo.webp",
+      "alt": "바닥에 펼쳐 놓고 진행 중인 세븐 원더스. 각자 앞에 불가사의 보드와 지은 건물 카드가 색깔별로 놓여 있다",
+      "width": 1200,
+      "height": 800,
+      "caption": "실제 플레이 장면 (게임 중반)",
+      "credit": "사진: Marcin Wichary · CC BY 2.0 · Wikimedia Commons (크기 조정)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:7_Wonders_game.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  ],
   "scoring": {
     "type": "categories",
     "categories": [
-      { "id": "military", "label": "군사", "hint": "승리·패배 토큰 합계" },
-      { "id": "coins", "label": "금화", "hint": "금화 3개당 1점" },
-      { "id": "wonder", "label": "불가사의", "hint": "지은 단계의 점수" },
-      { "id": "civilian", "label": "시민 (파랑)" },
-      { "id": "science", "label": "과학 (초록)", "hint": "기호별 개수² + 3종 세트×7" },
-      { "id": "commercial", "label": "상업 (노랑)" },
-      { "id": "guild", "label": "길드 (보라)" }
+      {
+        "id": "military",
+        "label": "군사",
+        "hint": "승리·패배 토큰 합계",
+        "color": "#c0392b"
+      },
+      {
+        "id": "coins",
+        "label": "금화",
+        "hint": "금화 3개당 1점",
+        "color": "#c99a06"
+      },
+      {
+        "id": "wonder",
+        "label": "불가사의",
+        "hint": "지은 단계의 점수",
+        "color": "#8d6e63"
+      },
+      {
+        "id": "civilian",
+        "label": "시민 (파랑)",
+        "color": "#2e6fd0"
+      },
+      {
+        "id": "science",
+        "label": "과학 (초록)",
+        "hint": "기호별 개수² + 3종 세트×7",
+        "color": "#2e8b57"
+      },
+      {
+        "id": "commercial",
+        "label": "상업 (노랑)",
+        "color": "#e0a800"
+      },
+      {
+        "id": "guild",
+        "label": "길드 (보라)",
+        "color": "#7b4fa0"
+      }
     ]
   },
   "reviewed": false,

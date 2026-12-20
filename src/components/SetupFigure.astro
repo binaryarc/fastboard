@@ -1,0 +1,74 @@
+---
+// 세팅 이미지 + 구성물 동그라미·번호 표시. JS 없이 SVG를 이미지 위에 겹쳐 그린다.
+// 이름은 이미지 안에 글자로 넣지 않고 아래 번호 목록으로 보여 준다(작은 화면 가독성·스크린리더 대응).
+import type { CollectionEntry } from 'astro:content';
+
+type Img = CollectionEntry<'games'>['data']['images'][number];
+interface Props {
+  img: Img;
+  eager?: boolean;
+}
+
+const { img, eager = false } = Astro.props;
+const BADGE_R = 30;
+// 번호 배지는 동그라미의 왼쪽 위(135°)에 둔다
+const badge = (m: Img['markers'][number]) => ({
+  cx: Math.max(BADGE_R, m.x - m.rx * 0.707),
+  cy: Math.max(BADGE_R, m.y - m.ry * 0.707),
+});
+---
+
+<figure>
+  <div class="annotated">
+    <img
+      src={img.src}
+      alt={img.alt}
+      width={img.width}
+      height={img.height}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+    {
+      img.markers.length > 0 && (
+        <svg viewBox={`0 0 ${img.width} ${img.height}`} aria-hidden="true">
+          {img.markers.map((m) => (
+            <g>
+              <ellipse cx={m.x} cy={m.y} rx={m.rx} ry={m.ry} />
+              <ellipse cx={m.x} cy={m.y} rx={m.rx} ry={m.ry} />
+            </g>
+          ))}
+          {img.markers.map((m, i) => (
+            <g class="badge">
+              <circle cx={badge(m).cx} cy={badge(m).cy} r={BADGE_R} />
+              <text x={badge(m).cx} y={badge(m).cy}>
+                {i + 1}
+              </text>
+            </g>
+          ))}
+        </svg>
+      )
+    }
+  </div>
+  {
+    img.markers.length > 0 && (
+      <ol class="legend">
+        {img.markers.map((m, i) => (
+          <li>
+            <span class="num" aria-hidden="true">
+              {i + 1}
+            </span>
+            <span>
+              {m.label}
+              {m.note && <small>{m.note}</small>}
+            </span>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+  <figcaption>
+    {img.caption && <>{img.caption}<br /></>}
+    {img.sourceUrl ? <a href={img.sourceUrl} rel="noopener">{img.credit}</a> : img.credit}
+    {img.licenseUrl && <> · <a href={img.licenseUrl} rel="license noopener">라이선스</a></>}
+  </figcaption>
+</figure>
