@@ -12,6 +12,7 @@
   "playMinutes": 30,
   "age": 12,
   "difficulty": 2,
+  "icon": "/images/games/decrypto/icon.webp",
   "summary": "두 팀이 세 자리 암호를 단서로 주고받으며 상대 팀 암호를 가로채는 팀 대결 게임. 종이 노트 시트 대신 휴대폰으로 단서와 토큰을 기록하세요.",
   "setup": [
     "최대한 비슷한 인원으로 두 팀을 나누고, 팀끼리 마주 앉습니다.",

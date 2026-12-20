@@ -37,6 +37,14 @@ describe('Recommender', () => {
     expect(screen.getByText(/범용 점수표/)).toBeTruthy();
   });
 
+  it('게임 아이콘이 있으면 카드에 장식 이미지로 보여 준다', () => {
+    render(<Recommender games={[{ ...games[0], icon: '/images/games/camel/icon.webp' }, games[1]]} />);
+    const imgs = document.querySelectorAll('.rec-card img.game-icon');
+    expect(imgs).toHaveLength(1);
+    expect(imgs[0].getAttribute('src')).toBe('/images/games/camel/icon.webp');
+    expect(imgs[0].getAttribute('alt')).toBe('');
+  });
+
   it('추천 카드에서 가이드와 기록지로 바로 간다', () => {
     render(<Recommender games={games} />);
     const link = screen.getByText('디크립토 노트 시트');

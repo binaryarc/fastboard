@@ -33,6 +33,8 @@ const games = defineCollection({
     players: z.object({ min: z.number().int().min(1), max: z.number().int().max(12) }),
     playMinutes: z.number().int().positive(),
     age: z.number().int().positive(),
+    // 게임 아이콘: fastboard 자체 제작 이미지만(공식 로고 금지, ADR-009). public/images/games/<slug>/icon.webp
+    icon: z.string().optional(),
     // fastboard 자체 난이도: 1 쉬움(규칙 설명 5분 안팎) / 2 보통 / 3 어려움. 추천 기능에 쓴다
     difficulty: z.union([z.literal(1), z.literal(2), z.literal(3)]),
     summary: z.string().max(160),

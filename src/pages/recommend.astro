@@ -12,6 +12,7 @@ const games: RecGame[] = (await getCollection('games')).map((g) => ({
   difficulty: g.data.difficulty,
   summary: g.data.summary,
   sheetName: g.data.scoring.type === 'notes' ? '노트 시트' : '점수표',
+  icon: g.data.icon,
 }));
 const jsonLd = {
   '@context': 'https://schema.org',

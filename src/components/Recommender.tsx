@@ -6,6 +6,8 @@ export interface RecGame extends GameInfo {
   summary: string;
   /** '점수표' 또는 '노트 시트' */
   sheetName: string;
+  /** 자체 제작 게임 아이콘 경로(없으면 생략) */
+  icon?: string;
 }
 
 const PLAYER_MIN = 1;
@@ -29,7 +31,10 @@ export default function Recommender({ games }: { games: RecGame[] }) {
 
   const card = ({ game, reasons }: Recommendation<RecGame>) => (
     <li key={game.id} class="rec-card">
-      <strong class="rec-name">{game.name}</strong>
+      <div class="rec-head">
+        {game.icon && <img class="game-icon" src={game.icon} alt="" width={56} height={56} loading="lazy" />}
+        <strong class="rec-name">{game.name}</strong>
+      </div>
       <p class="muted">{game.summary}</p>
       <ul class="chips">
         {reasons.map((r) => (

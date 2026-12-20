@@ -57,7 +57,10 @@ const games = (await getCollection('games')).sort((a, b) => a.data.name.localeCo
             {
               games.map((g) => (
                 <li>
-                  <a href={`/games/${g.id}/`}>{g.data.name}</a>
+                  <a href={`/games/${g.id}/`} class="menu-game">
+                    {g.data.icon && <img class="game-icon sm" src={g.data.icon} alt="" width="28" height="28" />}
+                    {g.data.name}
+                  </a>
                   <a class="sheet-link" href={`/games/${g.id}/score/`}>
                     {g.data.scoring.type === 'notes' ? '노트' : '점수표'}
                   </a>

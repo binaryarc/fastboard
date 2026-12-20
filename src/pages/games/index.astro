@@ -16,7 +16,8 @@ const games = (await getCollection('games')).sort((a, b) => a.data.name.localeCo
     {
       games.map((g) => (
         <li>
-          <a href={`/games/${g.id}/`}>
+          <a href={`/games/${g.id}/`} class:list={[{ 'has-icon': g.data.icon }]}>
+            {g.data.icon && <img class="game-icon" src={g.data.icon} alt="" width="56" height="56" />}
             <strong>{g.data.name}</strong>
             <span class="meta">
               {g.data.players.min}~{g.data.players.max}명 · 약 {g.data.playMinutes}분 · 난이도{' '}

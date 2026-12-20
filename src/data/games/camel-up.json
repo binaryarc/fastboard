@@ -12,6 +12,7 @@
   "playMinutes": 45,
   "age": 8,
   "difficulty": 1,
+  "icon": "/images/games/camel-up/icon.webp",
   "summary": "낙타 경주의 결과에 돈을 거는 베팅 게임. 피라미드에서 나온 주사위로 낙타가 움직이고, 레그마다 베팅을 정산합니다. 최종 베팅과 보유 돈 합계를 휴대폰으로 계산하세요.",
   "setup": [
     "게임판을 가운데에 놓습니다.",
