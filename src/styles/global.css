@@ -312,17 +312,20 @@ body[data-theme]::before {
 }
 body[data-theme] .site-footer { background: rgb(255 255 255 / 0.55); border-top-color: transparent; }
 
-/* 기본(홈·게임 목록·추천·범용 점수표 등): 낡은 창고에서 모여 보드게임 하는 장면.
-   글자가 놓이는 가운데를 더 밝게 덮는 원형 색막을 쓴다. 가로 화면은 가로 이미지로 바꾼다 */
+/* 기본(홈·게임 목록·추천·범용 점수표 등): 백열전구가 희미하게 비추는 어두운 창고,
+   낡은 책상·의자와 보드게임판. 어두운 배경이므로 글자는 밝게, 카드·버튼은 짙은 갈색으로 바꾼다.
+   가로 화면은 가로 이미지로 바꾼다 */
 [data-theme='home'] {
-  --muted: #4c514d;
-  --theme-base: #d8b98c;
-  --theme-img: url('/images/bg-home-portrait.webp');
-  --theme-tint: radial-gradient(ellipse 120% 80% at 50% 45%, rgb(255 249 238 / 0.8) 0%, rgb(255 247 234 / 0.6) 55%, rgb(255 245 230 / 0.35) 100%);
+  --ink: #f3ece1; --muted: #c4b8a6; --line: #4a3e31; --surface: #30271f; --bg: #261f19;
+  --theme-base: #14100c;
+  --theme-img: url('/images/bg-home-dark-portrait.webp');
+  --theme-tint: radial-gradient(ellipse 110% 75% at 50% 45%, rgb(8 6 4 / 0.55) 0%, rgb(8 6 4 / 0.35) 60%, rgb(8 6 4 / 0.15) 100%);
 }
 @media (orientation: landscape) {
-  [data-theme='home'] { --theme-img: url('/images/bg-home-landscape.webp'); }
+  [data-theme='home'] { --theme-img: url('/images/bg-home-dark-landscape.webp'); }
 }
+body[data-theme='home'] .site-footer { background: rgb(0 0 0 / 0.4); }
+[data-theme='home'] .breadcrumb a, [data-theme='home'] figcaption a { color: #e6dccd; }
 
 /* 세븐 원더스: 노을 지는 고대 항구와 신전, 짙은 청록 막대, 금빛 포인트 */
 [data-theme='seven-wonders'] {
