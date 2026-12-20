@@ -1,0 +1,73 @@
+---
+// 모든 페이지 공통 레이아웃. SEO 메타(canonical·OG·JSON-LD)는 여기서만 관리한다(docs/SEO.md).
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** 구조화 데이터(JSON-LD). 배열이면 각각 출력 */
+  jsonLd?: object | object[];
+  noindex?: boolean;
+}
+
+const { title, description, jsonLd, noindex = false } = Astro.props;
+const SITE_NAME = 'fastboard';
+const fullTitle = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og.png', Astro.site);
+const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="theme-color" content="#1f3a34" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="/" class="brand">fast<span>board</span></a>
+      <nav aria-label="주요 메뉴">
+        <a href="/games/">게임</a>
+        <a href="/score/">점수표</a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>
+        fastboard는 보드게임 진행을 돕는 비공식 도우미입니다. 게임 이름과 상표는 각 권리자에게
+        있습니다.
+      </p>
+      <p><a href="/privacy/">개인정보처리방침</a> · <a href="https://github.com/binaryarc/fastboard">GitHub</a></p>
+    </footer>
+    {
+      import.meta.env.PROD && (
+        <script is:inline>
+          if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
+        </script>
+      )
+    }
+  </body>
+</html>
