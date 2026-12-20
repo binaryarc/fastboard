@@ -454,7 +454,7 @@ body[data-theme] :is(.pad, .game-menu ul, .rec-card, .cards li, .notice, .legend
 body[data-theme] .breadcrumb, body[data-theme] .breadcrumb a { color: var(--ink); }
 
 /* ── 예시 진행 보기(팝업) ─────────────────────────── */
-.demo-open { margin-top: 8px; }
+.demo-open { margin-top: 8px; align-items: center; justify-content: center; gap: 2px; white-space: nowrap; }
 dialog.demo {
   width: min(560px, 100vw - 16px); max-height: calc(100dvh - 16px); padding: 0; border: 0; border-radius: 14px;
   background: #fbf8f1; color: #1d2422; text-shadow: none; overflow: auto;
@@ -462,13 +462,13 @@ dialog.demo {
 }
 dialog.demo::backdrop { background: rgb(10 12 14 / 0.7); }
 .demo-head { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid #e3ddd0; }
-.demo-head strong { flex: 1; font-size: 1rem; }
+.demo-head strong { flex: 1; min-width: 0; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .demo-count { font-variant-numeric: tabular-nums; color: #646a66; font-size: 0.9rem; }
 .demo-close { min-width: 40px; min-height: 40px; border-radius: 50%; padding: 0; }
 .demo-table {
-  display: grid; min-height: 340px; margin: 10px; border-radius: 10px; padding: 8px; gap: 4px;
-  grid-template-areas: '. n .' 'w c e' '. s .';
-  grid-template-columns: 78px 1fr 78px; grid-template-rows: minmax(70px, auto) 1fr minmax(70px, auto);
+  display: grid; min-height: 300px; margin: 10px; border-radius: 10px; padding: 8px; gap: 4px;
+  grid-template-areas: 'n n n' 'w c e' 's s s';
+  grid-template-columns: 84px 1fr 84px; grid-template-rows: auto 1fr auto;
   background: #1d5a33 url('/images/demo-table.webp') center / cover;
 }
 .seat {
@@ -481,7 +481,7 @@ dialog.demo::backdrop { background: rgb(10 12 14 / 0.7); }
 .seat-name { font-size: 0.75rem; font-weight: 700; background: rgb(0 0 0 / 0.45); padding: 1px 8px; border-radius: 999px; }
 .seat.turn .seat-name { background: #ffd666; color: #2a2200; }
 .seat-score { margin-left: 5px; font-size: 0.7rem; background: #fff; color: #1d2422; border-radius: 999px; padding: 0 6px; }
-.seat small { font-size: 0.68rem; color: #e8e2d2; line-height: 1.2; }
+.seat small { font-size: 0.68rem; color: #f3efe3; line-height: 1.25; background: rgb(0 0 0 / 0.5); border-radius: 6px; padding: 1px 5px; }
 .demo-center { grid-area: c; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-width: 0; }
 .pieces { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; align-items: center; }
 .piece {
@@ -489,8 +489,8 @@ dialog.demo::backdrop { background: rgb(10 12 14 / 0.7); }
   font-weight: 800; font-size: 0.68rem; line-height: 1; color: #1d2422; --pc: #8a8f8b;
 }
 .piece.card {
-  width: 30px; height: 40px; padding: 1px; border-radius: 4px; background: #fffdf6; border: 2px solid var(--pc); box-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
-  font-size: 0.6rem; line-height: 1.1; text-align: center; word-break: break-all; overflow: hidden;
+  min-width: 30px; height: 40px; padding: 1px 3px; border-radius: 4px; background: #fffdf6; border: 2px solid var(--pc); box-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+  font-size: 0.6rem; line-height: 1.1; text-align: center; word-break: keep-all; overflow: hidden;
 }
 .piece.tile { width: 22px; height: 30px; border-radius: 4px; background: #f4ecd6; color: var(--pc); border: 1px solid #c9bd9a; box-shadow: 0 1px 2px rgb(0 0 0 / 0.4); font-size: 0.75rem; }
 .piece.die { width: 26px; height: 26px; border-radius: 5px; background: #fff; font-size: 1.45rem; color: #1d2422; box-shadow: 0 1px 2px rgb(0 0 0 / 0.5); }
@@ -514,3 +514,23 @@ dialog.demo::backdrop { background: rgb(10 12 14 / 0.7); }
 .demo-nav { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; padding: 12px 14px 14px; position: sticky; bottom: 0; background: #fbf8f1; }
 .piece.die.txt, .piece.tile.txt { width: auto; min-width: 26px; padding: 0 4px; font-size: 0.62rem; white-space: nowrap; }
 .piece.tile.c-white, .piece.tile.c-yellow { color: #1d2422; }
+/* 예시 진행 플레이어 아바타: 흰 원 안의 동물 */
+.seat .avatar {
+  display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%;
+  background: #fffdf6; object-fit: cover; box-shadow: 0 1px 3px rgb(0 0 0 / 0.45);
+}
+.seat.turn .avatar { box-shadow: 0 0 0 3px #ffd666, 0 1px 3px rgb(0 0 0 / 0.45); }
+.seat-name { white-space: nowrap; }
+/* 자리 메모: 덩어리 단위로 줄바꿈. 덩어리 사이에 · 를 다시 그려 준다 */
+.note-part { display: inline-block; }
+.note-part + .note-part::before { content: '· '; }
+/* 이름이 긴 게임은 좁은 화면에서 '예시 진행'을 작게 줄인다 */
+.demo-sub { font-size: 0.85em; color: #646a66; }
+/* 휴대폰 한 화면에 설명·버튼이 항상 보이게: 머리·설명·버튼은 고정, 테이블만 넘칠 때 안에서 스크롤 */
+dialog.demo[open] { display: flex; flex-direction: column; overflow: hidden; }
+dialog.demo > * { flex: none; }
+dialog.demo .demo-table { flex: 1 1 auto; min-height: 0; overflow-y: auto; background-attachment: local; }
+dialog.demo .demo-text { max-height: 30dvh; overflow-y: auto; min-height: 0; }
+dialog.demo .demo-nav { position: static; }
+/* 위·아래 자리는 테이블 폭 전체를 쓰고 한 줄로 늘어놓아 세로 공간을 아낀다 */
+.seat-N, .seat-S { flex-direction: row; flex-wrap: wrap; justify-content: center; column-gap: 6px; }

@@ -6,7 +6,6 @@ import DemoPlayer from './DemoPlayer';
 
 const demo: Demo = {
   seats: ['N', 'E', 'S', 'W'],
-  names: { S: '나' },
   steps: [
     { title: '세팅', text: '카드를 나눕니다.', center: [[{ kind: 'card', label: '12' }]], seats: {} },
     {
@@ -14,7 +13,7 @@ const demo: Demo = {
       text: '남이 카드를 냅니다.',
       turn: 'S',
       center: [[{ kind: 'card', label: '12' }, { kind: 'card', label: '15', hl: true }]],
-      seats: { S: { pieces: [{ kind: 'card', back: true }], note: '손패 9장' } },
+      seats: { S: { pieces: [{ kind: 'card', back: true }], note: '손패 9장 · 소 3마리' } },
       score: { S: 3 },
     },
     { title: '끝', text: '점수를 셉니다.', center: [], seats: {} },
@@ -29,12 +28,28 @@ const open = () => {
 };
 
 describe('DemoPlayer', () => {
-  it('버튼을 누르면 동서남북 자리가 있는 팝업이 열리고 첫 단계를 보여 준다', () => {
+  it('게임판 그림을 주면 테이블 바탕으로 깐다', () => {
+    render(<DemoPlayer gameName="젝스님트" demo={demo} board="/images/games/six-nimmt/demo-board.webp" />);
+    fireEvent.click(screen.getByText('예시 진행 보기'));
+    const table = document.querySelector('.demo-table') as HTMLElement;
+    expect(table.style.backgroundImage).toContain('/images/games/six-nimmt/demo-board.webp');
+  });
+
+  it('자리 메모는 · 로 나눈 덩어리마다 따로 감싸서, 좁은 자리에서 덩어리 사이에서만 줄이 바뀌게 한다', () => {
+    open();
+    fireEvent.click(screen.getByText('다음 턴 ›'));
+    const parts = [...document.querySelectorAll('.seat-S small .note-part')].map((e) => e.textContent);
+    expect(parts).toEqual(['손패 9장', '소 3마리']);
+  });
+
+  it('버튼을 누르면 동물 플레이어 4명이 둘러앉은 팝업이 열리고 첫 단계를 보여 준다', () => {
     open();
     const dialog = document.querySelector('dialog')!;
     expect(dialog.hasAttribute('open')).toBe(true);
     expect(dialog.textContent).toContain('젝스님트 예시 진행');
-    for (const s of ['북', '동', '남 · 나', '서']) expect(screen.getByText(s)).toBeTruthy();
+    for (const s of ['곰', '여우', '나', '고양이']) expect(screen.getByText(s)).toBeTruthy();
+    expect(dialog.textContent).not.toMatch(/북|남 ·/);
+    expect(document.querySelector('.seat-N img.avatar')?.getAttribute('src')).toBe('/images/players/bear.webp');
     expect(screen.getByText('세팅')).toBeTruthy();
     expect(screen.getByText('1 / 3')).toBeTruthy();
     expect((screen.getByText('‹ 이전') as HTMLButtonElement).disabled).toBe(true);

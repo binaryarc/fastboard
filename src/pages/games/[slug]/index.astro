@@ -45,7 +45,9 @@ const jsonLd = {
   </p>
   <p>{g.summary}</p>
   <a class="button primary block" href={`/games/${game.id}/score/`}>{g.name} {sheetName} 열기</a>
-  {demo && <DemoPlayer client:visible gameName={g.name} demo={demo.data} />}
+  {demo && (
+    <DemoPlayer client:visible gameName={g.name} demo={demo.data} board={`/images/games/${game.id}/demo-board.webp`} />
+  )}
 
   {
     !g.reviewed && (

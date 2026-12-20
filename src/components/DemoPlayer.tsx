@@ -1,10 +1,12 @@
-// 예시 진행 보기(Preact island). 팝업(dialog) 안에 동서남북 자리가 있는 테이블을 그리고,
+// 예시 진행 보기(Preact island). 팝업(dialog) 안에 동물 플레이어 4명이 둘러앉은 테이블을 그리고,
 // "다음 턴"을 누를 때마다 src/data/demos/<게임>.json의 단계를 하나씩 보여 준다.
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { SEATS, clampStep, seatTitle, type Demo, type Piece } from '../lib/demo';
+import { SEATS, clampStep, seatIcon, seatTitle, type Demo, type Piece } from '../lib/demo';
 
 interface Props {
   gameName: string;
+  /** 게임별 판 그림(없으면 기본 테이블) */
+  board?: string;
   demo: Demo;
 }
 
@@ -24,7 +26,7 @@ function PieceView({ p }: { p: Piece }) {
   );
 }
 
-export default function DemoPlayer({ gameName, demo }: Props) {
+export default function DemoPlayer({ gameName, demo, board }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const [i, setI] = useState(0);
@@ -62,7 +64,9 @@ export default function DemoPlayer({ gameName, demo }: Props) {
         }}
       >
         <header class="demo-head">
-          <strong>{gameName} 예시 진행</strong>
+          <strong>
+            {gameName} <span class="demo-sub">예시 진행</span>
+          </strong>
           <span class="demo-count">
             {i + 1} / {demo.steps.length}
           </span>
@@ -70,12 +74,13 @@ export default function DemoPlayer({ gameName, demo }: Props) {
             ✕
           </button>
         </header>
-        <div class="demo-table">
+        <div class="demo-table" style={board ? { backgroundImage: `url('${board}')` } : undefined}>
           {SEATS.filter((s) => demo.seats.includes(s)).map((s) => {
             const z = step.seats[s];
             const sc = step.score?.[s];
             return (
               <div key={s} class={`seat seat-${s}${step.turn === s ? ' turn' : ''}`}>
+                <img class="avatar" src={seatIcon(s)} alt="" width="30" height="30" />
                 <span class="seat-name">
                   {seatTitle(s, demo.names)}
                   {sc !== undefined && <b class="seat-score">{sc}</b>}
@@ -83,7 +88,16 @@ export default function DemoPlayer({ gameName, demo }: Props) {
                 <div class="pieces">
                   {z?.pieces.map((p, k) => <PieceView key={k} p={p} />)}
                 </div>
-                {z?.note && <small>{z.note}</small>}
+                {z?.note && (
+                  <small>
+                    {/* '·' 로 나눈 덩어리를 한 단위로 묶어, 좁은 자리에서도 덩어리 사이에서 먼저 줄이 바뀌게 한다 */}
+                    {z.note.split(/\s*·\s*/).map((part, k) => (
+                      <span class="note-part" key={k}>
+                        {part}
+                      </span>
+                    ))}
+                  </small>
+                )}
               </div>
             );
           })}
