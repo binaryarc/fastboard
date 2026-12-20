@@ -1,0 +1,888 @@
+{
+ "seats": [
+  "N",
+  "E",
+  "S",
+  "W"
+ ],
+ "names": {
+  "S": "나"
+ },
+ "steps": [
+  {
+   "title": "3라운드 · 카드 나누기",
+   "text": "딜러(서)가 덱 전체를 섞고 라운드 번호만큼, 즉 각자 3장씩 나눕니다. 1라운드는 1장, 10라운드는 10장으로 라운드마다 1장씩 늘어납니다. 내 손패는 해적·노랑14·초록4입니다.",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "3라운드"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "손패 3장"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "손패 3장"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "해적",
+       "color": "red"
+      },
+      {
+       "kind": "card",
+       "label": "노랑14",
+       "color": "yellow"
+      },
+      {
+       "kind": "card",
+       "label": "초록4",
+       "color": "green"
+      }
+     ],
+     "note": "내 손패 3장"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "딜러 · 손패 3장"
+    }
+   }
+  },
+  {
+   "title": "예측 · 요-호-호!",
+   "text": "손패를 보고 이번 라운드에 트릭을 몇 번 이길지 정합니다. 다 같이 주먹으로 테이블을 세 번 치며 '요-호-호!'를 외치고, 세 번째에 손가락으로 동시에 공개합니다. 0은 주먹입니다. 북 0 · 동 2 · 나 1 · 서 1을 점수표에 적습니다.",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "3라운드"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측0",
+       "color": "blue",
+       "hl": true
+      },
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "손패 3장"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측2",
+       "color": "blue",
+       "hl": true
+      },
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "손패 3장"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측1",
+       "color": "blue",
+       "hl": true
+      },
+      {
+       "kind": "card",
+       "label": "해적",
+       "color": "red"
+      },
+      {
+       "kind": "card",
+       "label": "노랑14",
+       "color": "yellow"
+      },
+      {
+       "kind": "card",
+       "label": "초록4",
+       "color": "green"
+      }
+     ],
+     "note": "내 손패 3장"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측1",
+       "color": "blue",
+       "hl": true
+      },
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "딜러 · 손패 3장"
+    }
+   }
+  },
+  {
+   "title": "1트릭 · 노랑을 따라 내기",
+   "text": "딜러 왼쪽인 북이 노랑7을 먼저 냅니다(리드). 시계 방향으로 동 → 나 → 서 순서입니다. 노랑이 리드됐으니 노랑이 있으면 노랑을 내야 해서 동은 노랑10, 서는 노랑2를 냅니다. 나는 특수 카드인 해적도 낼 수 있지만 노랑14를 냅니다.",
+   "turn": "N",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "1트릭"
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "노랑7",
+      "color": "yellow",
+      "hl": true
+     },
+     {
+      "kind": "card",
+      "label": "노랑10",
+      "color": "yellow",
+      "hl": true
+     },
+     {
+      "kind": "card",
+      "label": "노랑14",
+      "color": "yellow",
+      "hl": true
+     },
+     {
+      "kind": "card",
+      "label": "노랑2",
+      "color": "yellow",
+      "hl": true
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측0",
+       "color": "blue"
+      },
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "손패 2장"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측2",
+       "color": "blue"
+      },
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "손패 2장"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측1",
+       "color": "blue"
+      },
+      {
+       "kind": "card",
+       "label": "해적",
+       "color": "red"
+      },
+      {
+       "kind": "card",
+       "label": "초록4",
+       "color": "green"
+      }
+     ],
+     "note": "내 손패 2장"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측1",
+       "color": "blue"
+      },
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "딜러 · 손패 2장"
+    }
+   }
+  },
+  {
+   "title": "1트릭 · 노랑14가 이김",
+   "text": "숫자 카드끼리는 리드된 색 가운데 가장 큰 숫자가 이깁니다. 노랑14를 낸 내가 트릭을 가져가고 다음 트릭을 리드합니다. 내 트릭 안에 노랑14가 있으니 예측을 맞히면 +10 보너스를 받습니다.",
+   "turn": "S",
+   "center": [],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측0",
+       "color": "blue"
+      },
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "손패 2장"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측2",
+       "color": "blue"
+      },
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "손패 2장"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측1",
+       "color": "blue"
+      },
+      {
+       "kind": "card",
+       "label": "해적",
+       "color": "red"
+      },
+      {
+       "kind": "card",
+       "label": "초록4",
+       "color": "green"
+      },
+      {
+       "kind": "label",
+       "label": "트릭1",
+       "hl": true
+      }
+     ],
+     "note": "내 손패 2장"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측1",
+       "color": "blue"
+      },
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "딜러 · 손패 2장"
+    }
+   }
+  },
+  {
+   "title": "2트릭 · 초록 리드",
+   "text": "내가 초록4를 리드합니다. 서는 초록이 없어 아무 색이나 낼 수 있으니 보라9를 냅니다. 북은 초록이 있으니 초록12를 내야 합니다. 동은 초록이 없어 검정3을 냅니다.",
+   "turn": "S",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "2트릭"
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "초록4",
+      "color": "green",
+      "hl": true
+     },
+     {
+      "kind": "card",
+      "label": "보라9",
+      "color": "purple",
+      "hl": true
+     },
+     {
+      "kind": "card",
+      "label": "초록12",
+      "color": "green",
+      "hl": true
+     },
+     {
+      "kind": "card",
+      "label": "검정3",
+      "color": "black",
+      "hl": true
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측0",
+       "color": "blue"
+      },
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "손패 1장"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측2",
+       "color": "blue"
+      },
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "손패 1장"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측1",
+       "color": "blue"
+      },
+      {
+       "kind": "card",
+       "label": "해적",
+       "color": "red"
+      },
+      {
+       "kind": "label",
+       "label": "트릭1"
+      }
+     ],
+     "note": "내 손패 1장"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측1",
+       "color": "blue"
+      },
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "딜러 · 손패 1장"
+    }
+   }
+  },
+  {
+   "title": "2트릭 · 검정은 으뜸패",
+   "text": "검정(해골 깃발)은 으뜸패라 숫자와 관계없이 다른 세 색을 이깁니다. 그래서 검정3이 초록12를 이깁니다. 보라9는 리드된 색이 아니라 숫자가 커도 집니다. 동이 트릭을 가져가고 다음 트릭을 리드합니다.",
+   "turn": "E",
+   "center": [],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측0",
+       "color": "blue"
+      },
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "손패 1장"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측2",
+       "color": "blue"
+      },
+      {
+       "kind": "card",
+       "back": true
+      },
+      {
+       "kind": "label",
+       "label": "트릭1",
+       "hl": true
+      }
+     ],
+     "note": "손패 1장"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측1",
+       "color": "blue"
+      },
+      {
+       "kind": "card",
+       "label": "해적",
+       "color": "red"
+      },
+      {
+       "kind": "label",
+       "label": "트릭1"
+      }
+     ],
+     "note": "내 손패 1장"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측1",
+       "color": "blue"
+      },
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "딜러 · 손패 1장"
+    }
+   }
+  },
+  {
+   "title": "3트릭 · 특수 카드 등장",
+   "text": "동이 마지막 카드 보라5를 리드합니다. 이어서 나는 해적, 서는 스컬킹, 북은 탈출을 냅니다. 특수 카드는 색 맞추기와 상관없이 언제든 낼 수 있습니다.",
+   "turn": "E",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "3트릭"
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "보라5",
+      "color": "purple",
+      "hl": true
+     },
+     {
+      "kind": "card",
+      "label": "해적",
+      "color": "red",
+      "hl": true
+     },
+     {
+      "kind": "card",
+      "label": "스컬킹",
+      "color": "brown",
+      "hl": true
+     },
+     {
+      "kind": "card",
+      "label": "탈출",
+      "color": "white",
+      "hl": true
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측0",
+       "color": "blue"
+      }
+     ],
+     "note": "손패 없음"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측2",
+       "color": "blue"
+      },
+      {
+       "kind": "label",
+       "label": "트릭1"
+      }
+     ],
+     "note": "손패 없음"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측1",
+       "color": "blue"
+      },
+      {
+       "kind": "label",
+       "label": "트릭1"
+      }
+     ],
+     "note": "손패 없음"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측1",
+       "color": "blue"
+      }
+     ],
+     "note": "딜러 · 손패 없음"
+    }
+   }
+  },
+  {
+   "title": "3트릭 · 스컬킹이 이김",
+   "text": "해적은 모든 숫자 카드를 이기고, 스컬킹은 숫자 카드와 해적을 모두 이깁니다(인어에게만 짐). 탈출은 모든 카드에 집니다. 서가 이기고, 스컬킹으로 해적을 잡았으니 예측을 맞히면 +30 보너스입니다.",
+   "turn": "W",
+   "center": [],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측0",
+       "color": "blue"
+      }
+     ],
+     "note": "손패 없음"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측2",
+       "color": "blue"
+      },
+      {
+       "kind": "label",
+       "label": "트릭1"
+      }
+     ],
+     "note": "손패 없음"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측1",
+       "color": "blue"
+      },
+      {
+       "kind": "label",
+       "label": "트릭1"
+      }
+     ],
+     "note": "손패 없음"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측1",
+       "color": "blue"
+      },
+      {
+       "kind": "label",
+       "label": "트릭1",
+       "hl": true
+      }
+     ],
+     "note": "딜러 · 손패 없음"
+    }
+   }
+  },
+  {
+   "title": "라운드 끝 · 예측과 비교",
+   "text": "손패를 다 냈으니 3라운드가 끝납니다. 이긴 트릭은 북 0 · 동 1 · 나 1 · 서 1입니다. 예측(북 0 · 동 2 · 나 1 · 서 1)과 비교하면 동만 틀렸습니다. 보너스는 예측을 정확히 맞혔을 때만 받습니다.",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "3라운드 끝"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측0",
+       "color": "blue"
+      },
+      {
+       "kind": "label",
+       "label": "트릭0",
+       "hl": true
+      }
+     ],
+     "note": "맞힘"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측2",
+       "color": "blue"
+      },
+      {
+       "kind": "label",
+       "label": "트릭1",
+       "hl": true
+      }
+     ],
+     "note": "틀림"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측1",
+       "color": "blue"
+      },
+      {
+       "kind": "label",
+       "label": "트릭1",
+       "hl": true
+      }
+     ],
+     "note": "맞힘"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측1",
+       "color": "blue"
+      },
+      {
+       "kind": "label",
+       "label": "트릭1",
+       "hl": true
+      }
+     ],
+     "note": "딜러 · 맞힘"
+    }
+   }
+  },
+  {
+   "title": "점수 · 예측을 맞힌 경우",
+   "text": "나: 예측 1을 맞혀 20×1 = 20, 노랑14 보너스 +10으로 +30. 서: 20×1 = 20, 스컬킹이 해적을 잡아 +30으로 +50. 북: 예측 0 성공은 10×이번 라운드 장수(3)라 +30입니다.",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "3라운드 끝"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측0",
+       "color": "blue"
+      },
+      {
+       "kind": "label",
+       "label": "트릭0"
+      }
+     ],
+     "note": "0 성공 10×3"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측2",
+       "color": "blue"
+      },
+      {
+       "kind": "label",
+       "label": "트릭1"
+      }
+     ],
+     "note": "틀림"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측1",
+       "color": "blue"
+      },
+      {
+       "kind": "label",
+       "label": "트릭1"
+      }
+     ],
+     "note": "20 + 보너스 10"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측1",
+       "color": "blue"
+      },
+      {
+       "kind": "label",
+       "label": "트릭1"
+      }
+     ],
+     "note": "20 + 보너스 30"
+    }
+   },
+   "score": {
+    "N": "+30",
+    "S": "+30",
+    "W": "+50"
+   }
+  },
+  {
+   "title": "점수 · 예측이 틀린 경우",
+   "text": "동: 예측 2, 실제 1이라 −10×|2−1| = −10입니다. 틀리면 딴 트릭도 점수가 없습니다. 북이 트릭을 하나라도 땄다면 −10×3 = −30이었습니다. 다음 라운드는 딜러가 왼쪽(북)으로 넘어가고 4장씩 받습니다.",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "3라운드 끝"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측0",
+       "color": "blue"
+      },
+      {
+       "kind": "label",
+       "label": "트릭0"
+      }
+     ],
+     "note": "0 성공 10×3"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측2",
+       "color": "blue"
+      },
+      {
+       "kind": "label",
+       "label": "트릭1"
+      }
+     ],
+     "note": "틀림 −10×1"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측1",
+       "color": "blue"
+      },
+      {
+       "kind": "label",
+       "label": "트릭1"
+      }
+     ],
+     "note": "20 + 보너스 10"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "예측1",
+       "color": "blue"
+      },
+      {
+       "kind": "label",
+       "label": "트릭1"
+      }
+     ],
+     "note": "20 + 보너스 30"
+    }
+   },
+   "score": {
+    "N": "+30",
+    "E": "-10",
+    "S": "+30",
+    "W": "+50"
+   }
+  }
+ ]
+}

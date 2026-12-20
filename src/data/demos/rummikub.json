@@ -1,0 +1,1338 @@
+{
+ "seats": [
+  "N",
+  "E",
+  "S",
+  "W"
+ ],
+ "names": {
+  "S": "나"
+ },
+ "steps": [
+  {
+   "title": "세팅",
+   "text": "타일 106개를 뒷면으로 섞고 각자 14개를 받침대에 세웁니다. 남은 50개는 뒷면 그대로 두는 '풀'입니다. 각자 1개씩 뒤집어 숫자가 가장 큰 북이 첫 차례가 되고, 시계 방향(북 → 동 → 나 → 서)으로 돕니다.",
+   "center": [],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 14개"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 14개"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 14개"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 14개"
+    }
+   }
+  },
+  {
+   "title": "북 · 첫 등록 33점",
+   "text": "처음 내려놓을 때는 내 타일로만 만든 세트의 합이 30 이상이어야 합니다. 북은 연속(같은 색 이어지는 숫자) 파랑 3-4-5 = 12와 그룹(같은 숫자 다른 색) 7·7·7 = 21을 함께 내서 33으로 첫 등록을 합니다.",
+   "turn": "N",
+   "center": [
+    [
+     {
+      "kind": "tile",
+      "label": "3",
+      "color": "blue",
+      "hl": true
+     },
+     {
+      "kind": "tile",
+      "label": "4",
+      "color": "blue",
+      "hl": true
+     },
+     {
+      "kind": "tile",
+      "label": "5",
+      "color": "blue",
+      "hl": true
+     }
+    ],
+    [
+     {
+      "kind": "tile",
+      "label": "7",
+      "color": "red",
+      "hl": true
+     },
+     {
+      "kind": "tile",
+      "label": "7",
+      "color": "blue",
+      "hl": true
+     },
+     {
+      "kind": "tile",
+      "label": "7",
+      "color": "black",
+      "hl": true
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 8개"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 14개"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 14개"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 14개"
+    }
+   }
+  },
+  {
+   "title": "동 · 못 내서 1개 가져오기",
+   "text": "동은 받침대 타일로 합 30을 만들 수 없습니다. 첫 등록 전에는 테이블 타일을 빌릴 수도 없어 풀에서 1개를 가져오고 차례를 끝냅니다. 방금 가져온 타일은 이번 차례에 낼 수 없고 다음 차례부터 씁니다.",
+   "turn": "E",
+   "center": [
+    [
+     {
+      "kind": "tile",
+      "label": "3",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "4",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "5",
+      "color": "blue"
+     }
+    ],
+    [
+     {
+      "kind": "tile",
+      "label": "7",
+      "color": "red"
+     },
+     {
+      "kind": "tile",
+      "label": "7",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "7",
+      "color": "black"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 8개"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true,
+       "hl": true
+      }
+     ],
+     "note": "받침대 15개"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 14개"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 14개"
+    }
+   }
+  },
+  {
+   "title": "나 · 첫 등록 33점",
+   "text": "나는 주황 10-11-12로 합 33을 만들어 첫 등록을 합니다. 세트 하나로도 30을 넘으면 됩니다. 이제부터 나도 테이블 세트에 타일을 붙이거나 옮길 수 있습니다.",
+   "turn": "S",
+   "center": [
+    [
+     {
+      "kind": "tile",
+      "label": "3",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "4",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "5",
+      "color": "blue"
+     }
+    ],
+    [
+     {
+      "kind": "tile",
+      "label": "7",
+      "color": "red"
+     },
+     {
+      "kind": "tile",
+      "label": "7",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "7",
+      "color": "black"
+     }
+    ],
+    [
+     {
+      "kind": "tile",
+      "label": "10",
+      "color": "orange",
+      "hl": true
+     },
+     {
+      "kind": "tile",
+      "label": "11",
+      "color": "orange",
+      "hl": true
+     },
+     {
+      "kind": "tile",
+      "label": "12",
+      "color": "orange",
+      "hl": true
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 8개"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 15개"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 11개"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 14개"
+    }
+   }
+  },
+  {
+   "title": "서 · 조커로 첫 등록",
+   "text": "서는 검정 12·13에 조커를 더해 검정 11-12-13 연속을 만듭니다. 조커는 어떤 숫자·색으로도 쓸 수 있고, 첫 등록 합계에서는 대신한 숫자로 셉니다: 11+12+13 = 36. 나중에 검정11을 넣는 사람은 이 조커를 가져갈 수 있습니다.",
+   "turn": "W",
+   "center": [
+    [
+     {
+      "kind": "tile",
+      "label": "3",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "4",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "5",
+      "color": "blue"
+     }
+    ],
+    [
+     {
+      "kind": "tile",
+      "label": "7",
+      "color": "red"
+     },
+     {
+      "kind": "tile",
+      "label": "7",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "7",
+      "color": "black"
+     }
+    ],
+    [
+     {
+      "kind": "tile",
+      "label": "10",
+      "color": "orange"
+     },
+     {
+      "kind": "tile",
+      "label": "11",
+      "color": "orange"
+     },
+     {
+      "kind": "tile",
+      "label": "12",
+      "color": "orange"
+     }
+    ],
+    [
+     {
+      "kind": "tile",
+      "label": "조커",
+      "color": "pink",
+      "hl": true
+     },
+     {
+      "kind": "tile",
+      "label": "12",
+      "color": "black",
+      "hl": true
+     },
+     {
+      "kind": "tile",
+      "label": "13",
+      "color": "black",
+      "hl": true
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 8개"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 15개"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 11개"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 11개"
+    }
+   }
+  },
+  {
+   "title": "북 · 세트에 붙이기",
+   "text": "첫 등록을 마친 북은 이제 테이블 세트에 타일을 붙일 수 있습니다. 파랑6을 파랑 3-4-5 끝에 붙여 3-4-5-6을 만듭니다. 붙이기는 합 30 제한이 없습니다.",
+   "turn": "N",
+   "center": [
+    [
+     {
+      "kind": "tile",
+      "label": "3",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "4",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "5",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "6",
+      "color": "blue",
+      "hl": true
+     }
+    ],
+    [
+     {
+      "kind": "tile",
+      "label": "7",
+      "color": "red"
+     },
+     {
+      "kind": "tile",
+      "label": "7",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "7",
+      "color": "black"
+     }
+    ],
+    [
+     {
+      "kind": "tile",
+      "label": "10",
+      "color": "orange"
+     },
+     {
+      "kind": "tile",
+      "label": "11",
+      "color": "orange"
+     },
+     {
+      "kind": "tile",
+      "label": "12",
+      "color": "orange"
+     }
+    ],
+    [
+     {
+      "kind": "tile",
+      "label": "조커",
+      "color": "pink"
+     },
+     {
+      "kind": "tile",
+      "label": "12",
+      "color": "black"
+     },
+     {
+      "kind": "tile",
+      "label": "13",
+      "color": "black"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 7개"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 15개"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 11개"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 11개"
+    }
+   }
+  },
+  {
+   "title": "한 바퀴 뒤 · 내 차례",
+   "text": "그사이 동은 빨강 9-10-11 = 30으로 첫 등록을 했고, 서·북은 풀에서 1개씩 가져왔습니다. 나는 지난 차례에 남의 세트와 내 세트에 6개(파랑2, 주황9·13, 검정10, 빨강8·12)를 붙였습니다. 내 남은 타일은 5개입니다.",
+   "turn": "S",
+   "center": [
+    [
+     {
+      "kind": "tile",
+      "label": "2",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "3",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "4",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "5",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "6",
+      "color": "blue"
+     }
+    ],
+    [
+     {
+      "kind": "tile",
+      "label": "7",
+      "color": "red"
+     },
+     {
+      "kind": "tile",
+      "label": "7",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "7",
+      "color": "black"
+     }
+    ],
+    [
+     {
+      "kind": "tile",
+      "label": "9",
+      "color": "orange"
+     },
+     {
+      "kind": "tile",
+      "label": "10",
+      "color": "orange"
+     },
+     {
+      "kind": "tile",
+      "label": "11",
+      "color": "orange"
+     },
+     {
+      "kind": "tile",
+      "label": "12",
+      "color": "orange"
+     },
+     {
+      "kind": "tile",
+      "label": "13",
+      "color": "orange"
+     }
+    ],
+    [
+     {
+      "kind": "tile",
+      "label": "10",
+      "color": "black"
+     },
+     {
+      "kind": "tile",
+      "label": "조커",
+      "color": "pink"
+     },
+     {
+      "kind": "tile",
+      "label": "12",
+      "color": "black"
+     },
+     {
+      "kind": "tile",
+      "label": "13",
+      "color": "black"
+     }
+    ],
+    [
+     {
+      "kind": "tile",
+      "label": "8",
+      "color": "red"
+     },
+     {
+      "kind": "tile",
+      "label": "9",
+      "color": "red"
+     },
+     {
+      "kind": "tile",
+      "label": "10",
+      "color": "red"
+     },
+     {
+      "kind": "tile",
+      "label": "11",
+      "color": "red"
+     },
+     {
+      "kind": "tile",
+      "label": "12",
+      "color": "red"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 8개"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 13개"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "label": "7",
+       "color": "orange"
+      },
+      {
+       "kind": "tile",
+       "label": "8",
+       "color": "blue"
+      },
+      {
+       "kind": "tile",
+       "label": "8",
+       "color": "orange"
+      },
+      {
+       "kind": "tile",
+       "label": "13",
+       "color": "red"
+      },
+      {
+       "kind": "tile",
+       "label": "9",
+       "color": "black"
+      }
+     ],
+     "note": "내 받침대 5개"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 12개"
+    }
+   }
+  },
+  {
+   "title": "나 · 세트 재배치",
+   "text": "파랑8을 붙이려면 파랑7이 필요합니다. 그룹 7·7·7에서 파랑7을 떼면 2개만 남아 규칙에 어긋나므로, 내 주황7을 그룹에 넣고 파랑7을 파랑 줄로 옮긴 뒤 파랑8을 붙입니다. 차례가 끝날 때 모든 세트가 3개 이상이면 됩니다.",
+   "turn": "S",
+   "center": [
+    [
+     {
+      "kind": "tile",
+      "label": "2",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "3",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "4",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "5",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "6",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "7",
+      "color": "blue",
+      "hl": true
+     },
+     {
+      "kind": "tile",
+      "label": "8",
+      "color": "blue",
+      "hl": true
+     }
+    ],
+    [
+     {
+      "kind": "tile",
+      "label": "7",
+      "color": "red"
+     },
+     {
+      "kind": "tile",
+      "label": "7",
+      "color": "black"
+     },
+     {
+      "kind": "tile",
+      "label": "7",
+      "color": "orange",
+      "hl": true
+     }
+    ],
+    [
+     {
+      "kind": "tile",
+      "label": "9",
+      "color": "orange"
+     },
+     {
+      "kind": "tile",
+      "label": "10",
+      "color": "orange"
+     },
+     {
+      "kind": "tile",
+      "label": "11",
+      "color": "orange"
+     },
+     {
+      "kind": "tile",
+      "label": "12",
+      "color": "orange"
+     },
+     {
+      "kind": "tile",
+      "label": "13",
+      "color": "orange"
+     }
+    ],
+    [
+     {
+      "kind": "tile",
+      "label": "10",
+      "color": "black"
+     },
+     {
+      "kind": "tile",
+      "label": "조커",
+      "color": "pink"
+     },
+     {
+      "kind": "tile",
+      "label": "12",
+      "color": "black"
+     },
+     {
+      "kind": "tile",
+      "label": "13",
+      "color": "black"
+     }
+    ],
+    [
+     {
+      "kind": "tile",
+      "label": "8",
+      "color": "red"
+     },
+     {
+      "kind": "tile",
+      "label": "9",
+      "color": "red"
+     },
+     {
+      "kind": "tile",
+      "label": "10",
+      "color": "red"
+     },
+     {
+      "kind": "tile",
+      "label": "11",
+      "color": "red"
+     },
+     {
+      "kind": "tile",
+      "label": "12",
+      "color": "red"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 8개"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 13개"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "label": "8",
+       "color": "orange"
+      },
+      {
+       "kind": "tile",
+       "label": "13",
+       "color": "red"
+      },
+      {
+       "kind": "tile",
+       "label": "9",
+       "color": "black"
+      }
+     ],
+     "note": "내 받침대 3개"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 12개"
+    }
+   }
+  },
+  {
+   "title": "나 · 루미큐브!",
+   "text": "서·북·동은 낼 타일이 없어 풀에서 1개씩 가져왔습니다. 다시 내 차례에 주황8, 검정9, 빨강13을 각 줄 끝에 붙여 받침대를 비우고 '루미큐브!'를 외칩니다. 이것으로 이번 판이 끝납니다.",
+   "turn": "S",
+   "center": [
+    [
+     {
+      "kind": "tile",
+      "label": "2",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "3",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "4",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "5",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "6",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "7",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "8",
+      "color": "blue"
+     }
+    ],
+    [
+     {
+      "kind": "tile",
+      "label": "7",
+      "color": "red"
+     },
+     {
+      "kind": "tile",
+      "label": "7",
+      "color": "black"
+     },
+     {
+      "kind": "tile",
+      "label": "7",
+      "color": "orange"
+     }
+    ],
+    [
+     {
+      "kind": "tile",
+      "label": "8",
+      "color": "orange",
+      "hl": true
+     },
+     {
+      "kind": "tile",
+      "label": "9",
+      "color": "orange"
+     },
+     {
+      "kind": "tile",
+      "label": "10",
+      "color": "orange"
+     },
+     {
+      "kind": "tile",
+      "label": "11",
+      "color": "orange"
+     },
+     {
+      "kind": "tile",
+      "label": "12",
+      "color": "orange"
+     },
+     {
+      "kind": "tile",
+      "label": "13",
+      "color": "orange"
+     }
+    ],
+    [
+     {
+      "kind": "tile",
+      "label": "9",
+      "color": "black",
+      "hl": true
+     },
+     {
+      "kind": "tile",
+      "label": "10",
+      "color": "black"
+     },
+     {
+      "kind": "tile",
+      "label": "조커",
+      "color": "pink"
+     },
+     {
+      "kind": "tile",
+      "label": "12",
+      "color": "black"
+     },
+     {
+      "kind": "tile",
+      "label": "13",
+      "color": "black"
+     }
+    ],
+    [
+     {
+      "kind": "tile",
+      "label": "8",
+      "color": "red"
+     },
+     {
+      "kind": "tile",
+      "label": "9",
+      "color": "red"
+     },
+     {
+      "kind": "tile",
+      "label": "10",
+      "color": "red"
+     },
+     {
+      "kind": "tile",
+      "label": "11",
+      "color": "red"
+     },
+     {
+      "kind": "tile",
+      "label": "12",
+      "color": "red"
+     },
+     {
+      "kind": "tile",
+      "label": "13",
+      "color": "red",
+      "hl": true
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 9개"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 14개"
+    },
+    "S": {
+     "pieces": [],
+     "note": "받침대 0개"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      }
+     ],
+     "note": "받침대 13개"
+    }
+   }
+  },
+  {
+   "title": "점수 계산",
+   "text": "나머지는 받침대에 남은 타일 값의 합만큼 마이너스입니다. 받침대의 조커는 30점입니다. 북 −47, 동 −91(조커 30 포함), 서 −70. 판을 끝낸 나는 그 합 47+91+70 = +208을 받습니다. 모두 더하면 0이 되는지로 검산합니다.",
+   "center": [
+    [
+     {
+      "kind": "tile",
+      "label": "2",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "3",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "4",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "5",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "6",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "7",
+      "color": "blue"
+     },
+     {
+      "kind": "tile",
+      "label": "8",
+      "color": "blue"
+     }
+    ],
+    [
+     {
+      "kind": "tile",
+      "label": "7",
+      "color": "red"
+     },
+     {
+      "kind": "tile",
+      "label": "7",
+      "color": "black"
+     },
+     {
+      "kind": "tile",
+      "label": "7",
+      "color": "orange"
+     }
+    ],
+    [
+     {
+      "kind": "tile",
+      "label": "8",
+      "color": "orange"
+     },
+     {
+      "kind": "tile",
+      "label": "9",
+      "color": "orange"
+     },
+     {
+      "kind": "tile",
+      "label": "10",
+      "color": "orange"
+     },
+     {
+      "kind": "tile",
+      "label": "11",
+      "color": "orange"
+     },
+     {
+      "kind": "tile",
+      "label": "12",
+      "color": "orange"
+     },
+     {
+      "kind": "tile",
+      "label": "13",
+      "color": "orange"
+     }
+    ],
+    [
+     {
+      "kind": "tile",
+      "label": "9",
+      "color": "black"
+     },
+     {
+      "kind": "tile",
+      "label": "10",
+      "color": "black"
+     },
+     {
+      "kind": "tile",
+      "label": "조커",
+      "color": "pink"
+     },
+     {
+      "kind": "tile",
+      "label": "12",
+      "color": "black"
+     },
+     {
+      "kind": "tile",
+      "label": "13",
+      "color": "black"
+     }
+    ],
+    [
+     {
+      "kind": "tile",
+      "label": "8",
+      "color": "red"
+     },
+     {
+      "kind": "tile",
+      "label": "9",
+      "color": "red"
+     },
+     {
+      "kind": "tile",
+      "label": "10",
+      "color": "red"
+     },
+     {
+      "kind": "tile",
+      "label": "11",
+      "color": "red"
+     },
+     {
+      "kind": "tile",
+      "label": "12",
+      "color": "red"
+     },
+     {
+      "kind": "tile",
+      "label": "13",
+      "color": "red"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      },
+      {
+       "kind": "token",
+       "label": "-47",
+       "color": "red",
+       "hl": true
+      }
+     ],
+     "note": "남은 9개 합 47"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      },
+      {
+       "kind": "tile",
+       "label": "조커",
+       "color": "pink"
+      },
+      {
+       "kind": "token",
+       "label": "-91",
+       "color": "red",
+       "hl": true
+      }
+     ],
+     "note": "남은 14개 합 91"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "+208",
+       "color": "green",
+       "hl": true
+      }
+     ],
+     "note": "받침대를 비움"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "tile",
+       "back": true
+      },
+      {
+       "kind": "token",
+       "label": "-70",
+       "color": "red",
+       "hl": true
+      }
+     ],
+     "note": "남은 13개 합 70"
+    }
+   },
+   "score": {
+    "N": -47,
+    "E": -91,
+    "S": 208,
+    "W": -70
+   }
+  }
+ ]
+}

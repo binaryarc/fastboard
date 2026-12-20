@@ -1,0 +1,1785 @@
+{
+ "seats": [
+  "N",
+  "E",
+  "S",
+  "W"
+ ],
+ "names": {
+  "S": "나"
+ },
+ "steps": [
+  {
+   "title": "세팅 · 두 팀",
+   "text": "북·남이 흰 팀, 동·서가 검은 팀입니다. 팀마다 가림막 1~4번 칸에 키워드 카드를 꽂습니다. 남(나)에게는 우리 키워드(고래·피아노·사막·우주)만 보이고 검은 팀 키워드는 보이지 않습니다.",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "흰 가림막"
+     },
+     {
+      "kind": "card",
+      "label": "1 고래",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "2 피아노",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "3 사막",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "4 우주",
+      "color": "white"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "검은 가림막"
+     },
+     {
+      "kind": "card",
+      "label": "1",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "2",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "3",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "4",
+      "color": "black",
+      "back": true
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "흰 팀 토큰"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "검은 팀 토큰"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "white"
+      }
+     ],
+     "note": "흰 팀"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "black"
+      }
+     ],
+     "note": "검은 팀"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "white"
+      }
+     ],
+     "note": "흰 팀"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "black"
+      }
+     ],
+     "note": "검은 팀"
+    }
+   }
+  },
+  {
+   "title": "1라운드 · 출제자가 코드 뽑기",
+   "text": "라운드마다 팀원이 돌아가며 출제자를 맡습니다. 1라운드는 북(흰)과 동(검은)입니다. 출제자는 코드 카드 1장을 뽑아 1~4로 된 세 자리 숫자를 혼자 봅니다. 설명을 위해 북의 코드 3-1-4를 공개해 둡니다.",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "흰 가림막"
+     },
+     {
+      "kind": "card",
+      "label": "1 고래",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "2 피아노",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "3 사막",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "4 우주",
+      "color": "white"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "검은 가림막"
+     },
+     {
+      "kind": "card",
+      "label": "1",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "2",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "3",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "4",
+      "color": "black",
+      "back": true
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "흰 팀 토큰"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "검은 팀 토큰"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "white"
+      },
+      {
+       "kind": "card",
+       "label": "3-1-4",
+       "color": "white",
+       "hl": true
+      }
+     ],
+     "note": "흰 팀 · 출제자"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "black"
+      },
+      {
+       "kind": "card",
+       "color": "black",
+       "back": true,
+       "hl": true
+      }
+     ],
+     "note": "검은 팀 · 출제자"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "white"
+      }
+     ],
+     "note": "흰 팀"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "black"
+      }
+     ],
+     "note": "검은 팀"
+    }
+   }
+  },
+  {
+   "title": "1라운드 · 단서 3개 쓰기",
+   "text": "두 출제자가 동시에 숫자마다 단서를 1개씩 적습니다. 북은 3(사막)→낙타, 1(고래)→바다, 4(우주)→별. 단서는 뜻으로만 주고 철자·글자 수·발음·위치는 쓸 수 없습니다. 먼저 끝낸 쪽이 30초 모래시계를 뒤집을 수 있습니다.",
+   "turn": "N",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "흰 가림막"
+     },
+     {
+      "kind": "card",
+      "label": "1 고래",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "2 피아노",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "3 사막",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "4 우주",
+      "color": "white"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "검은 가림막"
+     },
+     {
+      "kind": "card",
+      "label": "1",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "2",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "3",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "4",
+      "color": "black",
+      "back": true
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "흰 단서"
+     },
+     {
+      "kind": "tile",
+      "label": "낙타",
+      "color": "white",
+      "hl": true
+     },
+     {
+      "kind": "tile",
+      "label": "바다",
+      "color": "white",
+      "hl": true
+     },
+     {
+      "kind": "tile",
+      "label": "별",
+      "color": "white",
+      "hl": true
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "흰 팀 토큰"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "검은 팀 토큰"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "white"
+      },
+      {
+       "kind": "card",
+       "label": "3-1-4",
+       "color": "white"
+      }
+     ],
+     "note": "흰 팀 · 출제자"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "black"
+      },
+      {
+       "kind": "card",
+       "color": "black",
+       "back": true
+      }
+     ],
+     "note": "검은 팀 · 출제자"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "white"
+      }
+     ],
+     "note": "흰 팀"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "black"
+      }
+     ],
+     "note": "검은 팀"
+    }
+   }
+  },
+  {
+   "title": "1라운드 · 우리 팀 해독",
+   "text": "북이 단서를 읽으면 두 팀 모두 받아 적습니다. 원래는 검은 팀이 먼저 가로채기를 하지만 1라운드에는 하지 않습니다. 남(나)은 낙타=사막(3), 바다=고래(1), 별=우주(4)로 보고 3-1-4라고 답합니다.",
+   "turn": "S",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "흰 가림막"
+     },
+     {
+      "kind": "card",
+      "label": "1 고래",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "2 피아노",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "3 사막",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "4 우주",
+      "color": "white"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "검은 가림막"
+     },
+     {
+      "kind": "card",
+      "label": "1",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "2",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "3",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "4",
+      "color": "black",
+      "back": true
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "흰 단서"
+     },
+     {
+      "kind": "tile",
+      "label": "낙타",
+      "color": "white"
+     },
+     {
+      "kind": "tile",
+      "label": "바다",
+      "color": "white"
+     },
+     {
+      "kind": "tile",
+      "label": "별",
+      "color": "white"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "흰 팀 토큰"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "검은 팀 토큰"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "white"
+      },
+      {
+       "kind": "card",
+       "label": "3-1-4",
+       "color": "white"
+      }
+     ],
+     "note": "흰 팀 · 출제자"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "black"
+      },
+      {
+       "kind": "card",
+       "color": "black",
+       "back": true
+      }
+     ],
+     "note": "검은 팀 · 출제자"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "white"
+      },
+      {
+       "kind": "tile",
+       "label": "3-1-4",
+       "color": "white",
+       "hl": true
+      }
+     ],
+     "note": "흰 팀 · 해독 답"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "black"
+      }
+     ],
+     "note": "검은 팀"
+    }
+   }
+  },
+  {
+   "title": "1라운드 · 정답 공개",
+   "text": "북이 코드 카드를 보여 줍니다: 3-1-4. 우리 팀이 맞혀 토큰은 없습니다. 이제 검은 팀도 1번=바다, 3번=낙타, 4번=별이라는 단서를 적어 두었습니다. 다음 라운드부터 이것이 가로채기의 실마리가 됩니다.",
+   "turn": "N",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "흰 가림막"
+     },
+     {
+      "kind": "card",
+      "label": "1 고래",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "2 피아노",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "3 사막",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "4 우주",
+      "color": "white"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "검은 가림막"
+     },
+     {
+      "kind": "card",
+      "label": "1",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "2",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "3",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "4",
+      "color": "black",
+      "back": true
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "흰 단서"
+     },
+     {
+      "kind": "tile",
+      "label": "낙타",
+      "color": "white"
+     },
+     {
+      "kind": "tile",
+      "label": "바다",
+      "color": "white"
+     },
+     {
+      "kind": "tile",
+      "label": "별",
+      "color": "white"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "흰 팀 토큰"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "검은 팀 토큰"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "white"
+      },
+      {
+       "kind": "card",
+       "label": "3-1-4",
+       "color": "white",
+       "hl": true
+      }
+     ],
+     "note": "흰 팀 · 출제자"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "black"
+      },
+      {
+       "kind": "card",
+       "color": "black",
+       "back": true
+      }
+     ],
+     "note": "검은 팀 · 출제자"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "white"
+      },
+      {
+       "kind": "tile",
+       "label": "3-1-4",
+       "color": "white"
+      }
+     ],
+     "note": "흰 팀 · 해독 답"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "black"
+      }
+     ],
+     "note": "검은 팀"
+    }
+   }
+  },
+  {
+   "title": "1라운드 · 검은 팀 오해",
+   "text": "동이 단서 갈기·북극·선로를 읽고, 서가 2-1-4라고 답합니다. 정답은 2-4-1이라 자기 팀이 틀렸으므로 검은 팀이 오해 토큰(검은색)을 1개 받습니다. 오해 토큰 2개를 받으면 집니다.",
+   "turn": "E",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "흰 가림막"
+     },
+     {
+      "kind": "card",
+      "label": "1 고래",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "2 피아노",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "3 사막",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "4 우주",
+      "color": "white"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "검은 가림막"
+     },
+     {
+      "kind": "card",
+      "label": "1",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "2",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "3",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "4",
+      "color": "black",
+      "back": true
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "검은 단서"
+     },
+     {
+      "kind": "tile",
+      "label": "갈기",
+      "color": "black"
+     },
+     {
+      "kind": "tile",
+      "label": "북극",
+      "color": "black"
+     },
+     {
+      "kind": "tile",
+      "label": "선로",
+      "color": "black"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "흰 팀 토큰"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "검은 팀 토큰"
+     },
+     {
+      "kind": "token",
+      "label": "오해",
+      "color": "black",
+      "hl": true
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "white"
+      }
+     ],
+     "note": "흰 팀"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "black"
+      },
+      {
+       "kind": "card",
+       "label": "2-4-1",
+       "color": "black",
+       "hl": true
+      }
+     ],
+     "note": "검은 팀 · 출제자"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "white"
+      }
+     ],
+     "note": "흰 팀"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "black"
+      },
+      {
+       "kind": "tile",
+       "label": "2-1-4",
+       "color": "black",
+       "hl": true
+      }
+     ],
+     "note": "검은 팀 · 해독 답"
+    }
+   }
+  },
+  {
+   "title": "2라운드 · 남(나)이 출제",
+   "text": "이번 출제자는 남(나)과 서입니다. 남의 코드는 4-2-1. 4(우주)→로켓, 2(피아노)→건반, 1(고래)→작살로 적습니다. 같은 단서는 다시 쓸 수 없어 지난번 별·바다는 못 씁니다.",
+   "turn": "S",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "흰 가림막"
+     },
+     {
+      "kind": "card",
+      "label": "1 고래",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "2 피아노",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "3 사막",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "4 우주",
+      "color": "white"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "검은 가림막"
+     },
+     {
+      "kind": "card",
+      "label": "1",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "2",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "3",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "4",
+      "color": "black",
+      "back": true
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "흰 단서"
+     },
+     {
+      "kind": "tile",
+      "label": "로켓",
+      "color": "white",
+      "hl": true
+     },
+     {
+      "kind": "tile",
+      "label": "건반",
+      "color": "white",
+      "hl": true
+     },
+     {
+      "kind": "tile",
+      "label": "작살",
+      "color": "white",
+      "hl": true
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "흰 팀 토큰"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "검은 팀 토큰"
+     },
+     {
+      "kind": "token",
+      "label": "오해",
+      "color": "black"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "white"
+      }
+     ],
+     "note": "흰 팀"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "black"
+      }
+     ],
+     "note": "검은 팀"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "white"
+      },
+      {
+       "kind": "card",
+       "label": "4-2-1",
+       "color": "white",
+       "hl": true
+      }
+     ],
+     "note": "흰 팀 · 출제자"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "black"
+      },
+      {
+       "kind": "card",
+       "color": "black",
+       "back": true,
+       "hl": true
+      }
+     ],
+     "note": "검은 팀 · 출제자"
+    }
+   }
+  },
+  {
+   "title": "2라운드 · 상대의 가로채기",
+   "text": "2라운드부터는 상대 팀이 먼저 가로채기를 합니다. 검은 팀은 지난 단서 별(4)·바다(1)를 보고 로켓→4, 작살→1, 남은 건반→2로 짐작해 4-2-1이라고 말합니다. 이어서 우리 팀 북도 4-2-1이라고 답합니다.",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "흰 가림막"
+     },
+     {
+      "kind": "card",
+      "label": "1 고래",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "2 피아노",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "3 사막",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "4 우주",
+      "color": "white"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "검은 가림막"
+     },
+     {
+      "kind": "card",
+      "label": "1",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "2",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "3",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "4",
+      "color": "black",
+      "back": true
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "흰 단서"
+     },
+     {
+      "kind": "tile",
+      "label": "로켓",
+      "color": "white"
+     },
+     {
+      "kind": "tile",
+      "label": "건반",
+      "color": "white"
+     },
+     {
+      "kind": "tile",
+      "label": "작살",
+      "color": "white"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "흰 팀 토큰"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "검은 팀 토큰"
+     },
+     {
+      "kind": "token",
+      "label": "오해",
+      "color": "black"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "white"
+      },
+      {
+       "kind": "tile",
+       "label": "4-2-1",
+       "color": "white",
+       "hl": true
+      }
+     ],
+     "note": "흰 팀 · 해독 답"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "black"
+      },
+      {
+       "kind": "tile",
+       "label": "4-2-1",
+       "color": "black",
+       "hl": true
+      }
+     ],
+     "note": "가로채기 답"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "white"
+      },
+      {
+       "kind": "card",
+       "label": "4-2-1",
+       "color": "white"
+      }
+     ],
+     "note": "흰 팀 · 출제자"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "black"
+      },
+      {
+       "kind": "card",
+       "color": "black",
+       "back": true
+      }
+     ],
+     "note": "검은 팀 · 출제자"
+    }
+   }
+  },
+  {
+   "title": "2라운드 · 가로채기 성공",
+   "text": "정답은 4-2-1. 우리 팀도 맞혀 오해 토큰은 없지만, 검은 팀이 순서까지 맞혀 가로채기 토큰(흰색)을 받습니다. 가로채기 토큰 2개를 모으면 이깁니다. 단서가 지난 단서와 너무 가까우면 상대도 맞힙니다.",
+   "turn": "S",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "흰 가림막"
+     },
+     {
+      "kind": "card",
+      "label": "1 고래",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "2 피아노",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "3 사막",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "4 우주",
+      "color": "white"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "검은 가림막"
+     },
+     {
+      "kind": "card",
+      "label": "1",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "2",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "3",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "4",
+      "color": "black",
+      "back": true
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "흰 단서"
+     },
+     {
+      "kind": "tile",
+      "label": "로켓",
+      "color": "white"
+     },
+     {
+      "kind": "tile",
+      "label": "건반",
+      "color": "white"
+     },
+     {
+      "kind": "tile",
+      "label": "작살",
+      "color": "white"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "흰 팀 토큰"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "검은 팀 토큰"
+     },
+     {
+      "kind": "token",
+      "label": "오해",
+      "color": "black"
+     },
+     {
+      "kind": "token",
+      "label": "가로채기",
+      "color": "white",
+      "hl": true
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "white"
+      },
+      {
+       "kind": "tile",
+       "label": "4-2-1",
+       "color": "white"
+      }
+     ],
+     "note": "흰 팀 · 해독 답"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "black"
+      },
+      {
+       "kind": "tile",
+       "label": "4-2-1",
+       "color": "black"
+      }
+     ],
+     "note": "가로채기 답"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "white"
+      },
+      {
+       "kind": "card",
+       "label": "4-2-1",
+       "color": "white",
+       "hl": true
+      }
+     ],
+     "note": "흰 팀 · 출제자"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "black"
+      },
+      {
+       "kind": "card",
+       "color": "black",
+       "back": true
+      }
+     ],
+     "note": "검은 팀 · 출제자"
+    }
+   }
+  },
+  {
+   "title": "2라운드 · 우리 가로채기 실패",
+   "text": "서의 단서는 기적·얼룩말·펭귄. 우리 팀은 선로(1)·갈기(2)·북극(4)을 떠올려 1-2-4로 가로채기를 시도했지만 정답은 1-2-3이라 실패입니다. 가로채기는 틀려도 벌칙이 없습니다. 동은 맞혀서 토큰 변화가 없습니다.",
+   "turn": "W",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "흰 가림막"
+     },
+     {
+      "kind": "card",
+      "label": "1 고래",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "2 피아노",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "3 사막",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "4 우주",
+      "color": "white"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "검은 가림막"
+     },
+     {
+      "kind": "card",
+      "label": "1",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "2",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "3",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "4",
+      "color": "black",
+      "back": true
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "검은 단서"
+     },
+     {
+      "kind": "tile",
+      "label": "기적",
+      "color": "black"
+     },
+     {
+      "kind": "tile",
+      "label": "얼룩말",
+      "color": "black"
+     },
+     {
+      "kind": "tile",
+      "label": "펭귄",
+      "color": "black"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "흰 팀 토큰"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "검은 팀 토큰"
+     },
+     {
+      "kind": "token",
+      "label": "오해",
+      "color": "black"
+     },
+     {
+      "kind": "token",
+      "label": "가로채기",
+      "color": "white"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "white"
+      }
+     ],
+     "note": "흰 팀"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "black"
+      },
+      {
+       "kind": "tile",
+       "label": "1-2-3",
+       "color": "black",
+       "hl": true
+      }
+     ],
+     "note": "검은 팀 · 해독 답"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "white"
+      },
+      {
+       "kind": "tile",
+       "label": "1-2-4",
+       "color": "white",
+       "hl": true
+      }
+     ],
+     "note": "가로채기 답"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "black"
+      },
+      {
+       "kind": "card",
+       "label": "1-2-3",
+       "color": "black",
+       "hl": true
+      }
+     ],
+     "note": "검은 팀 · 출제자"
+    }
+   }
+  },
+  {
+   "title": "3라운드 · 검은 팀 두 번째 오해",
+   "text": "3라운드 우리 팀 차례는 토큰 없이 지나갔습니다. 검은 팀 출제자 동이 그림자·곰·털을 읽었는데 서가 3-2-4라고 답했고, 정답은 3-4-2였습니다. 자기 팀이 틀렸으니 검은 팀은 오해 토큰을 하나 더 받습니다.",
+   "turn": "E",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "흰 가림막"
+     },
+     {
+      "kind": "card",
+      "label": "1 고래",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "2 피아노",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "3 사막",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "4 우주",
+      "color": "white"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "검은 가림막"
+     },
+     {
+      "kind": "card",
+      "label": "1",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "2",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "3",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "4",
+      "color": "black",
+      "back": true
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "검은 단서"
+     },
+     {
+      "kind": "tile",
+      "label": "그림자",
+      "color": "black"
+     },
+     {
+      "kind": "tile",
+      "label": "곰",
+      "color": "black"
+     },
+     {
+      "kind": "tile",
+      "label": "털",
+      "color": "black"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "흰 팀 토큰"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "검은 팀 토큰"
+     },
+     {
+      "kind": "token",
+      "label": "오해",
+      "color": "black"
+     },
+     {
+      "kind": "token",
+      "label": "가로채기",
+      "color": "white"
+     },
+     {
+      "kind": "token",
+      "label": "오해",
+      "color": "black",
+      "hl": true
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "white"
+      }
+     ],
+     "note": "흰 팀"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "black"
+      },
+      {
+       "kind": "card",
+       "label": "3-4-2",
+       "color": "black",
+       "hl": true
+      }
+     ],
+     "note": "검은 팀 · 출제자"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "white"
+      }
+     ],
+     "note": "흰 팀"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "black"
+      },
+      {
+       "kind": "tile",
+       "label": "3-2-4",
+       "color": "black",
+       "hl": true
+      }
+     ],
+     "note": "검은 팀 · 해독 답"
+    }
+   }
+  },
+  {
+   "title": "라운드 끝 · 흰 팀 승리",
+   "text": "라운드가 끝나면 승패를 봅니다. 검은 팀은 오해 토큰이 2개라 지고 흰 팀이 이깁니다. 두 팀이 같은 라운드에 조건을 채우거나 8라운드까지 승패가 없으면 가로채기 +1, 오해 -1로 점수를 내 비교합니다.",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "흰 가림막"
+     },
+     {
+      "kind": "card",
+      "label": "1 고래",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "2 피아노",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "3 사막",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "4 우주",
+      "color": "white"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "검은 가림막"
+     },
+     {
+      "kind": "card",
+      "label": "1",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "2",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "3",
+      "color": "black",
+      "back": true
+     },
+     {
+      "kind": "card",
+      "label": "4",
+      "color": "black",
+      "back": true
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "흰 팀 토큰"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "검은 팀 토큰"
+     },
+     {
+      "kind": "token",
+      "label": "오해",
+      "color": "black"
+     },
+     {
+      "kind": "token",
+      "label": "가로채기",
+      "color": "white"
+     },
+     {
+      "kind": "token",
+      "label": "오해",
+      "color": "black"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "white"
+      }
+     ],
+     "note": "흰 팀"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "black"
+      }
+     ],
+     "note": "검은 팀"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "white"
+      }
+     ],
+     "note": "흰 팀"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "pawn",
+       "color": "black"
+      }
+     ],
+     "note": "검은 팀"
+    }
+   },
+   "score": {
+    "N": "승리",
+    "E": "패배",
+    "S": "승리",
+    "W": "패배"
+   }
+  }
+ ]
+}

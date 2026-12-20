@@ -1,0 +1,1667 @@
+{
+ "seats": [
+  "N",
+  "E",
+  "S",
+  "W"
+ ],
+ "names": {
+  "S": "나"
+ },
+ "steps": [
+  {
+   "title": "세팅",
+   "text": "새 카드 3장을 트레이에 펼치고 먹이 주사위 5개를 모이통에 던집니다. 각자 새 카드 5장, 먹이 5개(종류별 1개), 보너스 카드 2장, 행동 큐브 8개를 받습니다. 목표판은 입문용 파랑 면을 씁니다. 가운데 아래 세 줄은 내(남) 개인판입니다. 새 이름·점수는 설명용 예시입니다.",
+   "center": [
+    [
+     {
+      "kind": "die",
+      "label": "씨앗",
+      "color": "yellow"
+     },
+     {
+      "kind": "die",
+      "label": "열매",
+      "color": "red"
+     },
+     {
+      "kind": "die",
+      "label": "벌레",
+      "color": "pink"
+     },
+     {
+      "kind": "die",
+      "label": "물고기",
+      "color": "blue"
+     },
+     {
+      "kind": "die",
+      "label": "쥐",
+      "color": "gray"
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "백로",
+      "color": "teal"
+     },
+     {
+      "kind": "card",
+      "label": "매",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "까마귀",
+      "color": "yellow"
+     },
+     {
+      "kind": "card",
+      "back": true
+     },
+     {
+      "kind": "label",
+      "label": "1R목표:숲",
+      "color": "blue"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "숲",
+      "color": "green"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "초원",
+      "color": "yellow"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "습지",
+      "color": "teal"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "새 5장·먹이 5개"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "새 5장·먹이 5개"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "새 5장·먹이 5개"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true,
+       "hl": true
+      },
+      {
+       "kind": "token",
+       "label": "씨앗",
+       "color": "yellow",
+       "hl": true
+      },
+      {
+       "kind": "token",
+       "label": "열매",
+       "color": "red",
+       "hl": true
+      },
+      {
+       "kind": "token",
+       "label": "벌레",
+       "color": "pink",
+       "hl": true
+      },
+      {
+       "kind": "token",
+       "label": "물고기",
+       "color": "blue",
+       "hl": true
+      },
+      {
+       "kind": "token",
+       "label": "쥐",
+       "color": "gray",
+       "hl": true
+      }
+     ],
+     "note": "새 5장·보너스 2장"
+    }
+   }
+  },
+  {
+   "title": "시작 손패 고르기",
+   "text": "새 카드는 원하는 만큼 남기고, 남긴 장수만큼 먹이를 버립니다. 그래서 카드와 먹이를 합쳐 늘 5개입니다. 나는 박새·어치·참새 3장과 씨앗·열매 2개를 남겼습니다. 보너스 카드도 2장 중 1장만 남깁니다.",
+   "center": [
+    [
+     {
+      "kind": "die",
+      "label": "씨앗",
+      "color": "yellow"
+     },
+     {
+      "kind": "die",
+      "label": "열매",
+      "color": "red"
+     },
+     {
+      "kind": "die",
+      "label": "벌레",
+      "color": "pink"
+     },
+     {
+      "kind": "die",
+      "label": "물고기",
+      "color": "blue"
+     },
+     {
+      "kind": "die",
+      "label": "쥐",
+      "color": "gray"
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "백로",
+      "color": "teal"
+     },
+     {
+      "kind": "card",
+      "label": "매",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "까마귀",
+      "color": "yellow"
+     },
+     {
+      "kind": "card",
+      "back": true
+     },
+     {
+      "kind": "label",
+      "label": "1R목표:숲",
+      "color": "blue"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "숲",
+      "color": "green"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "초원",
+      "color": "yellow"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "습지",
+      "color": "teal"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "새 2장·먹이 3개"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "새 4장·먹이 1개"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "새 3장·먹이 2개"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "박새",
+       "color": "green",
+       "hl": true
+      },
+      {
+       "kind": "card",
+       "label": "어치",
+       "color": "green",
+       "hl": true
+      },
+      {
+       "kind": "card",
+       "label": "참새",
+       "color": "yellow",
+       "hl": true
+      },
+      {
+       "kind": "token",
+       "label": "씨앗",
+       "color": "yellow",
+       "hl": true
+      },
+      {
+       "kind": "token",
+       "label": "열매",
+       "color": "red",
+       "hl": true
+      },
+      {
+       "kind": "card",
+       "label": "보너스",
+       "color": "orange",
+       "hl": true
+      }
+     ],
+     "note": "버림: 새 2장·먹이 3개"
+    }
+   }
+  },
+  {
+   "title": "1차례 · 새 내려놓기",
+   "text": "내가 시작 플레이어입니다. 큐브를 개인판 맨 위 '새 내려놓기' 줄 1열에 놓고, 박새(숲 새, 먹이 비용 씨앗 1)를 숲 줄 맨 왼쪽 칸에 놓습니다. 1열은 알 비용이 없어 씨앗만 냅니다. 다음은 서→북→동 차례입니다.",
+   "turn": "S",
+   "center": [
+    [
+     {
+      "kind": "die",
+      "label": "씨앗",
+      "color": "yellow"
+     },
+     {
+      "kind": "die",
+      "label": "열매",
+      "color": "red"
+     },
+     {
+      "kind": "die",
+      "label": "벌레",
+      "color": "pink"
+     },
+     {
+      "kind": "die",
+      "label": "물고기",
+      "color": "blue"
+     },
+     {
+      "kind": "die",
+      "label": "쥐",
+      "color": "gray"
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "백로",
+      "color": "teal"
+     },
+     {
+      "kind": "card",
+      "label": "매",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "까마귀",
+      "color": "yellow"
+     },
+     {
+      "kind": "card",
+      "back": true
+     },
+     {
+      "kind": "label",
+      "label": "1R목표:숲",
+      "color": "blue"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "숲",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "박새",
+      "color": "green",
+      "hl": true
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "초원",
+      "color": "yellow"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "습지",
+      "color": "teal"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "큐브 8개 남음"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "큐브 8개 남음"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "큐브 8개 남음"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      },
+      {
+       "kind": "card",
+       "label": "보너스",
+       "color": "orange"
+      },
+      {
+       "kind": "token",
+       "label": "열매",
+       "color": "red"
+      }
+     ],
+     "note": "손패 2장 · 큐브 7개"
+    }
+   }
+  },
+  {
+   "title": "2차례 · 알 낳기",
+   "text": "세 사람이 차례를 마치고 다시 내 차례입니다. 초원 줄의 가장 왼쪽 빈칸(1열)에 큐브를 놓고, 칸에 적힌 수인 알 2개를 낳습니다. 알은 새 카드 위에 올리고 카드의 알 한도를 넘을 수 없습니다. 박새(한도 2)에 2개를 올립니다.",
+   "turn": "S",
+   "center": [
+    [
+     {
+      "kind": "die",
+      "label": "씨앗",
+      "color": "yellow"
+     },
+     {
+      "kind": "die",
+      "label": "열매",
+      "color": "red"
+     },
+     {
+      "kind": "die",
+      "label": "벌레",
+      "color": "pink"
+     },
+     {
+      "kind": "die",
+      "label": "물고기",
+      "color": "blue"
+     },
+     {
+      "kind": "die",
+      "label": "쥐",
+      "color": "gray"
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "백로",
+      "color": "teal"
+     },
+     {
+      "kind": "card",
+      "label": "매",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "까마귀",
+      "color": "yellow"
+     },
+     {
+      "kind": "card",
+      "back": true
+     },
+     {
+      "kind": "label",
+      "label": "1R목표:숲",
+      "color": "blue"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "숲",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "박새",
+      "color": "green"
+     },
+     {
+      "kind": "token",
+      "label": "알2",
+      "color": "white",
+      "hl": true
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "초원",
+      "color": "yellow"
+     },
+     {
+      "kind": "cube",
+      "color": "blue",
+      "hl": true
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "습지",
+      "color": "teal"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "큐브 7개 남음"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "큐브 7개 남음"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "큐브 7개 남음"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      },
+      {
+       "kind": "card",
+       "label": "보너스",
+       "color": "orange"
+      },
+      {
+       "kind": "token",
+       "label": "열매",
+       "color": "red"
+      }
+     ],
+     "note": "손패 2장 · 큐브 6개"
+    }
+   }
+  },
+  {
+   "title": "3차례 · 2열에 새 놓기",
+   "text": "어치(숲 새, 열매 1)를 숲 줄 다음 빈칸인 2열에 놓습니다. 새를 놓는 열에 따라 알 비용이 붙습니다: 1열 0개, 2·3열 1개, 4·5열 2개. 그래서 열매 1개와 박새 위 알 1개를 냅니다.",
+   "turn": "S",
+   "center": [
+    [
+     {
+      "kind": "die",
+      "label": "씨앗",
+      "color": "yellow"
+     },
+     {
+      "kind": "die",
+      "label": "열매",
+      "color": "red"
+     },
+     {
+      "kind": "die",
+      "label": "벌레",
+      "color": "pink"
+     },
+     {
+      "kind": "die",
+      "label": "물고기",
+      "color": "blue"
+     },
+     {
+      "kind": "die",
+      "label": "쥐",
+      "color": "gray"
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "백로",
+      "color": "teal"
+     },
+     {
+      "kind": "card",
+      "label": "매",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "까마귀",
+      "color": "yellow"
+     },
+     {
+      "kind": "card",
+      "back": true
+     },
+     {
+      "kind": "label",
+      "label": "1R목표:숲",
+      "color": "blue"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "숲",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "박새",
+      "color": "green"
+     },
+     {
+      "kind": "token",
+      "label": "알1",
+      "color": "white",
+      "hl": true
+     },
+     {
+      "kind": "card",
+      "label": "어치",
+      "color": "green",
+      "hl": true
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "초원",
+      "color": "yellow"
+     },
+     {
+      "kind": "cube",
+      "color": "blue"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "습지",
+      "color": "teal"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "큐브 6개 남음"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "큐브 6개 남음"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "큐브 6개 남음"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      },
+      {
+       "kind": "card",
+       "label": "보너스",
+       "color": "orange"
+      }
+     ],
+     "note": "손패 1장 · 큐브 5개"
+    }
+   }
+  },
+  {
+   "title": "4차례 · 먹이 얻기",
+   "text": "숲 줄의 가장 왼쪽 빈칸은 이제 3열이고, 적힌 수는 주사위 2개입니다. 큐브를 놓고 모이통에서 벌레·물고기 주사위를 꺼내 같은 먹이 토큰을 가져옵니다. 모이통이 비면 주사위 5개를 다시 던집니다.",
+   "turn": "S",
+   "center": [
+    [
+     {
+      "kind": "die",
+      "label": "씨앗",
+      "color": "yellow"
+     },
+     {
+      "kind": "die",
+      "label": "열매",
+      "color": "red"
+     },
+     {
+      "kind": "die",
+      "label": "쥐",
+      "color": "gray"
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "백로",
+      "color": "teal"
+     },
+     {
+      "kind": "card",
+      "label": "매",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "까마귀",
+      "color": "yellow"
+     },
+     {
+      "kind": "card",
+      "back": true
+     },
+     {
+      "kind": "label",
+      "label": "1R목표:숲",
+      "color": "blue"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "숲",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "박새",
+      "color": "green"
+     },
+     {
+      "kind": "token",
+      "label": "알1",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "어치",
+      "color": "green"
+     },
+     {
+      "kind": "cube",
+      "color": "blue",
+      "hl": true
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "초원",
+      "color": "yellow"
+     },
+     {
+      "kind": "cube",
+      "color": "blue"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "습지",
+      "color": "teal"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "큐브 5개 남음"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "큐브 5개 남음"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "큐브 5개 남음"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      },
+      {
+       "kind": "card",
+       "label": "보너스",
+       "color": "orange"
+      },
+      {
+       "kind": "token",
+       "label": "벌레",
+       "color": "pink",
+       "hl": true
+      },
+      {
+       "kind": "token",
+       "label": "물고기",
+       "color": "blue",
+       "hl": true
+      }
+     ],
+     "note": "손패 1장 · 큐브 4개"
+    }
+   }
+  },
+  {
+   "title": "갈색 능력 발동",
+   "text": "먹이를 얻은 뒤 큐브를 숲 줄 오른쪽에서 왼쪽으로 옮기며 새들의 갈색 '활성화' 능력을 원하는 대로 씁니다. 어치는 갈색 능력이 없어 지나가고, 박새 능력으로 공급처의 씨앗 1개를 박새 위에 저장합니다. 저장한 먹이는 끝에 1개당 1점입니다.",
+   "turn": "S",
+   "center": [
+    [
+     {
+      "kind": "die",
+      "label": "씨앗",
+      "color": "yellow"
+     },
+     {
+      "kind": "die",
+      "label": "열매",
+      "color": "red"
+     },
+     {
+      "kind": "die",
+      "label": "쥐",
+      "color": "gray"
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "백로",
+      "color": "teal"
+     },
+     {
+      "kind": "card",
+      "label": "매",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "까마귀",
+      "color": "yellow"
+     },
+     {
+      "kind": "card",
+      "back": true
+     },
+     {
+      "kind": "label",
+      "label": "1R목표:숲",
+      "color": "blue"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "숲",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "박새",
+      "color": "green"
+     },
+     {
+      "kind": "token",
+      "label": "알1",
+      "color": "white"
+     },
+     {
+      "kind": "token",
+      "label": "씨앗",
+      "color": "yellow",
+      "hl": true
+     },
+     {
+      "kind": "card",
+      "label": "어치",
+      "color": "green"
+     },
+     {
+      "kind": "cube",
+      "color": "blue"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "초원",
+      "color": "yellow"
+     },
+     {
+      "kind": "cube",
+      "color": "blue"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "습지",
+      "color": "teal"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "큐브 5개 남음"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "큐브 5개 남음"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "큐브 5개 남음"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      },
+      {
+       "kind": "card",
+       "label": "보너스",
+       "color": "orange"
+      },
+      {
+       "kind": "token",
+       "label": "벌레",
+       "color": "pink"
+      },
+      {
+       "kind": "token",
+       "label": "물고기",
+       "color": "blue"
+      }
+     ],
+     "note": "손패 1장 · 큐브 4개"
+    }
+   }
+  },
+  {
+   "title": "5차례 · 카드 뽑기",
+   "text": "습지 줄 1열에 큐브를 놓고 적힌 수인 카드 1장을 가져옵니다. 트레이의 앞면 카드나 덱 맨 위에서 고를 수 있고, 손패 제한은 없습니다. 트레이의 백로를 가져왔고, 빈자리는 차례가 끝날 때 덱에서 채웁니다(올빼미).",
+   "turn": "S",
+   "center": [
+    [
+     {
+      "kind": "die",
+      "label": "씨앗",
+      "color": "yellow"
+     },
+     {
+      "kind": "die",
+      "label": "열매",
+      "color": "red"
+     },
+     {
+      "kind": "die",
+      "label": "쥐",
+      "color": "gray"
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "올빼미",
+      "color": "green",
+      "hl": true
+     },
+     {
+      "kind": "card",
+      "label": "매",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "까마귀",
+      "color": "yellow"
+     },
+     {
+      "kind": "card",
+      "back": true
+     },
+     {
+      "kind": "label",
+      "label": "1R목표:숲",
+      "color": "blue"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "숲",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "박새",
+      "color": "green"
+     },
+     {
+      "kind": "token",
+      "label": "알1",
+      "color": "white"
+     },
+     {
+      "kind": "token",
+      "label": "씨앗",
+      "color": "yellow"
+     },
+     {
+      "kind": "card",
+      "label": "어치",
+      "color": "green"
+     },
+     {
+      "kind": "cube",
+      "color": "blue"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "초원",
+      "color": "yellow"
+     },
+     {
+      "kind": "cube",
+      "color": "blue"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "습지",
+      "color": "teal"
+     },
+     {
+      "kind": "cube",
+      "color": "blue",
+      "hl": true
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "큐브 4개 남음"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "큐브 4개 남음"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "큐브 4개 남음"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      },
+      {
+       "kind": "card",
+       "label": "보너스",
+       "color": "orange"
+      },
+      {
+       "kind": "token",
+       "label": "벌레",
+       "color": "pink"
+      },
+      {
+       "kind": "token",
+       "label": "물고기",
+       "color": "blue"
+      }
+     ],
+     "note": "손패 2장 · 큐브 3개"
+    }
+   }
+  },
+  {
+   "title": "1라운드 끝 · 목표 채점",
+   "text": "남은 세 차례(참새 놓기, 알 낳기 2번)까지 큐브 8개를 다 쓰면 라운드가 끝납니다. 큐브를 거두고 목표 '숲의 새'를 셉니다. 파랑 면은 1마리당 1점이라 나는 2점입니다. 큐브 1개가 목표판에 남아 2라운드는 7번만 둡니다. 트레이 3장은 새로 펼치고, 시작 플레이어 토큰은 왼쪽(서)에게 넘깁니다.",
+   "center": [
+    [
+     {
+      "kind": "die",
+      "label": "씨앗",
+      "color": "yellow"
+     },
+     {
+      "kind": "die",
+      "label": "열매",
+      "color": "red"
+     },
+     {
+      "kind": "die",
+      "label": "쥐",
+      "color": "gray"
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "독수리",
+      "color": "green",
+      "hl": true
+     },
+     {
+      "kind": "card",
+      "label": "비둘기",
+      "color": "yellow",
+      "hl": true
+     },
+     {
+      "kind": "card",
+      "label": "갈매기",
+      "color": "teal",
+      "hl": true
+     },
+     {
+      "kind": "card",
+      "back": true
+     },
+     {
+      "kind": "label",
+      "label": "2R목표",
+      "color": "blue"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "숲",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "박새",
+      "color": "green"
+     },
+     {
+      "kind": "token",
+      "label": "알2",
+      "color": "white"
+     },
+     {
+      "kind": "token",
+      "label": "씨앗",
+      "color": "yellow"
+     },
+     {
+      "kind": "card",
+      "label": "어치",
+      "color": "green"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "초원",
+      "color": "yellow"
+     },
+     {
+      "kind": "card",
+      "label": "참새",
+      "color": "yellow"
+     },
+     {
+      "kind": "token",
+      "label": "알3",
+      "color": "white"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "습지",
+      "color": "teal"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      },
+      {
+       "kind": "cube",
+       "label": "목표3",
+       "color": "red",
+       "hl": true
+      }
+     ],
+     "note": "다음 라운드 큐브 7개"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      },
+      {
+       "kind": "cube",
+       "label": "목표1",
+       "color": "yellow",
+       "hl": true
+      }
+     ],
+     "note": "다음 라운드 큐브 7개"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      },
+      {
+       "kind": "cube",
+       "label": "목표2",
+       "color": "purple",
+       "hl": true
+      }
+     ],
+     "note": "다음 시작 플레이어"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      },
+      {
+       "kind": "card",
+       "label": "보너스",
+       "color": "orange"
+      },
+      {
+       "kind": "token",
+       "label": "물고기",
+       "color": "blue"
+      },
+      {
+       "kind": "cube",
+       "label": "목표2",
+       "color": "blue",
+       "hl": true
+      }
+     ],
+     "note": "손패 1장 · 큐브 7개"
+    }
+   }
+  },
+  {
+   "title": "4라운드 끝 · 내 개인판",
+   "text": "라운드마다 차례가 8·7·6·5번으로 줄며 4라운드가 끝났습니다. 내 개인판의 새 8마리(카드 숫자가 새 점수), 새 위의 알 9개, 저장한 씨앗 3개, 새 아래 끼운 카드 4장이 모두 점수입니다. 목표 큐브 4개는 2·3·4·5점입니다.",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "숲",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "박새 2",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "어치 4",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "올빼미 6",
+      "color": "green"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "초원",
+      "color": "yellow"
+     },
+     {
+      "kind": "card",
+      "label": "참새 3",
+      "color": "yellow"
+     },
+     {
+      "kind": "card",
+      "label": "꿩 5",
+      "color": "yellow"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "습지",
+      "color": "teal"
+     },
+     {
+      "kind": "card",
+      "label": "백로 5",
+      "color": "teal"
+     },
+     {
+      "kind": "card",
+      "label": "오리 3",
+      "color": "teal"
+     },
+     {
+      "kind": "card",
+      "label": "왜가리 7",
+      "color": "teal"
+     }
+    ],
+    [
+     {
+      "kind": "token",
+      "label": "알 9",
+      "color": "white"
+     },
+     {
+      "kind": "token",
+      "label": "씨앗 3",
+      "color": "yellow"
+     },
+     {
+      "kind": "card",
+      "label": "끼운 4장",
+      "color": "gray"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [],
+     "note": "점수 계산 중"
+    },
+    "E": {
+     "pieces": [],
+     "note": "점수 계산 중"
+    },
+    "W": {
+     "pieces": [],
+     "note": "점수 계산 중"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "cube",
+       "label": "1R 2",
+       "color": "blue"
+      },
+      {
+       "kind": "cube",
+       "label": "2R 3",
+       "color": "blue"
+      },
+      {
+       "kind": "cube",
+       "label": "3R 4",
+       "color": "blue"
+      },
+      {
+       "kind": "cube",
+       "label": "4R 5",
+       "color": "blue"
+      },
+      {
+       "kind": "card",
+       "label": "보너스",
+       "color": "orange"
+      }
+     ],
+     "note": "목표 큐브 4개"
+    }
+   }
+  },
+  {
+   "title": "점수 합산",
+   "text": "새 2+4+6+3+5+5+3+7=35, 보너스 카드 7, 목표 2+3+4+5=14, 알 9, 저장한 먹이 3, 끼운 카드 4. 합계 35+7+14+9+3+4=72점으로 1등입니다. 점수가 같으면 쓰지 않고 남은 먹이 토큰이 많은 사람이 이깁니다.",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "숲",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "박새 2",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "어치 4",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "올빼미 6",
+      "color": "green"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "초원",
+      "color": "yellow"
+     },
+     {
+      "kind": "card",
+      "label": "참새 3",
+      "color": "yellow"
+     },
+     {
+      "kind": "card",
+      "label": "꿩 5",
+      "color": "yellow"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "습지",
+      "color": "teal"
+     },
+     {
+      "kind": "card",
+      "label": "백로 5",
+      "color": "teal"
+     },
+     {
+      "kind": "card",
+      "label": "오리 3",
+      "color": "teal"
+     },
+     {
+      "kind": "card",
+      "label": "왜가리 7",
+      "color": "teal"
+     }
+    ],
+    [
+     {
+      "kind": "token",
+      "label": "알 9",
+      "color": "white"
+     },
+     {
+      "kind": "token",
+      "label": "씨앗 3",
+      "color": "yellow"
+     },
+     {
+      "kind": "card",
+      "label": "끼운 4장",
+      "color": "gray"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "합계 64",
+       "color": "red",
+       "hl": true
+      }
+     ],
+     "note": "64점"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "합계 69",
+       "color": "yellow",
+       "hl": true
+      }
+     ],
+     "note": "69점"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "합계 58",
+       "color": "purple",
+       "hl": true
+      }
+     ],
+     "note": "58점"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "새 35",
+       "color": "green",
+       "hl": true
+      },
+      {
+       "kind": "token",
+       "label": "보너스 7",
+       "color": "orange",
+       "hl": true
+      },
+      {
+       "kind": "token",
+       "label": "목표 14",
+       "color": "blue",
+       "hl": true
+      },
+      {
+       "kind": "token",
+       "label": "알 9",
+       "color": "white",
+       "hl": true
+      },
+      {
+       "kind": "token",
+       "label": "먹이 3",
+       "color": "yellow",
+       "hl": true
+      },
+      {
+       "kind": "token",
+       "label": "카드 4",
+       "color": "purple",
+       "hl": true
+      }
+     ],
+     "note": "합계 72점"
+    }
+   },
+   "score": {
+    "N": 64,
+    "E": 69,
+    "S": 72,
+    "W": 58
+   }
+  }
+ ]
+}
