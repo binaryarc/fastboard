@@ -1,5 +1,6 @@
 ---
 // 모든 페이지 공통 레이아웃. SEO 메타(canonical·OG·JSON-LD)는 여기서만 관리한다(docs/SEO.md).
+import { getCollection } from 'astro:content';
 import '../styles/global.css';
 
 interface Props {
@@ -16,6 +17,8 @@ const fullTitle = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
 const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+// 모든 페이지 헤더의 게임 목록 메뉴(다른 게임으로 바로 이동)
+const games = (await getCollection('games')).sort((a, b) => a.data.name.localeCompare(b.data.name, 'ko'));
 ---
 
 <!doctype html>
@@ -48,8 +51,24 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <header class="site-header">
       <a href="/" class="brand">fast<span>board</span></a>
       <nav aria-label="주요 메뉴">
-        <a href="/games/">게임</a>
-        <a href="/score/">점수표</a>
+        <details class="game-menu">
+          <summary>게임 목록</summary>
+          <ul>
+            {
+              games.map((g) => (
+                <li>
+                  <a href={`/games/${g.id}/`}>{g.data.name}</a>
+                  <a class="sheet-link" href={`/games/${g.id}/score/`}>
+                    {g.data.scoring.type === 'notes' ? '노트' : '점수표'}
+                  </a>
+                </li>
+              ))
+            }
+            <li class="all"><a href="/games/">전체 게임 보기</a></li>
+            <li class="all"><a href="/score/">범용 점수표</a></li>
+          </ul>
+        </details>
+        <a href="/recommend/">추천</a>
       </nav>
     </header>
     <main>

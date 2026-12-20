@@ -232,6 +232,29 @@ figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 6px; line-heigh
 .decrypto-result { font-size: 1.15rem; font-weight: 700; color: var(--sheet-ink); padding: 8px 0; }
 @media (max-width: 380px) { .tokens { grid-template-columns: 1fr; } }
 
+/* ── 고정 헤더 + 게임 목록 메뉴 ─────────────────────── */
+.site-header { position: sticky; top: 0; z-index: 20; background: rgb(255 255 255 / 0.96); backdrop-filter: blur(6px); }
+.site-header nav { align-items: center; }
+.game-menu { position: relative; }
+.game-menu summary {
+  list-style: none; cursor: pointer; padding: 8px 12px; border-radius: 10px; font-weight: 700;
+  border: 1.5px solid var(--felt); color: var(--felt); min-height: 40px; display: flex; align-items: center; gap: 4px;
+}
+.game-menu summary::-webkit-details-marker { display: none; }
+.game-menu summary::after { content: '▾'; font-size: 0.8em; }
+.game-menu[open] summary { background: var(--felt); color: #fff; }
+.game-menu ul {
+  position: absolute; right: 0; top: calc(100% + 6px); min-width: 230px; margin: 0; padding: 6px;
+  list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.14);
+}
+.game-menu li { display: flex; align-items: center; gap: 4px; }
+.game-menu li a { flex: 1; padding: 11px 10px; border-radius: 8px; text-decoration: none; }
+.game-menu li a:hover { background: var(--surface); }
+.game-menu li a.sheet-link { flex: none; font-size: 0.8rem; color: var(--felt); border: 1px solid var(--line); padding: 6px 8px; }
+.game-menu li.all { border-top: 1px solid var(--line); }
+.game-menu li.all a { color: var(--muted); font-size: 0.9rem; }
+
 /* ── 게임 추천 ─────────────────────────────────────── */
 .recommender fieldset { border: 0; padding: 0; margin: 0 0 14px; }
 .recommender legend { font-weight: 700; margin-bottom: 6px; }
