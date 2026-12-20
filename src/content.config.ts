@@ -2,6 +2,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { PIECE_COLORS, PIECE_KINDS } from './lib/demo';
 
 const category = z.object({
   id: z.string(),
@@ -79,4 +80,35 @@ const games = defineCollection({
   }),
 });
 
-export const collections = { games };
+// 예시 진행 보기(팝업) 시나리오. 파일 이름 = 게임 id. 형식 설명: src/lib/demo.ts
+const seat = z.enum(['N', 'E', 'S', 'W']);
+const piece = z.object({
+  kind: z.enum(PIECE_KINDS),
+  label: z.string().max(8).optional(),
+  color: z.enum(PIECE_COLORS).optional(),
+  back: z.boolean().optional(),
+  hl: z.boolean().optional(),
+});
+const demos = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/data/demos' }),
+  schema: z.object({
+    seats: z.array(seat).min(2).max(4),
+    names: z.partialRecord(seat, z.string().max(6)).optional(),
+    steps: z
+      .array(
+        z.object({
+          title: z.string().max(30),
+          text: z.string().max(240),
+          turn: seat.optional(),
+          center: z.array(z.array(piece)).default([]),
+          seats: z
+            .partialRecord(seat, z.object({ pieces: z.array(piece).default([]), note: z.string().max(24).optional() }))
+            .default({}),
+          score: z.partialRecord(seat, z.union([z.number(), z.string().max(8)])).optional(),
+        }),
+      )
+      .min(3),
+  }),
+});
+
+export const collections = { games, demos };

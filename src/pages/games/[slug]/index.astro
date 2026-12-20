@@ -1,6 +1,7 @@
 ---
 // 게임 가이드: 세팅 → 진행 → 점수 계산 순서. 검색 키워드 "<게임명> 세팅/룰/점수 계산"을 겨냥한다.
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import DemoPlayer from '../../../components/DemoPlayer';
 import Base from '../../../layouts/Base.astro';
 import SetupFigure from '../../../components/SetupFigure.astro';
 import { DIFFICULTY_LABEL } from '../../../lib/recommend';
@@ -13,6 +14,8 @@ export async function getStaticPaths() {
 
 const { game } = Astro.props as { game: CollectionEntry<'games'> };
 const g = game.data;
+// 예시 진행 시나리오가 있는 게임만 버튼을 보여 준다
+const demo = await getEntry('demos', game.id);
 const sheetName = sheetNameOf(g.scoring);
 const url = (p: string) => new URL(p, Astro.site).href;
 const jsonLd = {
@@ -42,6 +45,7 @@ const jsonLd = {
   </p>
   <p>{g.summary}</p>
   <a class="button primary block" href={`/games/${game.id}/score/`}>{g.name} {sheetName} 열기</a>
+  {demo && <DemoPlayer client:visible gameName={g.name} demo={demo.data} />}
 
   {
     !g.reviewed && (
