@@ -1,0 +1,73 @@
+# 정적 빌드(dist/)를 OCI proxy 서버의 Nginx 웹 루트로 배포한다.
+# 저장소 변수 DEPLOY_ENABLED=true 와 아래 시크릿이 준비되기 전에는 실행되지 않는다(docs/DEPLOY.md).
+#   vars:    DEPLOY_ENABLED, SITE_URL
+#   secrets: DEPLOY_KEY, DEPLOY_HOST, DEPLOY_USER
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  WEB_ROOT: /var/www/fastboard
+
+jobs:
+  deploy:
+    if: vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm test
+      - name: Build
+        run: npm run build
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+
+      - name: Configure SSH
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts
+
+      # releases/<sha> 에 올린 뒤 current 심볼릭 링크를 바꿔 원자적으로 전환하고 최근 3개만 남긴다
+      - name: Upload and switch release
+        env:
+          TARGET: ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}
+          RELEASE: ${{ github.sha }}
+        run: |
+          SSH="ssh -i ~/.ssh/deploy_key"
+          $SSH "$TARGET" "mkdir -p $WEB_ROOT/releases/$RELEASE"
+          rsync -az --delete -e "$SSH" dist/ "$TARGET:$WEB_ROOT/releases/$RELEASE/"
+          $SSH "$TARGET" "WEB_ROOT=$WEB_ROOT RELEASE=$RELEASE bash -s" <<'REMOTE'
+          set -euo pipefail
+          ln -sfn "$WEB_ROOT/releases/$RELEASE" "$WEB_ROOT/current.tmp"
+          mv -Tf "$WEB_ROOT/current.tmp" "$WEB_ROOT/current"
+          cd "$WEB_ROOT/releases" && ls -1t | tail -n +4 | xargs -r rm -rf
+          REMOTE
+
+      - name: Health check
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          for _ in $(seq 1 10); do
+            curl --fail --silent --show-error "$SITE_URL/" -o /dev/null && exit 0
+            sleep 3
+          done
+          exit 1
