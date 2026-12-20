@@ -174,3 +174,60 @@ figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 6px; line-heigh
 .history { margin-top: 18px; }
 .history summary { cursor: pointer; min-height: var(--tap); display: flex; align-items: center; color: var(--muted); }
 .history ul { padding-left: 1.2rem; font-size: 0.9rem; }
+
+/* ── 디크립토 노트 시트 ─────────────────────────────── */
+.pad-title[data-kind='note']::before { content: 'NOTE · '; }
+.sheet h3.pad-sub { margin-top: 18px; }
+.team-pick { flex: 1; }
+.team-pick.white[aria-pressed='true'] { background: #fff; border: 2.5px solid var(--ink); }
+.team-pick.black[aria-pressed='true'] { background: #222; border-color: #222; color: #fff; }
+.side-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 4px 0 10px; }
+.side-tab { border-radius: 10px 10px 0 0; border-bottom-width: 3px; }
+.side-tab.white[aria-pressed='true'] { border-color: var(--ink); background: #fff; }
+.side-tab.black[aria-pressed='true'] { border-color: #222; background: #222; color: #fff; }
+/* 검은 팀 면은 종이 머리띠를 검게 */
+.decrypto.side-black .rounds .round-no { background: #222; color: #fff; }
+
+.rounds { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.rounds li { display: grid; grid-template-columns: 2.6em 1fr; align-items: stretch; opacity: 0.75; }
+.rounds li.current { opacity: 1; }
+.round-no {
+  display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem;
+  border: 1px solid var(--sheet-rule); border-right: 0; background: var(--surface); font-variant-numeric: tabular-nums;
+}
+.rounds table { width: 100%; }
+.rounds thead th { font-size: 0.72rem; color: var(--muted); font-weight: 600; padding: 2px 4px; border-bottom: 1px solid var(--sheet-rule); }
+.rounds td:nth-child(2), .rounds td:nth-child(3) { width: 3.2em; }
+.rounds td:nth-child(3) { background: var(--surface); }
+.sheet input.clue {
+  width: 100%; min-height: 44px; border: 0; padding: 6px 8px; background: transparent;
+  font: inherit; font-size: 1.02rem; color: var(--sheet-ink);
+}
+.sheet input.digit {
+  width: 100%; min-height: 44px; border: 0; padding: 0; background: transparent; text-align: center;
+  font: inherit; font-size: 1.3rem; font-weight: 700; color: var(--sheet-ink);
+}
+.sheet input.digit:focus, .sheet input.clue:focus { outline: none; background: #fff7c7; }
+
+.keyword-grid { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--sheet-rule); }
+.keyword-grid > div { border-left: 1px solid var(--sheet-rule); min-height: 7em; padding: 0 0 6px; }
+.keyword-grid > div:first-child { border-left: 0; }
+.keyword-grid strong {
+  display: block; text-align: center; padding: 4px 0; border-bottom: 2px solid var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.keyword-grid ul { list-style: none; margin: 0; padding: 4px 6px; font-size: 0.85rem; color: var(--sheet-ink); }
+.keyword-grid li { border-bottom: 1px dashed var(--sheet-rule); padding: 3px 0; word-break: keep-all; overflow-wrap: anywhere; }
+
+.tokens { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.token-team { border: 1px solid var(--sheet-rule); padding: 8px; }
+.token-team > strong { display: block; margin-bottom: 4px; }
+.token-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 4px 6px; margin: 6px 0; font-size: 0.85rem; }
+.token-row > span:first-child { grid-column: 1 / -1; color: var(--muted); white-space: nowrap; }
+.token-row button { min-height: 40px; min-width: 40px; padding: 0; border-radius: 10px; }
+.pips { display: inline-flex; gap: 4px; }
+.pips i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--ink); display: inline-block; }
+.token-row.interception .pips i.on { background: #fff; box-shadow: inset 0 0 0 3px var(--ink); }
+.token-row.miscommunication .pips i.on { background: #222; }
+.decrypto-result { font-size: 1.15rem; font-weight: 700; color: var(--sheet-ink); padding: 8px 0; }
+@media (max-width: 380px) { .tokens { grid-template-columns: 1fr; } }

@@ -33,7 +33,7 @@ interface Props {
 type Phase = { kind: 'setup' } | { kind: 'play' } | { kind: 'done'; entry: HistoryEntry };
 
 /** 플레이 중 화면 꺼짐 방지. 미지원 브라우저는 조용히 무시 */
-function useWakeLock(active: boolean) {
+export function useWakeLock(active: boolean) {
   useEffect(() => {
     if (!active || !('wakeLock' in navigator)) return;
     let lock: WakeLockSentinel | null = null;

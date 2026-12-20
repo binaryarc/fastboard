@@ -47,8 +47,8 @@ const games = defineCollection({
           caption: z.string().optional(),
           credit: z.string(),
           // 외부 자료는 원본 페이지·라이선스 링크를 반드시 남긴다(docs/CONTENT_GUIDE.md)
-          sourceUrl: z.string().url().optional(),
-          licenseUrl: z.string().url().optional(),
+          sourceUrl: z.url().optional(),
+          licenseUrl: z.url().optional(),
           markers: z.array(marker).default([]),
         }),
       )
@@ -63,6 +63,11 @@ const games = defineCollection({
         type: z.literal('rounds'),
         defaultRounds: z.number().int().min(1),
         lowerIsBetter: z.boolean().optional(),
+      }),
+      // 점수 합산이 아닌 게임 전용 기록지(ADR-011). template마다 전용 컴포넌트가 있다
+      z.object({
+        type: z.literal('notes'),
+        template: z.literal('decrypto'),
       }),
     ]),
     reviewed: z.boolean(),
