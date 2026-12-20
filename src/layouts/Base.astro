@@ -9,7 +9,7 @@ interface Props {
   /** 구조화 데이터(JSON-LD). 배열이면 각각 출력 */
   jsonLd?: object | object[];
   noindex?: boolean;
-  /** 게임 테마(게임 id). 그 게임의 가이드·점수표 페이지 배경과 헤더 색을 바꾼다 */
+  /** 게임 테마(게임 id). 그 게임의 가이드·점수표 페이지 배경과 헤더 색을 바꾼다. 없으면 기본 'home' 테마 */
   theme?: string;
 }
 
@@ -56,7 +56,7 @@ const games = (await getCollection('games')).sort((a, b) => a.data.name.localeCo
     <link rel="sitemap" href="/sitemap-index.xml" />
     {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
   </head>
-  <body data-theme={theme}>
+  <body data-theme={theme ?? 'home'}>
     <header class="site-header">
       <a href="/" class="brand">fast<span>board</span></a>
       <nav aria-label="주요 메뉴">

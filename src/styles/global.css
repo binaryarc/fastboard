@@ -274,7 +274,7 @@ figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 6px; line-heigh
 .segmented button { padding: 0 6px; font-size: 0.92rem; }
 .segmented button[aria-pressed='true'] { background: var(--felt); border-color: var(--felt); color: #fff; }
 .rec-list { list-style: none; padding: 0; display: grid; gap: 12px; }
-.rec-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 4px; }
+.rec-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 4px; background: color-mix(in srgb, var(--bg) 92%, transparent); }
 .rec-card .rec-name { font-size: 1.15rem; }
 .rec-card p { margin: 4px 0 8px; font-size: 0.92rem; }
 .rec-card .actions { margin: 10px 0; }
@@ -311,6 +311,18 @@ body[data-theme]::before {
   background: var(--theme-tint), var(--theme-img) center top / cover no-repeat, var(--theme-base);
 }
 body[data-theme] .site-footer { background: rgb(255 255 255 / 0.55); border-top-color: transparent; }
+
+/* 기본(홈·게임 목록·추천·범용 점수표 등): 낡은 창고에서 모여 보드게임 하는 장면.
+   글자가 놓이는 가운데를 더 밝게 덮는 원형 색막을 쓴다. 가로 화면은 가로 이미지로 바꾼다 */
+[data-theme='home'] {
+  --muted: #4c514d;
+  --theme-base: #d8b98c;
+  --theme-img: url('/images/bg-home-portrait.webp');
+  --theme-tint: radial-gradient(ellipse 120% 80% at 50% 45%, rgb(255 249 238 / 0.8) 0%, rgb(255 247 234 / 0.6) 55%, rgb(255 245 230 / 0.35) 100%);
+}
+@media (orientation: landscape) {
+  [data-theme='home'] { --theme-img: url('/images/bg-home-landscape.webp'); }
+}
 
 /* 세븐 원더스: 노을 지는 고대 항구와 신전, 짙은 청록 막대, 금빛 포인트 */
 [data-theme='seven-wonders'] {
