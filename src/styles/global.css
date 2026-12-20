@@ -26,7 +26,7 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; background: var(--bg); }
+body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; background: var(--page-bg, var(--bg)); color: var(--ink); }
 main { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 16px 16px 48px; }
 a { color: inherit; }
 h1 { font-size: 1.6rem; line-height: 1.3; margin: 0.5rem 0 0.25rem; }
@@ -293,3 +293,48 @@ figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 6px; line-heigh
 .game-title h1 { margin: 0; }
 .menu-game { display: flex; align-items: center; gap: 10px; }
 .rec-head { display: flex; align-items: center; gap: 12px; }
+
+/* ── 게임별 테마 ────────────────────────────────────
+   <body data-theme="게임 id">: 그 게임의 가이드·점수표 페이지에만 적용(Base.astro theme 속성).
+   배경은 자체 제작 세로 이미지(public/images/games/<id>/bg.webp)를 화면에 고정하고,
+   그 위에 옅은 색막을 덮어 글자 대비를 확보한다. 이미지 로딩 전에는 --theme-base 색이 보인다. */
+
+/* 종이 기록지와 드롭다운 메뉴는 어떤 테마에서도 흰 종이 색을 유지한다 */
+.pad, .game-menu ul {
+  --ink: #1d2422; --muted: #646a66; --line: #e3e3de; --surface: #f7f7f5; --bg: #ffffff;
+  color: var(--ink);
+}
+
+body[data-theme] { background: transparent; }
+body[data-theme]::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--theme-tint), var(--theme-img) center top / cover no-repeat, var(--theme-base);
+}
+body[data-theme] .site-footer { background: rgb(255 255 255 / 0.55); border-top-color: transparent; }
+
+/* 세븐 원더스: 노을 지는 고대 항구와 신전, 짙은 청록 막대, 금빛 포인트 */
+[data-theme='seven-wonders'] {
+  --bar: #174a4c; --bar-accent: #f3c969; --felt: #1d6466;
+  --theme-base: #f1dcb4;
+  --theme-img: url('/images/games/seven-wonders/bg.webp');
+  --theme-tint: linear-gradient(rgb(255 250 238 / 0.18), rgb(255 248 232 / 0.42));
+}
+
+/* 카멜 업: 사막 모래 언덕과 피라미드, 하늘색 막대, 주황 포인트 */
+[data-theme='camel-up'] {
+  --bar: #1d6fa8; --bar-accent: #ffd27a; --felt: #b35a12;
+  --theme-base: #f3d69c;
+  --theme-img: url('/images/games/camel-up/bg.webp');
+  --theme-tint: linear-gradient(rgb(255 250 235 / 0.15), rgb(255 248 228 / 0.4));
+}
+
+/* 디크립토: 어두운 암호 분위기(열쇠·자물쇠), 검은 막대, 빨간 포인트 */
+[data-theme='decrypto'] {
+  --bar: #15161a; --bar-accent: #ff6b6b; --felt: #c23b3b;
+  --ink: #eceef1; --muted: #a6abb3; --line: #3a3e46; --surface: #2a2d33; --bg: #24272c;
+  --theme-base: #1b1d21;
+  --theme-img: url('/images/games/decrypto/bg.webp');
+  --theme-tint: linear-gradient(rgb(12 13 16 / 0.1), rgb(12 13 16 / 0.45));
+}
+body[data-theme='decrypto'] .site-footer { background: rgb(0 0 0 / 0.35); }
+[data-theme='decrypto'] .breadcrumb a, [data-theme='decrypto'] figcaption a { color: #cfd3da; }
