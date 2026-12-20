@@ -89,6 +89,26 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
     () => (sheet ? rankPlayers(totalScores, sheet.lowerIsBetter) : []),
     [sheet, totalScores],
   );
+  // 행 id → 색 띠. 시트에는 저장하지 않고 게임 정의에서 매번 읽는다(저장 형식 v1 유지)
+  const rowColor = useMemo<Record<string, string>>(
+    () =>
+      scoring.type === 'categories'
+        ? Object.fromEntries(
+            scoring.categories.flatMap((c) => (c.color ? [[c.id, c.color]] : [])),
+          )
+        : {},
+    [scoring],
+  );
+
+  /** 종이 기록지 머리: 게임 이름과 날짜 칸 */
+  const padHead = (date?: string) => (
+    <header class="pad-head">
+      <span class="pad-title">{gameName}</span>
+      <span class="pad-date">
+        {date ? new Date(date).toLocaleDateString('ko-KR') : '날짜 ____'}
+      </span>
+    </header>
+  );
 
   const start = () => {
     persist(createSheet(gameId, scoring, names, new Date().toISOString()), null);
@@ -128,8 +148,9 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
     const { entry } = phase;
     const order = entry.players.map((_, i) => i).sort((a, b) => entry.ranks[a] - entry.ranks[b]);
     return (
-      <section class="sheet" aria-live="polite">
-        <h2>결과</h2>
+      <section class="sheet pad" aria-live="polite">
+        {padHead(entry.endedAt)}
+        <h2 class="pad-sub">최종 결과</h2>
         <ol class="result">
           {order.map((i) => (
             <li key={i} class={entry.ranks[i] === 1 ? 'winner' : ''}>
@@ -151,8 +172,9 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
 
   if (phase.kind === 'setup' || !sheet) {
     return (
-      <section class="sheet">
-        <h2>플레이어</h2>
+      <section class="sheet pad">
+        {padHead()}
+        <h2 class="pad-sub">플레이어</h2>
         <p class="muted">
           {minPlayers === max ? `${max}명` : `${minPlayers}~${max}명`} · 한 사람이 모두의 점수를
           입력합니다
@@ -203,7 +225,8 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
   }
 
   return (
-    <section class="sheet">
+    <section class="sheet pad">
+      {padHead(sheet.startedAt)}
       {saveFailed && (
         <p class="warn" role="alert">
           이 브라우저에서는 자동 저장이 되지 않습니다. 페이지를 닫으면 점수가 사라집니다.
@@ -223,7 +246,11 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
           </thead>
           <tbody>
             {sheet.rows.map((row) => (
-              <tr key={row.id}>
+              <tr
+                key={row.id}
+                style={rowColor[row.id] ? `--row-color: ${rowColor[row.id]}` : undefined}
+                class={rowColor[row.id] ? 'tinted' : undefined}
+              >
                 <th scope="row">
                   {row.label}
                   {row.hint && <small>{row.hint}</small>}
@@ -254,7 +281,7 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
               <th scope="row">합계</th>
               {totalScores.map((t, i) => (
                 <td key={i} class={ranks[i] === 1 ? 'winner' : ''}>
-                  <strong>{t}</strong>
+                  <strong class="total">{t}</strong>
                   <small>{ranks[i]}위</small>
                 </td>
               ))}

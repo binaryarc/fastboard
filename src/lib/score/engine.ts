@@ -4,7 +4,8 @@
 export type ScoringDef =
   | {
       type: 'categories';
-      categories: { id: string; label: string; hint?: string }[];
+      /** color: 기록지 행 색 띠(CSS 색). 화면 표시용이며 계산에는 쓰지 않는다 */
+      categories: { id: string; label: string; hint?: string; color?: string }[];
       lowerIsBetter?: boolean;
     }
   | { type: 'rounds'; defaultRounds: number; lowerIsBetter?: boolean };

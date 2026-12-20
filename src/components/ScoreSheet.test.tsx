@@ -91,6 +91,27 @@ describe('ScoreSheet', () => {
     expect(screen.getByText('최근 기록 1판')).toBeTruthy();
   });
 
+  it('항목 색이 있으면 기록지 행에 색 띠로 표시하고, 기록지 머리에 게임 이름을 쓴다', () => {
+    const colored = {
+      ...props,
+      scoring: {
+        type: 'categories' as const,
+        categories: [
+          { id: 'a', label: '항목A', color: '#c0392b' },
+          { id: 'b', label: '항목B' },
+        ],
+      },
+    };
+    render(<ScoreSheet {...colored} />);
+    fireEvent.click(screen.getByText('시작'));
+
+    const rowA = screen.getByText('항목A').closest('tr')!;
+    const rowB = screen.getByText('항목B').closest('tr')!;
+    expect(rowA.getAttribute('style')).toContain('--row-color: #c0392b');
+    expect(rowB.getAttribute('style') ?? '').not.toContain('--row-color');
+    expect(document.querySelector('.pad-title')?.textContent).toContain('테스트 게임');
+  });
+
   it('라운드형은 라운드를 추가할 수 있다', () => {
     render(<ScoreSheet {...props} scoring={{ type: 'rounds', defaultRounds: 1 }} />);
     fireEvent.click(screen.getByText('시작'));
