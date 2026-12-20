@@ -7,6 +7,10 @@
   --accent: #e2683c;
   --muted: #646a66;
   --line: #e3e3de;
+  /* 헤더 막대: 흰 본문과 구분되는 짙은 초록 + 따뜻한 흰 글자 */
+  --bar: #1f5a4c;
+  --bar-ink: #f4f1ea;
+  --bar-accent: #ffb38f;
   /* 기록지(종이) 전용 색 */
   --sheet-rule: #c9c3b4;
   --sheet-ink: #1f3fa8;   /* 볼펜으로 적은 숫자 */
@@ -36,13 +40,13 @@ small { font-weight: normal; }
   padding: 12px 16px; padding-top: max(12px, env(safe-area-inset-top));
   background: var(--bg); color: var(--ink); border-bottom: 1px solid var(--line);
 }
-.brand { font-weight: 800; font-size: 1.25rem; text-decoration: none; letter-spacing: -0.02em; color: var(--felt); }
-.brand span { color: var(--accent); }
+.brand { font-weight: 800; font-size: 1.25rem; text-decoration: none; letter-spacing: -0.02em; color: var(--bar-ink); }
+.brand span { color: var(--bar-accent); }
 .site-header nav { display: flex; gap: 4px; }
-.site-header nav a { text-decoration: none; padding: 10px 12px; border-radius: 10px; }
-.site-header nav a:hover { background: var(--surface); }
+.site-header nav > a { text-decoration: none; padding: 10px 12px; border-radius: 10px; color: var(--bar-ink); font-weight: 600; }
+.site-header nav > a:hover { background: rgb(255 255 255 / 0.12); }
 
-.site-footer { padding: 24px 16px; font-size: 0.85rem; color: var(--muted); text-align: center; border-top: 1px solid var(--line); }
+.site-footer { padding: 24px 16px; font-size: 0.85rem; color: var(--muted); text-align: center; border-top: 1px solid var(--line); background: var(--surface); }
 
 .hero { padding: 24px 0 8px; }
 .hero h1 { font-size: 1.9rem; }
@@ -233,16 +237,21 @@ figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 6px; line-heigh
 @media (max-width: 380px) { .tokens { grid-template-columns: 1fr; } }
 
 /* ── 고정 헤더 + 게임 목록 메뉴 ─────────────────────── */
-.site-header { position: sticky; top: 0; z-index: 20; background: rgb(255 255 255 / 0.96); backdrop-filter: blur(6px); }
+.site-header {
+  position: sticky; top: 0; z-index: 20; background: var(--bar); color: var(--bar-ink);
+  border-bottom: 0; box-shadow: 0 2px 10px rgb(0 0 0 / 0.12);
+}
 .site-header nav { align-items: center; }
 .game-menu { position: relative; }
 .game-menu summary {
   list-style: none; cursor: pointer; padding: 8px 12px; border-radius: 10px; font-weight: 700;
-  border: 1.5px solid var(--felt); color: var(--felt); min-height: 40px; display: flex; align-items: center; gap: 4px;
+  border: 1.5px solid rgb(255 255 255 / 0.55); color: var(--bar-ink); min-height: 40px; display: flex; align-items: center; gap: 4px;
 }
 .game-menu summary::-webkit-details-marker { display: none; }
 .game-menu summary::after { content: '▾'; font-size: 0.8em; }
-.game-menu[open] summary { background: var(--felt); color: #fff; }
+.game-menu summary:hover { background: rgb(255 255 255 / 0.12); }
+.game-menu[open] summary { background: var(--bar-ink); color: var(--bar); border-color: var(--bar-ink); }
+.game-menu ul { color: var(--ink); }
 .game-menu ul {
   position: absolute; right: 0; top: calc(100% + 6px); min-width: 230px; margin: 0; padding: 6px;
   list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 12px;
@@ -273,3 +282,4 @@ figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 6px; line-heigh
 .chips li { font-size: 0.8rem; padding: 3px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
 .rec-others .chips li { background: #fdf0d5; border-color: #f1dca8; color: #5b4300; }
 .cards .meta { font-size: 0.85rem; margin: 0; }
+
