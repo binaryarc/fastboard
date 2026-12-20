@@ -1,0 +1,53 @@
+# ── 빌드·의존성 ──────────────────────────────
+node_modules/
+dist/
+.astro/
+coverage/
+*.tsbuildinfo
+
+# ── 비밀·환경 설정 (절대 커밋 금지) ──────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*_ed25519
+oci_free_instance*
+.oci/
+**/oci_api_key*
+
+# ── 안드로이드(Capacitor) 서명·로컬 설정 ──────────
+*.jks
+*.keystore
+keystore.properties
+key.properties
+local.properties
+google-services.json
+android/app/release/
+android/app/build/
+android/.gradle/
+android/build/
+android/capacitor-cordova-android-plugins/
+android/app/src/main/assets/public/
+play-service-account*.json
+*.aab
+*.apk
+
+# ── 로컬 전용 메모·인프라 정보 (서버 IP 등) ─────────
+.local/
+docs/private/
+
+# ── 로그·OS·에디터 ───────────────────────────
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.claude/settings.local.json
