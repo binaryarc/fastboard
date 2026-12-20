@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const games = (await getCollection('games')).sort((a, b) => a.data.name.localeCompare(b.data.name, 'ko'));
+---
+
+<Base
+  title="보드게임 목록 — 점수표·세팅·진행 방법"
+  description="보드게임별 모바일 점수표와 세팅 방법, 진행 순서 요약을 모았습니다."
+>
+  <h1>게임 목록</h1>
+  <ul class="cards">
+    {
+      games.map((g) => (
+        <li>
+          <a href={`/games/${g.id}/`}>
+            <strong>{g.data.name}</strong>
+            <span class="muted">{g.data.summary}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="muted">찾는 게임이 없나요? <a href="/score/">범용 점수표</a>는 어떤 게임에도 쓸 수 있습니다.</p>
+</Base>

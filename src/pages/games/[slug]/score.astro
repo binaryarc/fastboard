@@ -1,0 +1,43 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import ScoreSheet from '../../../components/ScoreSheet';
+import Base from '../../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const games = await getCollection('games');
+  return games.map((game) => ({ params: { slug: game.id }, props: { game } }));
+}
+
+const { game } = Astro.props as { game: CollectionEntry<'games'> };
+const g = game.data;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: `${g.name} 점수표`,
+  applicationCategory: 'GameApplication',
+  operatingSystem: 'Any',
+  inLanguage: 'ko',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' },
+  url: new URL(`/games/${game.id}/score/`, Astro.site).href,
+};
+---
+
+<Base
+  title={`${g.name} 점수표 · 점수 계산기`}
+  description={`${g.name} 점수를 종이 없이 휴대폰으로 기록하세요. 항목별 입력만 하면 합계와 순위가 자동 계산됩니다.`}
+  jsonLd={jsonLd}
+>
+  <nav class="breadcrumb" aria-label="현재 위치">
+    <a href="/games/">게임</a> › <a href={`/games/${game.id}/`}>{g.name}</a> › 점수표
+  </nav>
+  <h1>{g.name} 점수표</h1>
+  <ScoreSheet
+    client:load
+    gameId={game.id}
+    gameName={g.name}
+    scoring={g.scoring}
+    minPlayers={g.players.min}
+    maxPlayers={g.players.max}
+  />
+  <p class="muted"><a href={`/games/${game.id}/`}>{g.name} 세팅·진행 방법 보기</a></p>
+</Base>

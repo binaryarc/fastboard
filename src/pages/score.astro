@@ -1,0 +1,20 @@
+---
+import ScoreSheet from '../components/ScoreSheet';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="범용 보드게임 점수표 · 라운드 점수 기록"
+  description="어떤 보드게임이든 라운드별 점수를 휴대폰으로 기록하세요. 루미큐브처럼 라운드 누적 게임에 맞고, 합계와 순위를 자동 계산합니다."
+>
+  <h1>범용 점수표</h1>
+  <p class="muted">라운드마다 점수를 적으면 누적 합계와 순위가 자동 계산됩니다. 최대 12명.</p>
+  <ScoreSheet
+    client:load
+    gameId="free"
+    gameName="범용 점수표"
+    scoring={{ type: 'rounds', defaultRounds: 3 }}
+    minPlayers={1}
+    maxPlayers={12}
+  />
+</Base>

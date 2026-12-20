@@ -1,0 +1,73 @@
+---
+// 게임 가이드: 세팅 → 진행 → 점수 계산 순서. 검색 키워드 "<게임명> 세팅/룰/점수 계산"을 겨냥한다.
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const games = await getCollection('games');
+  return games.map((game) => ({ params: { slug: game.id }, props: { game } }));
+}
+
+const { game } = Astro.props as { game: CollectionEntry<'games'> };
+const g = game.data;
+const url = (p: string) => new URL(p, Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '홈', item: url('/') },
+    { '@type': 'ListItem', position: 2, name: '게임', item: url('/games/') },
+    { '@type': 'ListItem', position: 3, name: g.name, item: url(`/games/${game.id}/`) },
+  ],
+};
+---
+
+<Base
+  title={`${g.name} 세팅·룰 요약과 점수 계산`}
+  description={`${g.name}(${g.nameEn}) ${g.players.min}~${g.players.max}인 세팅 방법, 진행 순서, 점수 계산을 한 화면에. ${g.summary}`}
+  jsonLd={jsonLd}
+>
+  <nav class="breadcrumb" aria-label="현재 위치"><a href="/games/">게임</a> › {g.name}</nav>
+  <h1>{g.name} <small class="muted">{g.nameEn}</small></h1>
+  <p class="meta">{g.players.min}~{g.players.max}명 · 약 {g.playMinutes}분 · {g.age}세 이상</p>
+  <p>{g.summary}</p>
+  <a class="button primary block" href={`/games/${game.id}/score/`}>{g.name} 점수표 열기</a>
+
+  {
+    !g.reviewed && (
+      <p class="notice">이 요약은 검수 전 초안입니다. 애매한 부분은 게임에 포함된 공식 룰북을 따르세요.</p>
+    )
+  }
+
+  <section>
+    <h2>세팅</h2>
+    {
+      g.images.length > 0 && (
+        <div class="gallery">
+          {g.images.map((img) => (
+            <figure>
+              <img src={img.src} alt={img.alt} loading="lazy" decoding="async" />
+              <figcaption>{img.credit}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )
+    }
+    <ol class="steps">{g.setup.map((s) => <li>{s}</li>)}</ol>
+  </section>
+
+  <section>
+    <h2>진행 순서</h2>
+    <ol class="steps">{g.flow.map((s) => <li>{s}</li>)}</ol>
+  </section>
+
+  {
+    g.scoringNotes.length > 0 && (
+      <section>
+        <h2>점수 계산</h2>
+        <ul>{g.scoringNotes.map((s) => <li>{s}</li>)}</ul>
+        <a class="button block" href={`/games/${game.id}/score/`}>점수표로 바로 계산하기</a>
+      </section>
+    )
+  }
+</Base>
