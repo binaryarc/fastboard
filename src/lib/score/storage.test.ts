@@ -83,3 +83,22 @@ describe('history', () => {
     expect(h[0].gameId).toBe(`g${HISTORY_LIMIT + 1}`);
   });
 });
+
+describe('notes (전용 기록지)', () => {
+  const isNote = (x: unknown): x is { v: number } =>
+    typeof x === 'object' && x !== null && typeof (x as { v: unknown }).v === 'number';
+
+  it('게임별로 저장·복원하고, 형식이 맞지 않으면 null', async () => {
+    const { saveNotes, loadNotes, clearNotes } = await import('./storage');
+    const kv = memoryKV();
+    expect(saveNotes(kv, 'decrypto', { v: 1 })).toBe(true);
+    expect(loadNotes(kv, 'decrypto', isNote)).toEqual({ v: 1 });
+    expect(loadNotes(kv, 'other', isNote)).toBeNull();
+
+    kv.setItem('fastboard:v1:notes:decrypto', '{"v":"x"}');
+    expect(loadNotes(kv, 'decrypto', isNote)).toBeNull();
+
+    clearNotes(kv, 'decrypto');
+    expect(kv.raw.has('fastboard:v1:notes:decrypto')).toBe(false);
+  });
+});

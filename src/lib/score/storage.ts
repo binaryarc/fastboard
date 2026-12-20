@@ -78,6 +78,26 @@ export function archiveGame(kv: KV, entry: HistoryEntry): boolean {
   return write(kv, HISTORY_KEY, [entry, ...loadHistory(kv)].slice(0, HISTORY_LIMIT));
 }
 
+// 게임 전용 기록지(예: 디크립토 노트 시트). 형식 검사는 호출하는 쪽의 타입 가드로 한다
+const notesKey = (gameId: string) => `${PREFIX}:notes:${gameId}`;
+
+export function saveNotes(kv: KV, gameId: string, notes: unknown): boolean {
+  return write(kv, notesKey(gameId), notes);
+}
+
+export function loadNotes<T>(kv: KV, gameId: string, guard: (x: unknown) => x is T): T | null {
+  const n = read<unknown>(kv, notesKey(gameId));
+  return guard(n) ? n : null;
+}
+
+export function clearNotes(kv: KV, gameId: string): void {
+  try {
+    kv.removeItem(notesKey(gameId));
+  } catch {
+    // 저장소 접근 불가 시 지울 것도 없다
+  }
+}
+
 /** 브라우저 저장소. SSR·사생활 모드 등에서 접근 불가하면 null */
 export function browserKV(): KV | null {
   try {
