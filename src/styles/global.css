@@ -27,6 +27,8 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; background: var(--page-bg, var(--bg)); color: var(--ink); }
+/* 한국어는 낱말 중간에서 줄을 바꾸지 않는다(띄어쓰기에서만). 아주 긴 낱말만 예외로 끊는다 */
+body { word-break: keep-all; overflow-wrap: break-word; }
 main { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 16px 16px 48px; }
 a { color: inherit; }
 h1 { font-size: 1.6rem; line-height: 1.3; margin: 0.5rem 0 0.25rem; }
@@ -271,7 +273,7 @@ figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 6px; line-heigh
 .stepper button { width: var(--tap); padding: 0; font-size: 1.3rem; }
 .stepper output { font-size: 1.8rem; font-weight: 800; min-width: 1.6em; text-align: center; font-variant-numeric: tabular-nums; }
 .segmented { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.segmented button { padding: 0 6px; font-size: 0.92rem; }
+.segmented button { padding: 0 4px; font-size: 0.88rem; white-space: nowrap; }
 .segmented button[aria-pressed='true'] { background: var(--felt); border-color: var(--felt); color: #fff; }
 .rec-list { list-style: none; padding: 0; display: grid; gap: 12px; }
 .rec-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 4px; background: color-mix(in srgb, var(--bg) 92%, transparent); }
@@ -291,6 +293,8 @@ figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 6px; line-heigh
 .cards a.has-icon .game-icon { grid-row: span 3; }
 .game-title { display: flex; align-items: center; gap: 14px; margin: 0.5rem 0 0.25rem; }
 .game-title h1 { margin: 0; }
+/* 영문 이름은 한글 이름 아래 한 줄로 따로 둔다(좁은 화면에서 제목 사이가 들쭉날쭉 접히지 않게) */
+.game-title h1 small { display: block; font-size: 0.55em; font-weight: 500; margin-top: 2px; }
 .menu-game { display: flex; align-items: center; gap: 10px; }
 .rec-head { display: flex; align-items: center; gap: 12px; }
 
