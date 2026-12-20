@@ -3,6 +3,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import SetupFigure from '../../../components/SetupFigure.astro';
+import { DIFFICULTY_LABEL } from '../../../lib/recommend';
 
 export async function getStaticPaths() {
   const games = await getCollection('games');
@@ -31,7 +32,9 @@ const jsonLd = {
 >
   <nav class="breadcrumb" aria-label="현재 위치"><a href="/games/">게임</a> › {g.name}</nav>
   <h1>{g.name} <small class="muted">{g.nameEn}</small></h1>
-  <p class="meta">{g.players.min}~{g.players.max}명 · 약 {g.playMinutes}분 · {g.age}세 이상</p>
+  <p class="meta">
+    {g.players.min}~{g.players.max}명 · 약 {g.playMinutes}분 · 난이도 {DIFFICULTY_LABEL[g.difficulty]} · {g.age}세 이상
+  </p>
   <p>{g.summary}</p>
   <a class="button primary block" href={`/games/${game.id}/score/`}>{g.name} {sheetName} 열기</a>
 

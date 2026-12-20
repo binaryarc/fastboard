@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { DIFFICULTY_LABEL } from '../../lib/recommend';
 
 const games = (await getCollection('games')).sort((a, b) => a.data.name.localeCompare(b.data.name, 'ko'));
 ---
@@ -10,12 +11,17 @@ const games = (await getCollection('games')).sort((a, b) => a.data.name.localeCo
   description="보드게임별 모바일 점수표와 세팅 방법, 진행 순서 요약을 모았습니다."
 >
   <h1>게임 목록</h1>
+  <p><a class="button block" href="/recommend/">인원·난이도·시간으로 게임 추천받기</a></p>
   <ul class="cards">
     {
       games.map((g) => (
         <li>
           <a href={`/games/${g.id}/`}>
             <strong>{g.data.name}</strong>
+            <span class="meta">
+              {g.data.players.min}~{g.data.players.max}명 · 약 {g.data.playMinutes}분 · 난이도{' '}
+              {DIFFICULTY_LABEL[g.data.difficulty]}
+            </span>
             <span class="muted">{g.data.summary}</span>
           </a>
         </li>

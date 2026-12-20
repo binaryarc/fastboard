@@ -1,0 +1,35 @@
+---
+// 게임 추천: 인원·난이도·게임 시간을 고르면 맞는 게임을 보여 준다. 판단 로직은 lib/recommend.
+import { getCollection } from 'astro:content';
+import Recommender, { type RecGame } from '../components/Recommender';
+import Base from '../layouts/Base.astro';
+
+const games: RecGame[] = (await getCollection('games')).map((g) => ({
+  id: g.id,
+  name: g.data.name,
+  players: g.data.players,
+  playMinutes: g.data.playMinutes,
+  difficulty: g.data.difficulty,
+  summary: g.data.summary,
+  sheetName: g.data.scoring.type === 'notes' ? '노트 시트' : '점수표',
+}));
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: '보드게임 추천',
+  applicationCategory: 'GameApplication',
+  operatingSystem: 'Any',
+  inLanguage: 'ko',
+  url: new URL('/recommend/', Astro.site).href,
+};
+---
+
+<Base
+  title="보드게임 추천 — 인원·난이도·시간으로 고르기"
+  description="몇 명이서, 얼마나 쉬운 게임을, 몇 분 동안 할지 고르면 맞는 보드게임을 추천합니다. 세팅 방법과 점수표로 바로 이어집니다."
+  jsonLd={jsonLd}
+>
+  <h1>오늘 뭐 하지? 게임 추천</h1>
+  <p class="muted">인원, 난이도, 게임 시간을 고르면 바로 추천합니다. 난이도는 fastboard 기준입니다.</p>
+  <Recommender client:load games={games} />
+</Base>

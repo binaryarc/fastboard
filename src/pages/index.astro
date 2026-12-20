@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import { DIFFICULTY_LABEL } from '../lib/recommend';
 
 const games = (await getCollection('games')).sort((a, b) => a.data.name.localeCompare(b.data.name, 'ko'));
 const description =
@@ -20,8 +21,9 @@ const jsonLd = {
     <h1>종이 없이, 바로 시작하는 보드게임</h1>
     <p>점수표·기록지는 휴대폰으로. 세팅과 진행 순서는 한 화면에서.</p>
     <div class="actions">
-      <a class="button primary" href="/score/">범용 점수표 열기</a>
+      <a class="button primary" href="/recommend/">우리에게 맞는 게임 추천</a>
       <a class="button" href="/games/">게임 가이드 보기</a>
+      <a class="button" href="/score/">범용 점수표</a>
     </div>
   </section>
 
@@ -34,7 +36,8 @@ const jsonLd = {
             <a href={`/games/${g.id}/`}>
               <strong>{g.data.name}</strong>
               <span class="muted">
-                {g.data.players.min}~{g.data.players.max}명 · {g.data.playMinutes}분
+                {g.data.players.min}~{g.data.players.max}명 · {g.data.playMinutes}분 · 난이도{' '}
+                {DIFFICULTY_LABEL[g.data.difficulty]}
               </span>
             </a>
           </li>
