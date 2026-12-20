@@ -3,6 +3,7 @@
 import { getCollection } from 'astro:content';
 import Recommender, { type RecGame } from '../components/Recommender';
 import Base from '../layouts/Base.astro';
+import { sheetNameOf } from '../lib/sheet';
 
 const games: RecGame[] = (await getCollection('games')).map((g) => ({
   id: g.id,
@@ -11,7 +12,7 @@ const games: RecGame[] = (await getCollection('games')).map((g) => ({
   playMinutes: g.data.playMinutes,
   difficulty: g.data.difficulty,
   summary: g.data.summary,
-  sheetName: g.data.scoring.type === 'notes' ? '노트 시트' : '점수표',
+  sheetName: sheetNameOf(g.data.scoring),
   icon: g.data.icon,
 }));
 const jsonLd = {

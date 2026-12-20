@@ -2,6 +2,8 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import DecryptoSheet from '../../../components/DecryptoSheet';
 import ScoreSheet from '../../../components/ScoreSheet';
+import SkullKingSheet from '../../../components/SkullKingSheet';
+import { sheetNameOf } from '../../../lib/sheet';
 import Base from '../../../layouts/Base.astro';
 
 export async function getStaticPaths() {
@@ -11,9 +13,10 @@ export async function getStaticPaths() {
 
 const { game } = Astro.props as { game: CollectionEntry<'games'> };
 const g = game.data;
-// 점수 합산형은 "점수표", 전용 기록지형은 "노트 시트"로 부른다
-const isNotes = g.scoring.type === 'notes';
-const sheetName = isNotes ? '노트 시트' : '점수표';
+// 점수를 내는 기록지는 "점수표", 기록만 하는 기록지는 "노트 시트"로 부른다(lib/sheet)
+const sheetName = sheetNameOf(g.scoring);
+const isNotes = sheetName === '노트 시트';
+const template = g.scoring.type === 'notes' ? g.scoring.template : null;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
@@ -31,7 +34,9 @@ const jsonLd = {
   title={isNotes ? `${g.name} 노트 시트 · 단서 기록지` : `${g.name} 점수표 · 점수 계산기`}
   description={isNotes
     ? `${g.name} 노트 시트를 종이 없이 휴대폰으로 쓰세요. 라운드별 단서와 키워드별 단서 모음, 토큰과 승패 판정까지 한 화면에.`
-    : `${g.name} 점수를 종이 없이 휴대폰으로 기록하세요. 항목별 입력만 하면 합계와 순위가 자동 계산됩니다.`}
+    : template === 'skull-king'
+      ? `${g.name} 점수 계산기. 예측(비드)·획득 트릭·보너스만 입력하면 라운드 점수와 누계, 순위가 자동 계산됩니다.`
+      : `${g.name} 점수를 종이 없이 휴대폰으로 기록하세요. 항목별 입력만 하면 합계와 순위가 자동 계산됩니다.`}
   jsonLd={jsonLd}
 >
   <nav class="breadcrumb" aria-label="현재 위치">
@@ -39,9 +44,11 @@ const jsonLd = {
   </nav>
   <h1>{g.name} {sheetName}</h1>
   {
-    g.scoring.type === 'notes' ? (
+    template === 'decrypto' ? (
       <DecryptoSheet client:load gameName={g.name} />
-    ) : (
+    ) : template === 'skull-king' ? (
+      <SkullKingSheet client:load gameName={g.name} />
+    ) : g.scoring.type !== 'notes' ? (
       <ScoreSheet
         client:load
         gameId={game.id}
@@ -50,7 +57,7 @@ const jsonLd = {
         minPlayers={g.players.min}
         maxPlayers={g.players.max}
       />
-    )
+    ) : null
   }
   <p class="muted"><a href={`/games/${game.id}/`}>{g.name} 세팅·진행 방법 보기</a></p>
 </Base>

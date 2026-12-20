@@ -4,6 +4,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import SetupFigure from '../../../components/SetupFigure.astro';
 import { DIFFICULTY_LABEL } from '../../../lib/recommend';
+import { sheetNameOf } from '../../../lib/sheet';
 
 export async function getStaticPaths() {
   const games = await getCollection('games');
@@ -12,7 +13,7 @@ export async function getStaticPaths() {
 
 const { game } = Astro.props as { game: CollectionEntry<'games'> };
 const g = game.data;
-const sheetName = g.scoring.type === 'notes' ? '노트 시트' : '점수표';
+const sheetName = sheetNameOf(g.scoring);
 const url = (p: string) => new URL(p, Astro.site).href;
 const jsonLd = {
   '@context': 'https://schema.org',

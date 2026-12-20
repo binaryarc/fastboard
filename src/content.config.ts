@@ -71,7 +71,7 @@ const games = defineCollection({
       // 점수 합산이 아닌 게임 전용 기록지(ADR-011). template마다 전용 컴포넌트가 있다
       z.object({
         type: z.literal('notes'),
-        template: z.literal('decrypto'),
+        template: z.enum(['decrypto', 'skull-king']),
       }),
     ]),
     reviewed: z.boolean(),

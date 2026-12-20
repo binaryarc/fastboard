@@ -1,6 +1,7 @@
 ---
 // 모든 페이지 공통 레이아웃. SEO 메타(canonical·OG·JSON-LD)는 여기서만 관리한다(docs/SEO.md).
 import { getCollection } from 'astro:content';
+import { shortSheetNameOf } from '../lib/sheet';
 import '../styles/global.css';
 
 interface Props {
@@ -71,7 +72,7 @@ const games = (await getCollection('games')).sort((a, b) => a.data.name.localeCo
                     {g.data.name}
                   </a>
                   <a class="sheet-link" href={`/games/${g.id}/score/`}>
-                    {g.data.scoring.type === 'notes' ? '노트' : '점수표'}
+                    {shortSheetNameOf(g.data.scoring)}
                   </a>
                 </li>
               ))
