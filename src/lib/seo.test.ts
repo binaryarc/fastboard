@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { guideMeta, searchNames, sheetMeta } from './seo';
+import { guideMeta, printMeta, searchNames, sheetMeta } from './seo';
 
 const yacht = {
   name: '요트 다이스',
@@ -52,6 +52,22 @@ describe('sheetMeta', () => {
 
   it('디크립토는 노트 시트이며 제목에 종이를 넣는다', () => {
     const { title } = sheetMeta(decrypto);
+    expect(title).toContain('노트 시트');
+    expect(title).toContain('종이');
+    expect(title).not.toContain('점수판');
+  });
+});
+
+describe('printMeta', () => {
+  it('인쇄용 점수표 제목에 종이·인쇄·PDF·점수판을 넣는다', () => {
+    const { title, description } = printMeta(yacht);
+    expect(title.startsWith('요트 다이스')).toBe(true);
+    for (const kw of ['종이', '인쇄', 'PDF', '점수판']) expect(title).toContain(kw);
+    expect(description).toContain('요트다이스');
+  });
+
+  it('디크립토는 노트 시트 인쇄용으로 부른다', () => {
+    const { title } = printMeta(decrypto);
     expect(title).toContain('노트 시트');
     expect(title).toContain('종이');
     expect(title).not.toContain('점수판');

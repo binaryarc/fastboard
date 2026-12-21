@@ -534,3 +534,47 @@ dialog.demo .demo-text { max-height: 30dvh; overflow-y: auto; min-height: 0; }
 dialog.demo .demo-nav { position: static; }
 /* 위·아래 자리는 테이블 폭 전체를 쓰고 한 줄로 늘어놓아 세로 공간을 아낀다 */
 .seat-N, .seat-S { flex-direction: row; flex-wrap: wrap; justify-content: center; column-gap: 6px; }
+
+/* ── 인쇄용 빈 점수표 (/games/{slug}/print/) ───────────────── */
+.print-intro .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.print-sheet {
+  background: #fff; color: #111; text-shadow: none; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 12px; overflow-x: auto; font-size: 0.8rem;
+}
+.print-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin-bottom: 8px; }
+.print-head strong { font-size: 1.05rem; }
+.print-head span { color: #555; font-size: 0.75rem; white-space: nowrap; }
+.print-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.print-table th, .print-table td { border: 1px solid #333; height: 26px; padding: 2px 4px; text-align: center; }
+.print-table .row-head { width: 26%; text-align: left; font-weight: 600; }
+.print-table .row-head small { display: block; font-weight: 400; color: #555; font-size: 0.68rem; line-height: 1.2; }
+.print-table .name-cell { height: 30px; }
+.print-table .sub { font-weight: 400; font-size: 0.68rem; }
+.print-table tr.total th, .print-table tr.total td { border-top: 2px solid #111; height: 32px; }
+.print-table caption { text-align: left; font-weight: 700; padding: 6px 0 4px; }
+.print-sheet.landscape .print-table .row-head { width: 9%; }
+.decrypto-sides { display: grid; gap: 12px; }
+.print-table.decrypto th:first-child { width: 14%; }
+.print-table.decrypto td.clue { width: 50%; }
+.print-table.decrypto tr.round-start td, .print-table.decrypto tr.round-start th { border-top: 2px solid #111; }
+.print-table.decrypto-keywords td.tall { height: 120px; vertical-align: top; }
+.print-team, .print-tokens { margin: 6px 0; }
+.print-notes { margin: 8px 0 0; padding-left: 18px; color: #333; font-size: 0.75rem; }
+.print-link { margin-top: 6px; }
+
+@page { size: A4 portrait; margin: 10mm; }
+@page landscape-sheet { size: A4 landscape; margin: 8mm; }
+@media print {
+  .site-header, .site-footer, .no-print { display: none !important; }
+  body, body[data-theme] { background: #fff !important; }
+  body[data-theme]::before { display: none !important; }
+  body[data-theme] main { text-shadow: none; }
+  main { max-width: none; padding: 0; }
+  .print-sheet { border: 0; padding: 0; overflow: visible; font-size: 9.5pt; }
+  .print-sheet.landscape { page: landscape-sheet; }
+  .print-table tr { break-inside: avoid; }
+  .decrypto-sides { grid-template-columns: 1fr 1fr; }
+  .print-table.decrypto th, .print-table.decrypto td { height: 20px; }
+  .print-table.decrypto-keywords { margin-top: 8px; }
+  .print-table.decrypto-keywords td.tall { height: 90px; }
+}

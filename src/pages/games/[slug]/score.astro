@@ -58,5 +58,8 @@ const jsonLd = {
       />
     ) : null
   }
-  <p class="muted"><a href={`/games/${game.id}/`}>{g.name} 세팅·진행 방법 보기</a></p>
+  <p class="muted">
+    <a href={`/games/${game.id}/`}>{g.name} 세팅·진행 방법 보기</a> ·
+    <a href={`/games/${game.id}/print/`}>종이 인쇄용 빈 {sheetName}</a>
+  </p>
 </Base>

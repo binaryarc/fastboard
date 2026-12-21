@@ -27,6 +27,20 @@ export const guideMeta = (g: GameSeoInput): PageMeta => ({
   description: `${namesText(g)} ${g.players.min}~${g.players.max}인 보드게임 룰과 하는 법, 세팅 방법, 점수 계산을 한 화면에. ${g.summary}`,
 });
 
+/** 인쇄용 빈 기록지(/games/{slug}/print/) 메타. "{게임} 종이", "{게임} 점수판 pdf" 검색 대응 */
+export const printMeta = (g: GameSeoInput): PageMeta => {
+  if (sheetNameOf(g.scoring) === '노트 시트') {
+    return {
+      title: `${g.name} 노트 시트 종이 인쇄용 · PDF 저장`,
+      description: `${namesText(g)} 종이 노트 시트를 인쇄하거나 PDF로 저장하세요. 라운드별 단서와 키워드별 단서 모음 칸이 있는 팀용 시트입니다.`,
+    };
+  }
+  return {
+    title: `${g.name} 점수표 종이 인쇄용 · 점수판 PDF`,
+    description: `${namesText(g)} 빈 점수판을 A4 종이에 인쇄하거나 PDF로 저장하세요. 휴대폰으로 바로 기록하는 점수 계산기도 있습니다.`,
+  };
+};
+
 /** 기록지(/games/{slug}/score/) 메타 */
 export const sheetMeta = (g: GameSeoInput): PageMeta => {
   if (sheetNameOf(g.scoring) === '노트 시트') {

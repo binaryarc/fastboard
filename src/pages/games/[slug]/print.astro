@@ -1,0 +1,141 @@
+---
+// 인쇄용 빈 점수표. 표 구조는 lib/print, 제목·설명은 lib/seo에서 만든다. JS 없이 브라우저 인쇄(PDF 저장)로 쓴다.
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { printSheetOf } from '../../../lib/print';
+import { printMeta } from '../../../lib/seo';
+import { sheetNameOf } from '../../../lib/sheet';
+
+export async function getStaticPaths() {
+  const games = await getCollection('games');
+  return games.map((game) => ({ params: { slug: game.id }, props: { game } }));
+}
+
+const { game } = Astro.props as { game: CollectionEntry<'games'> };
+const g = game.data;
+const sheet = printSheetOf(g);
+const meta = printMeta(g);
+const sheetName = sheetNameOf(g.scoring);
+const cols = Array.from({ length: sheet.playerColumns }, (_, i) => i);
+const sub = sheet.kind === 'table' ? (sheet.subColumns ?? []) : [];
+---
+
+<Base theme={game.id} image={`/images/games/${game.id}/og.jpg`} title={meta.title} description={meta.description}>
+  <nav class="breadcrumb no-print" aria-label="현재 위치">
+    <a href="/games/">게임</a> › <a href={`/games/${game.id}/`}>{g.name}</a> › 인쇄용 {sheetName}
+  </nav>
+  <div class="print-intro no-print">
+    <h1>{g.name} 인쇄용 {sheetName}</h1>
+    <p>
+      종이에 인쇄해 쓰는 빈 {sheetName}입니다. 아래 버튼을 누르고 프린터를 고르거나, "PDF로 저장"을 골라 파일로
+      받으세요. {sheet.orientation === 'landscape' ? '가로 방향 A4로 인쇄됩니다.' : 'A4 한 장에 맞춰 인쇄됩니다.'}
+    </p>
+    <p class="actions">
+      <button type="button" class="button primary" onclick="window.print()">인쇄 · PDF 저장</button>
+      <a class="button" href={`/games/${game.id}/score/`}>휴대폰으로 기록하기</a>
+    </p>
+  </div>
+
+  <section class:list={['print-sheet', sheet.orientation]} aria-label={`${g.name} 빈 ${sheetName}`}>
+    <header class="print-head">
+      <strong>{g.name} {sheetName}</strong>
+      <span>날짜 ________ · fastboardapp.com</span>
+    </header>
+
+    {
+      sheet.kind === 'table' && (
+        <table class="print-table">
+          <thead>
+            <tr>
+              <th rowspan={sub.length ? 2 : 1} class="row-head">
+                {sub.length ? '라운드' : '이름 →'}
+              </th>
+              {cols.map(() => (
+                <th colspan={sub.length || 1} class="name-cell" />
+              ))}
+            </tr>
+            {sub.length > 0 && (
+              <tr>
+                {cols.map(() => sub.map((s) => <th class="sub">{s}</th>))}
+              </tr>
+            )}
+          </thead>
+          <tbody>
+            {sheet.rows.map((r) => (
+              <tr class:list={{ total: r.total }}>
+                <th scope="row" class="row-head" style={r.color ? `border-left: 6px solid ${r.color}` : undefined}>
+                  {r.label}
+                  {r.hint && <small>{r.hint}</small>}
+                </th>
+                {cols.map(() => (sub.length ? sub.map(() => <td />) : <td />))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )
+    }
+
+    {
+      sheet.kind === 'decrypto' && (
+        <>
+          <p class="print-team">팀 이름 __________ (흰 팀 / 검은 팀)</p>
+          <div class="decrypto-sides">
+            {sheet.sides.map((side) => (
+              <table class="print-table decrypto">
+                <caption>{side} 단서</caption>
+                <thead>
+                  <tr>
+                    <th>라운드</th>
+                    <th>단서</th>
+                    <th>추측</th>
+                    <th>정답</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {Array.from({ length: sheet.rounds }, (_, r) =>
+                    Array.from({ length: sheet.cluesPerRound }, (_, c) => (
+                      <tr class:list={{ 'round-start': c === 0 }}>
+                        {c === 0 && (
+                          <th rowspan={sheet.cluesPerRound} scope="rowgroup">
+                            {r + 1}
+                          </th>
+                        )}
+                        <td class="clue" />
+                        <td />
+                        <td />
+                      </tr>
+                    )),
+                  )}
+                </tbody>
+              </table>
+            ))}
+          </div>
+          <table class="print-table decrypto-keywords">
+            <caption>키워드별 단서 모음</caption>
+            <thead>
+              <tr>
+                <th />
+                {Array.from({ length: sheet.keywords }, (_, k) => (
+                  <th>{k + 1}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {sheet.sides.map((side) => (
+                <tr>
+                  <th scope="row">{side}</th>
+                  {Array.from({ length: sheet.keywords }, () => (
+                    <td class="tall" />
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="print-tokens">가로채기 ☐ ☐ &nbsp;&nbsp; 오해 ☐ ☐</p>
+        </>
+      )
+    }
+
+    {sheet.notes.length > 0 && <ul class="print-notes">{sheet.notes.map((n) => <li>{n}</li>)}</ul>}
+  </section>
+</Base>
