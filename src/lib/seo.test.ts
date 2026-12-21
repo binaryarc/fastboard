@@ -1,0 +1,59 @@
+import { describe, expect, it } from 'vitest';
+import { guideMeta, searchNames, sheetMeta } from './seo';
+
+const yacht = {
+  name: '요트 다이스',
+  nameEn: 'Yacht Dice',
+  aliases: ['요트다이스', '요트'],
+  players: { min: 1, max: 8 },
+  summary: '주사위 게임입니다.',
+  scoring: { type: 'categories' },
+};
+const skull = { ...yacht, name: '스컬킹', nameEn: 'Skull King', aliases: [], scoring: { type: 'notes', template: 'skull-king' } };
+const decrypto = { ...yacht, name: '디크립토', nameEn: 'Decrypto', aliases: [], scoring: { type: 'notes', template: 'decrypto' } };
+
+describe('searchNames', () => {
+  it('띄어 쓴 이름과 붙여 쓴 이름을 모두 담고 중복은 뺀다', () => {
+    expect(searchNames(yacht)).toEqual(['요트 다이스', '요트다이스']);
+    expect(searchNames(skull)).toEqual(['스컬킹']);
+  });
+});
+
+describe('guideMeta', () => {
+  it('제목에 게임명, 보드게임, 룰, 하는 법을 넣는다', () => {
+    const { title } = guideMeta(yacht);
+    expect(title.startsWith('요트 다이스')).toBe(true);
+    for (const kw of ['보드게임', '룰', '하는 법', '세팅']) expect(title).toContain(kw);
+  });
+
+  it('설명에 붙여 쓴 이름, 영문명, 인원, 요약을 넣는다', () => {
+    const { description } = guideMeta(yacht);
+    for (const kw of ['요트다이스', 'Yacht Dice', '1~8인', '주사위 게임입니다.']) expect(description).toContain(kw);
+  });
+});
+
+describe('sheetMeta', () => {
+  it('점수를 내는 게임은 제목에 점수표·점수판·점수 계산기를 넣는다', () => {
+    const { title } = sheetMeta(yacht);
+    expect(title.startsWith('요트 다이스')).toBe(true);
+    for (const kw of ['점수표', '점수판', '점수 계산기']) expect(title).toContain(kw);
+  });
+
+  it('점수표 설명에 종이 대신 쓴다는 표현과 붙여 쓴 이름을 넣는다', () => {
+    const { description } = sheetMeta(yacht);
+    expect(description).toContain('요트다이스');
+    expect(description).toMatch(/종이/);
+  });
+
+  it('스컬킹 설명은 예측(비드)과 트릭을 언급한다', () => {
+    expect(sheetMeta(skull).description).toMatch(/비드/);
+    expect(sheetMeta(skull).title).toContain('점수판');
+  });
+
+  it('디크립토는 노트 시트이며 제목에 종이를 넣는다', () => {
+    const { title } = sheetMeta(decrypto);
+    expect(title).toContain('노트 시트');
+    expect(title).toContain('종이');
+    expect(title).not.toContain('점수판');
+  });
+});

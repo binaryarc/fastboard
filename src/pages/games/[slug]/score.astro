@@ -5,6 +5,7 @@ import ScoreSheet from '../../../components/ScoreSheet';
 import SkullKingSheet from '../../../components/SkullKingSheet';
 import { sheetNameOf } from '../../../lib/sheet';
 import Base from '../../../layouts/Base.astro';
+import { sheetMeta } from '../../../lib/seo';
 
 export async function getStaticPaths() {
   const games = await getCollection('games');
@@ -17,6 +18,7 @@ const g = game.data;
 const sheetName = sheetNameOf(g.scoring);
 const isNotes = sheetName === '노트 시트';
 const template = g.scoring.type === 'notes' ? g.scoring.template : null;
+const meta = sheetMeta(g);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
@@ -32,12 +34,8 @@ const jsonLd = {
 <Base
   theme={game.id}
   image={`/images/games/${game.id}/og.jpg`}
-  title={isNotes ? `${g.name} 노트 시트 · 단서 기록지` : `${g.name} 점수표 · 점수 계산기`}
-  description={isNotes
-    ? `${g.name} 노트 시트를 종이 없이 휴대폰으로 쓰세요. 라운드별 단서와 키워드별 단서 모음, 토큰과 승패 판정까지 한 화면에.`
-    : template === 'skull-king'
-      ? `${g.name} 점수 계산기. 예측(비드)·획득 트릭·보너스만 입력하면 라운드 점수와 누계, 순위가 자동 계산됩니다.`
-      : `${g.name} 점수를 종이 없이 휴대폰으로 기록하세요. 항목별 입력만 하면 합계와 순위가 자동 계산됩니다.`}
+  title={meta.title}
+  description={meta.description}
   jsonLd={jsonLd}
 >
   <nav class="breadcrumb" aria-label="현재 위치">
