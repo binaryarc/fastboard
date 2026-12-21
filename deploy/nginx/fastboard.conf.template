@@ -1,6 +1,6 @@
 # fastboard — OCI proxy 서버 Nginx 설정 템플릿 (dumpquiz와 같은 서버를 공유)
-# 사용: ${FASTBOARD_DOMAIN}을 실제 도메인으로 치환해 /etc/nginx/sites-available/fastboard 에 두고
-#       sites-enabled 에 링크 → `sudo nginx -t` → `sudo certbot --nginx -d <도메인>` 으로 443 블록 추가.
+# 사용: ${FASTBOARD_DOMAIN}을 실제 도메인(운영: fastboardapp.com)으로 치환해 /etc/nginx/sites-available/fastboardapp 에 두고
+#       sites-enabled 에 링크 → `sudo nginx -t` → `sudo certbot --nginx --cert-name <도메인> -d <도메인> -d www.<도메인> --redirect` 로 443 블록 추가.
 # 서버 IP·사설 IP는 이 저장소에 기록하지 않는다(docs/DEPLOY.md).
 #
 # 주의: location 안에서 add_header를 쓰면 server 수준 헤더(CSP 등)가 상속되지 않는다.
@@ -17,7 +17,12 @@ map $uri $fastboard_cache_control {
 server {
     listen 80;
     listen [::]:80;
-    server_name ${FASTBOARD_DOMAIN};
+    server_name ${FASTBOARD_DOMAIN} www.${FASTBOARD_DOMAIN};
+
+    # www는 대표 주소로 보낸다(검색에서 주소 하나로 모이게). certbot이 443 블록으로 옮긴 뒤에도 유지된다
+    if ($host = www.${FASTBOARD_DOMAIN}) {
+        return 301 https://${FASTBOARD_DOMAIN}$request_uri;
+    }
 
     root /var/www/fastboard/current;
     index index.html;

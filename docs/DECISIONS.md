@@ -74,6 +74,10 @@ tags: [adr, architecture, decisions]
 ## ADR-008 유료 도메인
 
 - sslip.io는 IP가 바뀌면 주소가 깨지고, 검색 주소를 고정할 수 없다. 공개·색인 전에 유료 도메인(연 1~2만원대)을 확보한다.
+- 결정(2026-12-21): `fastboardapp.com`을 Cloudflare Registrar에서 등록했다. `fastboard.com`·`.app`은 이미 등록돼 있었다.
+  - 근거: 원가 판매라 갱신가가 첫해와 같다(대시보드 표시 연 $11.17). DNS 무료, API로 DNS 관리 가능.
+  - DNS는 Cloudflare에서 프록시 없이(DNS 전용) A 레코드만 둔다. HTTPS 인증서는 proxy 서버의 certbot이 발급·자동갱신한다.
+  - 임시 주소(sslip.io)는 정식 도메인으로 301 이동한다.
 - AdSense가 자체 도메인을 요구한다는 공식 근거는 찾지 못했다. 공식 문서는 사이트 HTML 소스에 접근할 수 있는 소유자여야 한다고만 한다. 그래서 도메인은 주소 안정성과 신뢰도를 위해 확보한다.
 
 ## ADR-009 저작권·상표
