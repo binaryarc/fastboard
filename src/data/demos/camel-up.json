@@ -2037,19 +2037,19 @@
      },
      {
       "kind": "card",
-      "label": "남",
+      "label": "나",
       "color": "green",
       "hl": true
      },
      {
       "kind": "card",
-      "label": "북",
+      "label": "곰",
       "color": "blue",
       "hl": true
      },
      {
       "kind": "card",
-      "label": "동",
+      "label": "여우",
       "color": "green",
       "hl": true
      },
@@ -2059,13 +2059,13 @@
      },
      {
       "kind": "card",
-      "label": "서",
+      "label": "고양이",
       "color": "yellow",
       "hl": true
      },
      {
       "kind": "card",
-      "label": "북",
+      "label": "곰",
       "color": "yellow",
       "hl": true
      }

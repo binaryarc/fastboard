@@ -15,7 +15,7 @@
     "max": 4
   },
   "playMinutes": 20,
-  "age": 8,
+  "age": 7,
   "difficulty": 1,
   "icon": "/images/games/rummikub/icon.webp",
   "summary": "숫자 타일로 같은 숫자 묶음이나 같은 색 연속 숫자를 만들어 내 받침대를 먼저 비우는 타일 게임입니다. 판마다 남은 타일로 플러스·마이너스 점수를 매깁니다. 여러 판 누적 점수는 종이 대신 폰으로 기록합니다.",
@@ -99,6 +99,6 @@
     "type": "rounds",
     "defaultRounds": 4
   },
-  "reviewed": false,
+  "reviewed": true,
   "updated": "2026-12-21"
 }
