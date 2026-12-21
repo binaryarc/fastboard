@@ -2,6 +2,7 @@
 // 모든 페이지 공통 레이아웃. SEO 메타(canonical·OG·JSON-LD)는 여기서만 관리한다(docs/SEO.md).
 import { getCollection } from 'astro:content';
 import { shortSheetNameOf } from '../lib/sheet';
+import { CONTACT_EMAIL } from '../lib/privacy';
 import '../styles/global.css';
 
 interface Props {
@@ -12,9 +13,11 @@ interface Props {
   noindex?: boolean;
   /** 게임 테마(게임 id). 그 게임의 가이드·점수표 페이지 배경과 헤더 색을 바꾼다. 없으면 기본 'home' 테마 */
   theme?: string;
+  /** 공유 미리보기 이미지 경로(1200×630). 없으면 사이트 공통 /og.png */
+  image?: string;
 }
 
-const { title, description, jsonLd, noindex = false, theme } = Astro.props;
+const { title, description, jsonLd, noindex = false, theme, image } = Astro.props;
 // 브라우저 주소창 색은 헤더 막대 색과 맞춘다(global.css의 [data-theme] --bar와 같은 값)
 const THEME_BAR: Record<string, string> = {
   'seven-wonders': '#174a4c',
@@ -31,7 +34,7 @@ const themeColor = (theme && THEME_BAR[theme]) || '#1f5a4c';
 const SITE_NAME = 'fastboard';
 const fullTitle = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/og.png', Astro.site);
+const ogImage = new URL(image ?? '/og.png', Astro.site);
 const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 // 모든 페이지 헤더의 게임 목록 메뉴(다른 게임으로 바로 이동)
 const games = (await getCollection('games')).sort((a, b) => a.data.name.localeCompare(b.data.name, 'ko'));
@@ -98,7 +101,10 @@ const games = (await getCollection('games')).sort((a, b) => a.data.name.localeCo
         fastboard는 보드게임 진행을 돕는 비공식 도우미입니다. 게임 이름과 상표는 각 권리자에게
         있습니다.
       </p>
-      <p><a href="/privacy/">개인정보처리방침</a> · <a href="https://github.com/binaryarc/fastboard">GitHub</a></p>
+      <p>
+        <a href="/privacy/">개인정보처리방침</a> · <a href={`mailto:${CONTACT_EMAIL}`}>문의</a> ·
+        <a href="https://github.com/binaryarc/fastboard">GitHub</a>
+      </p>
     </footer>
     {
       import.meta.env.PROD && (

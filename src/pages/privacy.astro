@@ -1,23 +1,28 @@
 ---
-// 플레이스토어 등록·광고 도입 시 필수인 개인정보처리방침. 광고·분석 도입 전에 반드시 갱신한다(docs/MONETIZATION.md).
+// 개인정보처리방침. 문구는 src/lib/privacy.ts에서만 고친다.
 import Base from '../layouts/Base.astro';
+import { PRIVACY_POLICY } from '../lib/privacy';
+
+// 문장 속 주소·이메일을 눌러 열 수 있는 링크로 바꾼다
+const linkify = (text: string) =>
+  text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/(https:\/\/[^\s)]+)/g, '<a href="$1" rel="noopener">$1</a>')
+    .replace(/([\w.+-]+@[\w-]+\.[\w.]+)/g, '<a href="mailto:$1">$1</a>');
 ---
 
-<Base title="개인정보처리방침" description="fastboard 개인정보처리방침">
+<Base title="개인정보처리방침" description="fastboard 개인정보처리방침: 수집 정보, 광고 쿠키, 문의처">
   <h1>개인정보처리방침</h1>
-  <p class="muted">시행일: 2026-12-20</p>
-  <h2>수집하는 정보</h2>
-  <p>
-    fastboard는 회원가입이 없고, 이용자의 개인정보를 서버로 수집하지 않습니다. 플레이어 이름과 점수
-    기록은 이용자 기기의 브라우저 저장소(localStorage)에만 저장됩니다.
-  </p>
-  <h2>서버 로그</h2>
-  <p>
-    웹 서버는 서비스 운영과 보안을 위해 접속 IP, 요청 주소, 시각, 브라우저 정보를 담은 접속 기록을
-    남기며, 이 기록은 약 2주 보관 후 자동 삭제됩니다.
-  </p>
-  <h2>기록 삭제</h2>
-  <p>브라우저의 사이트 데이터를 삭제하면 기기에 저장된 모든 점수 기록이 지워집니다.</p>
-  <h2>변경</h2>
-  <p>광고나 분석 도구를 도입하면 시행 전에 이 방침을 갱신해 공지합니다.</p>
+  <p class="muted">시행일: {PRIVACY_POLICY.effectiveDate}</p>
+  {
+    PRIVACY_POLICY.sections.map((s) => (
+      <>
+        <h2>{s.heading}</h2>
+        {s.paragraphs.map((p) => (
+          <p set:html={linkify(p)} />
+        ))}
+      </>
+    ))
+  }
 </Base>
