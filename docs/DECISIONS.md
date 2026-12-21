@@ -31,7 +31,7 @@ tags: [adr, architecture, decisions]
 - **배경**: OCI Always Free E2.1.Micro 2대(각 1GB)를 dumpquiz가 사용 중. 춘천 리전은 ARM A1 불가라 추가 무료 인스턴스가 없다. 실측 가용 메모리는 proxy ~530MB, app ~480MB.
 - **결정**: 빌드 산출물(HTML/JS/CSS)을 CI에서 만들어 proxy 서버 `/var/www/fastboard`에 올리고 Nginx가 정적 서빙한다. app 서버·DB는 쓰지 않는다.
 - **근거**: 런타임 메모리 추가가 사실상 0이고, dumpquiz 장애 반경과 분리된다. OCI 보안 목록 변경이 필요 없다(80/443 이미 개방).
-- **대가**: proxy 서버는 현재 SSH를 관리 IP만 허용하므로 CI 배포 전에 GitHub Actions IP 허용 장치를 proxy에도 설치해야 한다([DEPLOY.md](./DEPLOY.md)).
+- **대가**: proxy 서버는 현재 SSH를 관리 IP만 허용하므로 CI 배포 전에 GitHub Actions IP 허용 장치를 proxy에도 설치해야 한다.
 
 ## ADR-002 Astro + Preact 아일랜드
 
@@ -86,7 +86,7 @@ tags: [adr, architecture, decisions]
 - 세팅 이미지는 자체 제작 이미지(직접 촬영·일러스트·도식)를 기본으로 하고, 실제 플레이 장면은 상업적 이용이 허용된 자유 라이선스 사진(CC0·CC BY·CC BY-SA)을 출처·라이선스 링크와 함께 쓴다(2026-12-20 변경). 광고를 붙일 예정이므로 비영리(NC) 라이선스는 쓰지 않는다.
 - 구성물 이름은 이미지 안에 글자로 넣지 않고, 이미지 위에 동그라미·번호를 겹쳐 그린 뒤 번호 목록으로 보여 준다(`src/components/SetupFigure.astro`).
 - 게임 이름은 텍스트로만 쓰고 "비공식 도우미" 문구를 모든 페이지 푸터에 둔다.
-- 콘텐츠의 `reviewed: false`는 공식 룰북과 대조하기 전 초안이라는 뜻이며, 페이지에 안내문으로 표시된다. 작성 규칙은 [CONTENT_GUIDE.md](./CONTENT_GUIDE.md)에 있다.
+- 콘텐츠의 `reviewed: false`는 공식 룰북과 대조하기 전 초안이라는 뜻이며, 페이지에 안내문으로 표시된다. 
 
 ## ADR-010 MVP 게임 범위 (절충)
 

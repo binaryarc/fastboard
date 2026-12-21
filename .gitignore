@@ -41,6 +41,12 @@ play-service-account*.json
 .local/
 docs/private/
 
+# ── 문서: README와 기술 결정(ADR)만 공개, 나머지는 로컬 전용 ──────
+docs/*
+!docs/DECISIONS.md
+AGENTS.md
+CLAUDE.md
+
 # ── 로그·OS·에디터 ───────────────────────────
 npm-debug.log*
 *.log

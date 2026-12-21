@@ -44,8 +44,6 @@ flowchart LR
   Build -. 같은 dist/ .-> App["Capacitor 앱(예정)"]
 ```
 
-자세한 내용: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-
 ## 시작하기
 
 ```bash
@@ -60,20 +58,10 @@ SITE_URL=https://<도메인> npm run build   # dist/ 생성
 ## 게임 추가하기
 
 `src/data/games/<slug>.json` 파일 하나를 추가하면 가이드와 점수표 페이지가 생성됩니다. 스키마는 빌드할 때 검증됩니다.
-작성 규칙과 저작권 원칙은 [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md)를 참고하세요.
 
 ## 문서
 
-| 문서 | 내용 |
-|---|---|
-| [DECISIONS.md](docs/DECISIONS.md) | 설계 결정(ADR)과 공식 문서 확인 출처 |
-| [ARCHITECTURE.md](docs/ARCHITECTURE.md) | 구성, 디렉터리, 데이터 모델, URL 설계 |
-| [ROADMAP.md](docs/ROADMAP.md) | 단계별 범위와 다음 단계로 넘어가는 기준 |
-| [DEPLOY.md](docs/DEPLOY.md) | OCI 배포 선행 작업·절차·롤백 |
-| [SEO.md](docs/SEO.md) | 키워드 배치, 구조화 데이터, 측정 기준 |
-| [ANDROID.md](docs/ANDROID.md) | Capacitor, Play 정책 요건 |
-| [MONETIZATION.md](docs/MONETIZATION.md) | 광고 위치 규칙, 도입 체크리스트 |
-| [CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md) | 게임 JSON 작성법, 저작권 규칙 |
+설계 결정(ADR)과 공식 문서 확인 출처는 [docs/DECISIONS.md](docs/DECISIONS.md)에 있습니다.
 
 ## 고지
 
