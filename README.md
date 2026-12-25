@@ -28,17 +28,19 @@
 | 영역 | 선택 | 이유 |
 |---|---|---|
 | 프레임워크 | Astro 7 (SSG) + Preact 아일랜드 | 가이드는 JS 0, 점수표만 하이드레이션 → 점수표 JS gzip 약 15KB |
-| 테스트 | Vitest + Testing Library + happy-dom | 엔진·저장소·UI 상호작용 테스트 28개 |
+| 테스트 | Vitest + Testing Library + happy-dom | 엔진·저장소·UI 상호작용 테스트 108개 |
 | 호스팅 | OCI Always Free + Nginx 정적 서빙 | 1GB VM을 기존 서비스와 공유하지만 런타임 메모리를 거의 쓰지 않음 |
-| CI/CD | GitHub Actions → rsync, 심볼릭 링크로 원자적 전환 | 무중단 배포, 롤백은 링크 교체 한 번 |
+| CI | GitHub Actions | push할 때마다 테스트·타입 검사·빌드 확인 |
+| 배포 | PC에서 직접 rsync, 심볼릭 링크 교체 | 커밋별 폴더에 올려 두고 링크만 바꿔 되돌림. GitHub Actions 배포 워크플로는 작성했지만 아직 켜지 않음 |
 | 앱(예정) | Capacitor + AdMob | 같은 웹 빌드를 재사용하고 오프라인 번들 포함 |
 
 ## 아키텍처
 
 ```mermaid
 flowchart LR
-  JSON["게임 JSON"] --> Build["Astro SSG<br/>(GitHub Actions)"]
-  Build -- rsync --> Nginx["OCI Nginx<br/>정적 서빙"]
+  JSON["게임 JSON"] --> Build["Astro SSG<br/>(PC에서 빌드)"]
+  Push["GitHub push"] --> CI["GitHub Actions<br/>테스트·타입 검사·빌드"]
+  Build -- "rsync (수동)" --> Nginx["OCI Nginx<br/>정적 서빙"]
   Phone["휴대폰 브라우저 / PWA"] -- HTTPS --> Nginx
   Phone --- LS[("localStorage")]
   Build -. 같은 dist/ .-> App["Capacitor 앱(예정)"]
