@@ -7,11 +7,10 @@ import GuideBlock from '../../../components/GuideBlock.astro';
 import GuideTabs from '../../../components/GuideTabs.astro';
 import Base from '../../../layouts/Base.astro';
 import { AFFILIATE_NOTICE } from '../../../lib/affiliate';
-import { scoreTabName } from '../../../lib/guide';
 import { guideMeta } from '../../../lib/seo';
 import SetupFigure from '../../../components/SetupFigure.astro';
-import { DIFFICULTY_LABEL } from '../../../lib/recommend';
-import { sheetNameOf } from '../../../lib/sheet';
+import { DIFFICULTY_LABEL, playersText } from '../../../lib/recommend';
+import { scoreTabName, sheetNameOf } from '../../../lib/sheet';
 import '../../../styles/guide.css';
 
 export async function getStaticPaths() {
@@ -56,7 +55,7 @@ const jsonLd = {
   </div>
   {g.buyUrl && <p class="ad-notice">{AFFILIATE_NOTICE}</p>}
   <dl class="facts">
-    <div><dt>인원</dt><dd>{g.players.min}~{g.players.max}명</dd></div>
+    <div><dt>인원</dt><dd>{playersText(g.players)}명</dd></div>
     <div><dt>시간</dt><dd>약 {g.playMinutes}분</dd></div>
     <div><dt>난이도</dt><dd>{DIFFICULTY_LABEL[g.difficulty]}</dd></div>
     <div><dt>나이</dt><dd>{g.age}세부터</dd></div>

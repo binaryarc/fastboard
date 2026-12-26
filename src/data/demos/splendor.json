@@ -1,0 +1,1456 @@
+{
+ "seats": [
+  "N",
+  "S"
+ ],
+ "steps": [
+  {
+   "title": "세팅 (2명)",
+   "text": "귀족은 사람 수보다 1장 많게 3장, 보석 토큰은 색마다 4개, 황금 토큰은 5개를 놓습니다. 개발 카드는 단계마다 4장씩 펼칩니다. 여기서는 그중 4장만 보여 줍니다.",
+   "center": [
+    [
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     },
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     },
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "0점",
+      "color": "blue"
+     },
+     {
+      "kind": "card",
+      "label": "0점",
+      "color": "red"
+     },
+     {
+      "kind": "card",
+      "label": "1점",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "2점",
+      "color": "blue"
+     }
+    ],
+    [
+     {
+      "kind": "token",
+      "label": "4",
+      "color": "white"
+     },
+     {
+      "kind": "token",
+      "label": "4",
+      "color": "blue"
+     },
+     {
+      "kind": "token",
+      "label": "4",
+      "color": "green"
+     },
+     {
+      "kind": "token",
+      "label": "4",
+      "color": "red"
+     },
+     {
+      "kind": "token",
+      "label": "4",
+      "color": "black"
+     },
+     {
+      "kind": "token",
+      "label": "5",
+      "color": "yellow"
+     }
+    ]
+   ],
+   "seats": {
+    "S": {
+     "pieces": []
+    },
+    "N": {
+     "pieces": []
+    }
+   }
+  },
+  {
+   "title": "나 · 다른 색 3개",
+   "text": "하양, 파랑, 검정을 1개씩 가져옵니다. 차례에는 토큰 가져오기, 찜하기, 사기 중 하나만 할 수 있습니다.",
+   "turn": "S",
+   "center": [
+    [
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     },
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     },
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "0점",
+      "color": "blue"
+     },
+     {
+      "kind": "card",
+      "label": "0점",
+      "color": "red"
+     },
+     {
+      "kind": "card",
+      "label": "1점",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "2점",
+      "color": "blue"
+     }
+    ],
+    [
+     {
+      "kind": "token",
+      "label": "3",
+      "color": "white",
+      "hl": true
+     },
+     {
+      "kind": "token",
+      "label": "3",
+      "color": "blue",
+      "hl": true
+     },
+     {
+      "kind": "token",
+      "label": "4",
+      "color": "green"
+     },
+     {
+      "kind": "token",
+      "label": "4",
+      "color": "red"
+     },
+     {
+      "kind": "token",
+      "label": "3",
+      "color": "black",
+      "hl": true
+     },
+     {
+      "kind": "token",
+      "label": "5",
+      "color": "yellow"
+     }
+    ]
+   ],
+   "seats": {
+    "S": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "하양 1",
+       "color": "white",
+       "hl": true
+      },
+      {
+       "kind": "token",
+       "label": "파랑 1",
+       "color": "blue",
+       "hl": true
+      },
+      {
+       "kind": "token",
+       "label": "검정 1",
+       "color": "black",
+       "hl": true
+      }
+     ]
+    },
+    "N": {
+     "pieces": []
+    }
+   }
+  },
+  {
+   "title": "곰 · 같은 색 2개",
+   "text": "빨강이 4개 남아 있어 같은 색 2개를 가져올 수 있습니다. 가져가고 나면 2개만 남으니 다음 사람은 빨강 2개를 가져올 수 없습니다.",
+   "turn": "N",
+   "center": [
+    [
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     },
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     },
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "0점",
+      "color": "blue"
+     },
+     {
+      "kind": "card",
+      "label": "0점",
+      "color": "red"
+     },
+     {
+      "kind": "card",
+      "label": "1점",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "2점",
+      "color": "blue"
+     }
+    ],
+    [
+     {
+      "kind": "token",
+      "label": "3",
+      "color": "white"
+     },
+     {
+      "kind": "token",
+      "label": "3",
+      "color": "blue"
+     },
+     {
+      "kind": "token",
+      "label": "4",
+      "color": "green"
+     },
+     {
+      "kind": "token",
+      "label": "2",
+      "color": "red",
+      "hl": true
+     },
+     {
+      "kind": "token",
+      "label": "3",
+      "color": "black"
+     },
+     {
+      "kind": "token",
+      "label": "5",
+      "color": "yellow"
+     }
+    ]
+   ],
+   "seats": {
+    "S": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "하양 1",
+       "color": "white"
+      },
+      {
+       "kind": "token",
+       "label": "파랑 1",
+       "color": "blue"
+      },
+      {
+       "kind": "token",
+       "label": "검정 1",
+       "color": "black"
+      }
+     ]
+    },
+    "N": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "빨강 2",
+       "color": "red",
+       "hl": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "title": "나 · 다른 색 3개 더",
+   "text": "하양, 초록, 검정을 가져와 토큰이 6개가 됐습니다. 노리는 카드는 값이 하양 1, 검정 2인 파랑 카드입니다.",
+   "turn": "S",
+   "center": [
+    [
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     },
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     },
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "0점",
+      "color": "blue"
+     },
+     {
+      "kind": "card",
+      "label": "0점",
+      "color": "red"
+     },
+     {
+      "kind": "card",
+      "label": "1점",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "2점",
+      "color": "blue"
+     }
+    ],
+    [
+     {
+      "kind": "token",
+      "label": "2",
+      "color": "white",
+      "hl": true
+     },
+     {
+      "kind": "token",
+      "label": "3",
+      "color": "blue"
+     },
+     {
+      "kind": "token",
+      "label": "3",
+      "color": "green",
+      "hl": true
+     },
+     {
+      "kind": "token",
+      "label": "2",
+      "color": "red"
+     },
+     {
+      "kind": "token",
+      "label": "2",
+      "color": "black",
+      "hl": true
+     },
+     {
+      "kind": "token",
+      "label": "5",
+      "color": "yellow"
+     }
+    ]
+   ],
+   "seats": {
+    "S": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "하양 2",
+       "color": "white",
+       "hl": true
+      },
+      {
+       "kind": "token",
+       "label": "파랑 1",
+       "color": "blue"
+      },
+      {
+       "kind": "token",
+       "label": "초록 1",
+       "color": "green",
+       "hl": true
+      },
+      {
+       "kind": "token",
+       "label": "검정 2",
+       "color": "black",
+       "hl": true
+      }
+     ]
+    },
+    "N": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "빨강 2",
+       "color": "red"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "title": "곰 · 카드 찜하기",
+   "text": "곰은 2점 카드를 찜해 손에 가져오고 황금 토큰 1개를 받습니다. 이제 이 카드는 곰만 살 수 있습니다. 빈자리는 같은 단계 더미에서 바로 채웁니다.",
+   "turn": "N",
+   "center": [
+    [
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     },
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     },
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "0점",
+      "color": "blue"
+     },
+     {
+      "kind": "card",
+      "label": "0점",
+      "color": "red"
+     },
+     {
+      "kind": "card",
+      "label": "1점",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "1점",
+      "color": "black",
+      "hl": true
+     }
+    ],
+    [
+     {
+      "kind": "token",
+      "label": "2",
+      "color": "white"
+     },
+     {
+      "kind": "token",
+      "label": "3",
+      "color": "blue"
+     },
+     {
+      "kind": "token",
+      "label": "3",
+      "color": "green"
+     },
+     {
+      "kind": "token",
+      "label": "2",
+      "color": "red"
+     },
+     {
+      "kind": "token",
+      "label": "2",
+      "color": "black"
+     },
+     {
+      "kind": "token",
+      "label": "4",
+      "color": "yellow",
+      "hl": true
+     }
+    ]
+   ],
+   "seats": {
+    "S": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "하양 2",
+       "color": "white"
+      },
+      {
+       "kind": "token",
+       "label": "파랑 1",
+       "color": "blue"
+      },
+      {
+       "kind": "token",
+       "label": "초록 1",
+       "color": "green"
+      },
+      {
+       "kind": "token",
+       "label": "검정 2",
+       "color": "black"
+      }
+     ]
+    },
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "찜",
+       "color": "blue",
+       "hl": true
+      },
+      {
+       "kind": "token",
+       "label": "빨강 2",
+       "color": "red"
+      },
+      {
+       "kind": "token",
+       "label": "황금 1",
+       "color": "yellow",
+       "hl": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "title": "나 · 카드 사기",
+   "text": "하양 1, 검정 2를 내고 파랑 카드를 삽니다. 낸 토큰은 가운데로 돌아갑니다. 이 카드는 점수가 없지만 앞으로 파랑 1개를 계속 깎아 줍니다.",
+   "turn": "S",
+   "center": [
+    [
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     },
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     },
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "0점",
+      "color": "white",
+      "hl": true
+     },
+     {
+      "kind": "card",
+      "label": "0점",
+      "color": "red"
+     },
+     {
+      "kind": "card",
+      "label": "1점",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "1점",
+      "color": "black"
+     }
+    ],
+    [
+     {
+      "kind": "token",
+      "label": "3",
+      "color": "white",
+      "hl": true
+     },
+     {
+      "kind": "token",
+      "label": "3",
+      "color": "blue"
+     },
+     {
+      "kind": "token",
+      "label": "3",
+      "color": "green"
+     },
+     {
+      "kind": "token",
+      "label": "2",
+      "color": "red"
+     },
+     {
+      "kind": "token",
+      "label": "4",
+      "color": "black",
+      "hl": true
+     },
+     {
+      "kind": "token",
+      "label": "4",
+      "color": "yellow"
+     }
+    ]
+   ],
+   "seats": {
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "파랑",
+       "color": "blue",
+       "hl": true
+      },
+      {
+       "kind": "token",
+       "label": "하양 1",
+       "color": "white"
+      },
+      {
+       "kind": "token",
+       "label": "파랑 1",
+       "color": "blue"
+      },
+      {
+       "kind": "token",
+       "label": "초록 1",
+       "color": "green"
+      }
+     ]
+    },
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "찜",
+       "color": "blue"
+      },
+      {
+       "kind": "token",
+       "label": "빨강 2",
+       "color": "red"
+      },
+      {
+       "kind": "token",
+       "label": "황금 1",
+       "color": "yellow"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "title": "몇 차례 뒤 · 할인으로 사기",
+   "text": "값이 파랑 2, 초록 1인 카드입니다. 내 앞에 파랑 카드가 2장 있어 파랑은 낼 필요가 없습니다. 초록 토큰 1개만 내고 삽니다.",
+   "turn": "S",
+   "center": [
+    [
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     },
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     },
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "0점",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "0점",
+      "color": "red"
+     },
+     {
+      "kind": "card",
+      "label": "1점",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "1점",
+      "color": "black"
+     }
+    ],
+    [
+     {
+      "kind": "token",
+      "label": "3",
+      "color": "white"
+     },
+     {
+      "kind": "token",
+      "label": "4",
+      "color": "blue"
+     },
+     {
+      "kind": "token",
+      "label": "4",
+      "color": "green",
+      "hl": true
+     },
+     {
+      "kind": "token",
+      "label": "1",
+      "color": "red"
+     },
+     {
+      "kind": "token",
+      "label": "3",
+      "color": "black"
+     },
+     {
+      "kind": "token",
+      "label": "4",
+      "color": "yellow"
+     }
+    ]
+   ],
+   "seats": {
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "파랑",
+       "color": "blue"
+      },
+      {
+       "kind": "card",
+       "label": "파랑",
+       "color": "blue"
+      },
+      {
+       "kind": "card",
+       "label": "초록",
+       "color": "green",
+       "hl": true
+      },
+      {
+       "kind": "token",
+       "label": "하양 1",
+       "color": "white"
+      }
+     ]
+    },
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "찜",
+       "color": "blue"
+      },
+      {
+       "kind": "token",
+       "label": "빨강 3",
+       "color": "red"
+      },
+      {
+       "kind": "token",
+       "label": "검정 1",
+       "color": "black"
+      },
+      {
+       "kind": "token",
+       "label": "황금 1",
+       "color": "yellow"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "title": "다시 몇 차례 뒤 · 토큰은 10개까지",
+   "text": "곰은 토큰 9개에서 하양, 파랑, 검정 3개를 더 가져와 12개가 됐습니다. 차례가 끝날 때 10개를 넘으면 안 되므로 초록 1개와 검정 1개를 돌려놓았습니다. 황금도 개수에 넣습니다.",
+   "turn": "N",
+   "center": [
+    [
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     },
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     },
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "0점",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "0점",
+      "color": "red"
+     },
+     {
+      "kind": "card",
+      "label": "1점",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "1점",
+      "color": "black"
+     }
+    ],
+    [
+     {
+      "kind": "token",
+      "label": "1",
+      "color": "white"
+     },
+     {
+      "kind": "token",
+      "label": "2",
+      "color": "blue"
+     },
+     {
+      "kind": "token",
+      "label": "3",
+      "color": "green",
+      "hl": true
+     },
+     {
+      "kind": "token",
+      "label": "2",
+      "color": "red"
+     },
+     {
+      "kind": "token",
+      "label": "3",
+      "color": "black",
+      "hl": true
+     },
+     {
+      "kind": "token",
+      "label": "3",
+      "color": "yellow"
+     }
+    ]
+   ],
+   "seats": {
+    "S": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "초록 1",
+       "color": "green"
+      }
+     ]
+    },
+    "N": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "하양 3",
+       "color": "white",
+       "hl": true
+      },
+      {
+       "kind": "token",
+       "label": "파랑 2",
+       "color": "blue",
+       "hl": true
+      },
+      {
+       "kind": "token",
+       "label": "빨강 2",
+       "color": "red"
+      },
+      {
+       "kind": "token",
+       "label": "검정 1",
+       "color": "black"
+      },
+      {
+       "kind": "token",
+       "label": "황금 2",
+       "color": "yellow"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "title": "몇 차례 뒤 · 귀족이 찾아옴",
+   "text": "카드를 사고 나니 내 카드가 초록 3장, 파랑 3장, 하양 3장입니다. 이 조건을 원하는 귀족이 찾아와 3점을 줍니다. 행동을 쓰지 않고, 토큰은 세지 않습니다.",
+   "turn": "S",
+   "center": [
+    [
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     },
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "0점",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "0점",
+      "color": "red"
+     },
+     {
+      "kind": "card",
+      "label": "1점",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "1점",
+      "color": "black"
+     }
+    ],
+    [
+     {
+      "kind": "token",
+      "label": "3",
+      "color": "white"
+     },
+     {
+      "kind": "token",
+      "label": "4",
+      "color": "blue"
+     },
+     {
+      "kind": "token",
+      "label": "2",
+      "color": "green"
+     },
+     {
+      "kind": "token",
+      "label": "3",
+      "color": "red"
+     },
+     {
+      "kind": "token",
+      "label": "3",
+      "color": "black"
+     },
+     {
+      "kind": "token",
+      "label": "4",
+      "color": "yellow"
+     }
+    ]
+   ],
+   "seats": {
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "초록 3",
+       "color": "green"
+      },
+      {
+       "kind": "card",
+       "label": "파랑 3",
+       "color": "blue"
+      },
+      {
+       "kind": "card",
+       "label": "하양 3",
+       "color": "white",
+       "hl": true
+      },
+      {
+       "kind": "card",
+       "label": "귀족",
+       "color": "purple",
+       "hl": true
+      },
+      {
+       "kind": "token",
+       "label": "하양 1",
+       "color": "white"
+      },
+      {
+       "kind": "token",
+       "label": "빨강 1",
+       "color": "red"
+      }
+     ]
+    },
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "카드 8",
+       "color": "gray"
+      },
+      {
+       "kind": "token",
+       "label": "초록 2",
+       "color": "green"
+      },
+      {
+       "kind": "token",
+       "label": "검정 1",
+       "color": "black"
+      },
+      {
+       "kind": "token",
+       "label": "황금 1",
+       "color": "yellow"
+      }
+     ]
+    }
+   },
+   "score": {
+    "S": 9,
+    "N": 8
+   }
+  },
+  {
+   "title": "끝 무렵 · 내가 15점!",
+   "text": "카드 점수 12점에 귀족 3점을 더해 15점입니다. 바로 끝나지 않습니다. 내가 먼저 시작했으니 곰도 차례를 1번 더 하고 끝냅니다.",
+   "turn": "S",
+   "center": [
+    [
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     },
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "0점",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "0점",
+      "color": "red"
+     },
+     {
+      "kind": "card",
+      "label": "1점",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "1점",
+      "color": "black"
+     }
+    ],
+    [
+     {
+      "kind": "token",
+      "label": "3",
+      "color": "white"
+     },
+     {
+      "kind": "token",
+      "label": "4",
+      "color": "blue"
+     },
+     {
+      "kind": "token",
+      "label": "2",
+      "color": "green"
+     },
+     {
+      "kind": "token",
+      "label": "3",
+      "color": "red"
+     },
+     {
+      "kind": "token",
+      "label": "3",
+      "color": "black"
+     },
+     {
+      "kind": "token",
+      "label": "4",
+      "color": "yellow"
+     }
+    ]
+   ],
+   "seats": {
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "카드 13",
+       "color": "gray"
+      },
+      {
+       "kind": "card",
+       "label": "귀족",
+       "color": "purple"
+      },
+      {
+       "kind": "token",
+       "label": "하양 1",
+       "color": "white"
+      },
+      {
+       "kind": "token",
+       "label": "빨강 1",
+       "color": "red"
+      }
+     ]
+    },
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "카드 10",
+       "color": "gray"
+      },
+      {
+       "kind": "token",
+       "label": "초록 2",
+       "color": "green"
+      },
+      {
+       "kind": "token",
+       "label": "검정 1",
+       "color": "black"
+      },
+      {
+       "kind": "token",
+       "label": "황금 1",
+       "color": "yellow"
+      }
+     ]
+    }
+   },
+   "score": {
+    "S": 15,
+    "N": 12
+   }
+  },
+  {
+   "title": "곰의 마지막 차례",
+   "text": "곰이 3점짜리 카드를 사서 카드 점수 15점이 됐습니다. 이제 둘 다 같은 횟수로 차례를 마쳤으니 게임이 끝납니다.",
+   "turn": "N",
+   "center": [
+    [
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     },
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "0점",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "0점",
+      "color": "red"
+     },
+     {
+      "kind": "card",
+      "label": "1점",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "1점",
+      "color": "black"
+     }
+    ],
+    [
+     {
+      "kind": "token",
+      "label": "3",
+      "color": "white"
+     },
+     {
+      "kind": "token",
+      "label": "4",
+      "color": "blue"
+     },
+     {
+      "kind": "token",
+      "label": "2",
+      "color": "green"
+     },
+     {
+      "kind": "token",
+      "label": "3",
+      "color": "red"
+     },
+     {
+      "kind": "token",
+      "label": "3",
+      "color": "black"
+     },
+     {
+      "kind": "token",
+      "label": "4",
+      "color": "yellow"
+     }
+    ]
+   ],
+   "seats": {
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "카드 13",
+       "color": "gray"
+      },
+      {
+       "kind": "card",
+       "label": "귀족",
+       "color": "purple"
+      },
+      {
+       "kind": "token",
+       "label": "하양 1",
+       "color": "white"
+      },
+      {
+       "kind": "token",
+       "label": "빨강 1",
+       "color": "red"
+      }
+     ]
+    },
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "카드 11",
+       "color": "gray",
+       "hl": true
+      },
+      {
+       "kind": "token",
+       "label": "초록 2",
+       "color": "green"
+      },
+      {
+       "kind": "token",
+       "label": "검정 1",
+       "color": "black"
+      },
+      {
+       "kind": "token",
+       "label": "황금 1",
+       "color": "yellow"
+      }
+     ]
+    }
+   },
+   "score": {
+    "S": 15,
+    "N": 15
+   }
+  },
+  {
+   "title": "점수 비교",
+   "text": "15점으로 같습니다. 이때는 개발 카드를 더 적게 산 사람이 이깁니다. 나는 13장, 곰은 11장이라 곰의 승리입니다.",
+   "center": [
+    [
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     },
+     {
+      "kind": "card",
+      "label": "귀족",
+      "color": "purple"
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "0점",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "0점",
+      "color": "red"
+     },
+     {
+      "kind": "card",
+      "label": "1점",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "1점",
+      "color": "black"
+     }
+    ],
+    [
+     {
+      "kind": "token",
+      "label": "3",
+      "color": "white"
+     },
+     {
+      "kind": "token",
+      "label": "4",
+      "color": "blue"
+     },
+     {
+      "kind": "token",
+      "label": "2",
+      "color": "green"
+     },
+     {
+      "kind": "token",
+      "label": "3",
+      "color": "red"
+     },
+     {
+      "kind": "token",
+      "label": "3",
+      "color": "black"
+     },
+     {
+      "kind": "token",
+      "label": "4",
+      "color": "yellow"
+     }
+    ]
+   ],
+   "seats": {
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "카드 13",
+       "color": "gray"
+      },
+      {
+       "kind": "token",
+       "label": "하양 1",
+       "color": "white"
+      },
+      {
+       "kind": "token",
+       "label": "빨강 1",
+       "color": "red"
+      }
+     ]
+    },
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "카드 11",
+       "color": "green",
+       "hl": true
+      },
+      {
+       "kind": "label",
+       "label": "승리"
+      },
+      {
+       "kind": "token",
+       "label": "초록 2",
+       "color": "green"
+      },
+      {
+       "kind": "token",
+       "label": "검정 1",
+       "color": "black"
+      },
+      {
+       "kind": "token",
+       "label": "황금 1",
+       "color": "yellow"
+      }
+     ]
+    }
+   },
+   "score": {
+    "S": 15,
+    "N": 15
+   }
+  }
+ ]
+}

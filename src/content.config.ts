@@ -112,7 +112,7 @@ const games = defineCollection({
       // 점수 합산이 아닌 게임 전용 기록지(ADR-011). template마다 전용 컴포넌트가 있다
       z.object({
         type: z.literal('notes'),
-        template: z.enum(['decrypto', 'skull-king']),
+        template: z.enum(['decrypto', 'skull-king', 'clue', 'tichu']),
       }),
     ]),
     // 쿠팡 파트너스 링크(ADR-013). 넣으면 가이드 첫머리에 광고 표시, 예시 진행 버튼 아래에 구매 버튼이 나온다

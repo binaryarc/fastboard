@@ -1,13 +1,15 @@
 // 인쇄용 빈 점수표 구조. 페이지(src/pages/games/[slug]/print.astro)는 이 결과를 표로 그리기만 한다.
 // "{게임} 종이", "{게임} 점수판 pdf" 검색 의도(종이에 인쇄해 쓰기)에 대응한다.
 
+import { CLUE_EDITIONS, GROUPS, MAX_PLAYERS as CLUE_MAX_PLAYERS } from './notes/clue';
+
 export interface PrintGameInput {
   name: string;
   players: { min: number; max: number };
   scoring:
     | { type: 'categories'; categories: { id: string; label: string; hint?: string; color?: string }[]; lowerIsBetter?: boolean }
     | { type: 'rounds'; defaultRounds: number; lowerIsBetter?: boolean }
-    | { type: 'notes'; template: 'decrypto' | 'skull-king' };
+    | { type: 'notes'; template: 'decrypto' | 'skull-king' | 'clue' | 'tichu' };
 }
 
 export interface PrintRow {
@@ -26,13 +28,31 @@ interface SheetBase {
 }
 
 export type PrintSheet =
-  | (SheetBase & { kind: 'table'; rows: PrintRow[]; subColumns?: string[] })
-  | (SheetBase & { kind: 'decrypto'; rounds: number; cluesPerRound: number; sides: string[]; keywords: number });
+  | (SheetBase & {
+      kind: 'table';
+      rows: PrintRow[];
+      subColumns?: string[];
+      /** 종이 한 장에 넣는 판 수(같은 표를 되풀이). 없으면 1 */
+      games?: number;
+    })
+  | (SheetBase & { kind: 'decrypto'; rounds: number; cluesPerRound: number; sides: string[]; keywords: number })
+  | (SheetBase & {
+      kind: 'clue';
+      /** 종이 한 장에 나란히 인쇄하는 부수 */
+      copies: number;
+      editions: { id: string; label: string; hint: string; groups: { label: string; items: string[] }[] }[];
+    });
 
 /** 종이 라운드형 점수표에 주는 최소 줄 수 */
 const MIN_PRINT_ROUNDS = 10;
 const SKULL_KING_ROUNDS = 10;
 const DECRYPTO_ROUNDS = 8;
+const TICHU_ROUNDS = 15;
+
+/** 항목이 이만큼 이하면 표가 짧아 종이가 많이 남으므로 한 장에 여러 판을 넣는다 */
+const SHORT_CATEGORIES = 4;
+/** 한 장에 들어가는 항목 줄 수(머리·합계 줄과 여백을 뺀 값). A4와 레터 용지 모두 한 장에 들어가는 값이다 */
+const CATEGORY_ROWS_PER_PAGE = 13;
 
 const TOTAL: PrintRow = { label: '합계', total: true };
 
@@ -49,6 +69,7 @@ export function printSheetOf(g: PrintGameInput): PrintSheet {
       playerColumns,
       orientation: 'portrait',
       rows: [...s.categories.map((c) => ({ label: c.label, hint: c.hint, color: c.color })), TOTAL],
+      games: s.categories.length <= SHORT_CATEGORIES ? Math.floor(CATEGORY_ROWS_PER_PAGE / s.categories.length) : 1,
       notes: s.lowerIsBetter ? ['합계가 가장 낮은 사람이 이깁니다.'] : [],
     };
   }
@@ -78,6 +99,36 @@ export function printSheetOf(g: PrintGameInput): PrintSheet {
         '예측이 맞으면 20점×예측, 틀리면 차이마다 -10점. 0을 예측했다면 맞으면 10점×카드 수, 틀리면 -10점×카드 수.',
         '보너스는 예측을 맞혔을 때만 점수 칸에 더해 적습니다.',
       ],
+    };
+  }
+
+  if (s.template === 'tichu') {
+    return {
+      kind: 'table',
+      playerColumns: 2,
+      orientation: 'portrait',
+      subColumns: ['카드', '티츄', '누계'],
+      rows: Array.from({ length: TICHU_ROUNDS }, (_, i) => ({ label: `${i + 1}라운드` })),
+      notes: [
+        '이름 칸에 마주 앉은 두 사람을 한 팀으로 적습니다. 카드 점수는 두 팀 합이 100점입니다.',
+        '같은 팀이 1·2등이면 카드 칸에 200과 0을 적습니다. 티츄는 성공하면 +, 실패하면 -로 스몰 100, 라지 200입니다.',
+      ],
+    };
+  }
+
+  if (s.template === 'clue') {
+    return {
+      kind: 'clue',
+      playerColumns: CLUE_MAX_PLAYERS,
+      orientation: 'landscape',
+      copies: 2,
+      editions: Object.entries(CLUE_EDITIONS).map(([id, e]) => ({
+        id,
+        label: e.label,
+        hint: e.hint,
+        groups: GROUPS.map((g) => ({ label: g.label, items: e.names.slice(g.start, g.start + g.count) })),
+      })),
+      notes: [],
     };
   }
 

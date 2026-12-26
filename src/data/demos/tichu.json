@@ -1,0 +1,895 @@
+{
+ "seats": [
+  "N",
+  "E",
+  "S",
+  "W"
+ ],
+ "steps": [
+  {
+   "title": "세팅",
+   "text": "마주 앉은 나와 곰이 한 팀, 여우와 고양이가 한 팀입니다. 카드 56장을 돌아가며 1장씩 가져와 각자 14장을 듭니다.",
+   "center": [
+    [
+     {
+      "kind": "card",
+      "back": true
+     },
+     {
+      "kind": "label",
+      "label": "56장"
+     }
+    ]
+   ],
+   "seats": {
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "곰과 한 팀"
+    },
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "나와 한 팀"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "고양이와 한 팀"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "여우와 한 팀"
+    }
+   }
+  },
+  {
+   "title": "8장에서 라지 티츄",
+   "text": "8장을 들었을 때 잠깐 멈추고, 라지 티츄를 부를 사람이 있는지 확인합니다. 200점이 걸린 내기입니다. 이번에는 아무도 부르지 않고 14장까지 가져왔습니다.",
+   "center": [
+    [
+     {
+      "kind": "token",
+      "label": "200",
+      "color": "red"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "8장만 본 상태"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "8장만 본 상태"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "8장만 본 상태"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "8장만 본 상태"
+    }
+   }
+  },
+  {
+   "title": "카드 3장 건네기",
+   "text": "다른 세 사람에게 1장씩 뒷면으로 줍니다. 짝에게는 좋은 카드를, 상대에게는 쓸모없는 카드를 주는 것이 보통입니다. 줄 카드를 다 내려놓은 뒤에 받은 카드를 봅니다.",
+   "center": [
+    [
+     {
+      "kind": "token",
+      "label": "↔",
+      "color": "teal"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true,
+       "hl": true
+      },
+      {
+       "kind": "card",
+       "back": true,
+       "hl": true
+      },
+      {
+       "kind": "card",
+       "back": true,
+       "hl": true
+      }
+     ],
+     "note": "3장 주고 3장 받기"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true,
+       "hl": true
+      },
+      {
+       "kind": "card",
+       "back": true,
+       "hl": true
+      },
+      {
+       "kind": "card",
+       "back": true,
+       "hl": true
+      }
+     ],
+     "note": "3장 주고 3장 받기"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true,
+       "hl": true
+      }
+     ],
+     "note": "3장 주고 받기"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true,
+       "hl": true
+      }
+     ],
+     "note": "3장 주고 받기"
+    }
+   }
+  },
+  {
+   "title": "나 · 참새로 시작",
+   "text": "참새를 가진 내가 시작합니다. 참새를 1로 써서 이어진 숫자 5장을 내고, 소원으로 8을 부릅니다.",
+   "turn": "S",
+   "center": [
+    [
+     {
+      "kind": "card",
+      "label": "참새",
+      "color": "brown",
+      "hl": true
+     },
+     {
+      "kind": "card",
+      "label": "2",
+      "color": "red",
+      "hl": true
+     },
+     {
+      "kind": "card",
+      "label": "3",
+      "color": "blue",
+      "hl": true
+     },
+     {
+      "kind": "card",
+      "label": "4",
+      "color": "black",
+      "hl": true
+     },
+     {
+      "kind": "card",
+      "label": "5",
+      "color": "red",
+      "hl": true
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "소원: 8"
+     }
+    ]
+   ],
+   "seats": {
+    "S": {
+     "pieces": [],
+     "note": "손패 9장"
+    },
+    "E": {
+     "pieces": [],
+     "note": "손패 14장"
+    },
+    "N": {
+     "pieces": [],
+     "note": "손패 14장"
+    },
+    "W": {
+     "pieces": [],
+     "note": "손패 14장"
+    }
+   }
+  },
+  {
+   "title": "여우 · 소원 들어주기",
+   "text": "내 오른쪽 여우 차례입니다. 여우는 8을 넣어 더 높은 이어진 숫자 5장을 낼 수 있습니다. 소원의 숫자를 낼 수 있으면 꼭 내야 합니다.",
+   "turn": "E",
+   "center": [
+    [
+     {
+      "kind": "card",
+      "label": "5",
+      "color": "blue",
+      "hl": true
+     },
+     {
+      "kind": "card",
+      "label": "6",
+      "color": "green",
+      "hl": true
+     },
+     {
+      "kind": "card",
+      "label": "7",
+      "color": "black",
+      "hl": true
+     },
+     {
+      "kind": "card",
+      "label": "8",
+      "color": "red",
+      "hl": true
+     },
+     {
+      "kind": "card",
+      "label": "9",
+      "color": "blue",
+      "hl": true
+     }
+    ]
+   ],
+   "seats": {
+    "S": {
+     "pieces": [],
+     "note": "손패 9장"
+    },
+    "E": {
+     "pieces": [],
+     "note": "손패 9장"
+    },
+    "N": {
+     "pieces": [],
+     "note": "손패 14장"
+    },
+    "W": {
+     "pieces": [],
+     "note": "손패 14장"
+    }
+   }
+  },
+  {
+   "title": "세 명이 넘기면 끝",
+   "text": "곰, 고양이, 내가 잇따라 넘겼습니다. 여우가 쌓인 10장을 모두 가져갑니다. 그 안에 5가 2장 있으니 10점어치입니다.",
+   "center": [
+    [
+     {
+      "kind": "card",
+      "back": true
+     },
+     {
+      "kind": "label",
+      "label": "10장"
+     }
+    ]
+   ],
+   "seats": {
+    "S": {
+     "pieces": [],
+     "note": "손패 9장"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "10점",
+       "color": "yellow",
+       "hl": true
+      }
+     ],
+     "note": "손패 9장"
+    },
+    "N": {
+     "pieces": [],
+     "note": "손패 14장"
+    },
+    "W": {
+     "pieces": [],
+     "note": "손패 14장"
+    }
+   }
+  },
+  {
+   "title": "고양이 · 스몰 티츄!",
+   "text": "여우가 9 두 장으로 새로 시작합니다. 고양이는 아직 카드를 한 장도 내지 않았으니 스몰 티츄를 부를 수 있습니다. 자기가 1등으로 나가면 100점, 못 하면 −100점입니다.",
+   "turn": "E",
+   "center": [
+    [
+     {
+      "kind": "card",
+      "label": "9",
+      "color": "green",
+      "hl": true
+     },
+     {
+      "kind": "card",
+      "label": "9",
+      "color": "red",
+      "hl": true
+     }
+    ]
+   ],
+   "seats": {
+    "S": {
+     "pieces": [],
+     "note": "손패 9장"
+    },
+    "E": {
+     "pieces": [],
+     "note": "손패 7장"
+    },
+    "N": {
+     "pieces": [],
+     "note": "손패 14장"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "티츄!",
+       "color": "orange",
+       "hl": true
+      }
+     ],
+     "note": "손패 14장"
+    }
+   }
+  },
+  {
+   "title": "같은 종류끼리만",
+   "text": "2장에는 2장으로만 겨룹니다. 곰이 K 두 장, 고양이가 A 두 장을 냈고 나머지는 넘겼습니다. 고양이가 K 2장이 든 카드를 가져갑니다. 20점어치입니다.",
+   "turn": "W",
+   "center": [
+    [
+     {
+      "kind": "card",
+      "label": "9",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "9",
+      "color": "red"
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "K",
+      "color": "blue"
+     },
+     {
+      "kind": "card",
+      "label": "K",
+      "color": "black"
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "A",
+      "color": "red",
+      "hl": true
+     },
+     {
+      "kind": "card",
+      "label": "A",
+      "color": "green",
+      "hl": true
+     }
+    ]
+   ],
+   "seats": {
+    "S": {
+     "pieces": [],
+     "note": "손패 9장"
+    },
+    "E": {
+     "pieces": [],
+     "note": "손패 7장"
+    },
+    "N": {
+     "pieces": [],
+     "note": "손패 12장"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "티츄",
+       "color": "orange"
+      },
+      {
+       "kind": "token",
+       "label": "20점",
+       "color": "yellow"
+      }
+     ],
+     "note": "손패 12장"
+    }
+   }
+  },
+  {
+   "title": "봉황과 용",
+   "text": "고양이 3, 나 8, 여우 K에 곰이 봉황을 냅니다. 봉황은 앞 카드보다 반 끗 높아 K를 이깁니다. 고양이는 가장 높은 용으로 마무리합니다.",
+   "turn": "W",
+   "center": [
+    [
+     {
+      "kind": "card",
+      "label": "3",
+      "color": "red"
+     },
+     {
+      "kind": "card",
+      "label": "8",
+      "color": "blue"
+     },
+     {
+      "kind": "card",
+      "label": "K",
+      "color": "red"
+     },
+     {
+      "kind": "card",
+      "label": "봉황",
+      "color": "orange",
+      "hl": true
+     },
+     {
+      "kind": "card",
+      "label": "용",
+      "color": "green",
+      "hl": true
+     }
+    ]
+   ],
+   "seats": {
+    "S": {
+     "pieces": [],
+     "note": "손패 8장"
+    },
+    "E": {
+     "pieces": [],
+     "note": "손패 6장"
+    },
+    "N": {
+     "pieces": [],
+     "note": "손패 11장"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "티츄",
+       "color": "orange"
+      },
+      {
+       "kind": "token",
+       "label": "20점",
+       "color": "yellow"
+      }
+     ],
+     "note": "손패 10장"
+    }
+   }
+  },
+  {
+   "title": "용으로 이기면 넘겨준다",
+   "text": "용으로 딴 카드는 상대 팀 한 명에게 줘야 합니다. 고양이는 나를 골랐습니다. K 10점, 봉황 −25점, 용 25점이라 합쳐서 10점입니다.",
+   "turn": "W",
+   "center": [
+    [
+     {
+      "kind": "card",
+      "label": "K",
+      "color": "red"
+     },
+     {
+      "kind": "card",
+      "label": "봉황",
+      "color": "orange"
+     },
+     {
+      "kind": "card",
+      "label": "용",
+      "color": "green"
+     }
+    ]
+   ],
+   "seats": {
+    "S": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "10점",
+       "color": "yellow",
+       "hl": true
+      }
+     ],
+     "note": "손패 8장"
+    },
+    "E": {
+     "pieces": [],
+     "note": "손패 6장"
+    },
+    "N": {
+     "pieces": [],
+     "note": "손패 11장"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "티츄",
+       "color": "orange"
+      },
+      {
+       "kind": "token",
+       "label": "20점",
+       "color": "yellow"
+      }
+     ],
+     "note": "손패 10장"
+    }
+   }
+  },
+  {
+   "title": "곰의 폭탄",
+   "text": "고양이가 10 세 장을 냅니다. 내 차례이지만 곰이 J 네 장으로 폭탄을 냅니다. 폭탄은 차례와 상관없이 무엇이든 이깁니다. 10 세 장, 30점어치를 가져갑니다.",
+   "turn": "N",
+   "center": [
+    [
+     {
+      "kind": "card",
+      "label": "10",
+      "color": "red"
+     },
+     {
+      "kind": "card",
+      "label": "10",
+      "color": "blue"
+     },
+     {
+      "kind": "card",
+      "label": "10",
+      "color": "green"
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "J",
+      "color": "red",
+      "hl": true
+     },
+     {
+      "kind": "card",
+      "label": "J",
+      "color": "blue",
+      "hl": true
+     },
+     {
+      "kind": "card",
+      "label": "J",
+      "color": "green",
+      "hl": true
+     },
+     {
+      "kind": "card",
+      "label": "J",
+      "color": "black",
+      "hl": true
+     }
+    ]
+   ],
+   "seats": {
+    "S": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "10점",
+       "color": "yellow"
+      }
+     ],
+     "note": "손패 8장"
+    },
+    "E": {
+     "pieces": [],
+     "note": "손패 6장"
+    },
+    "N": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "30점",
+       "color": "yellow",
+       "hl": true
+      }
+     ],
+     "note": "손패 7장"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "티츄",
+       "color": "orange"
+      },
+      {
+       "kind": "token",
+       "label": "20점",
+       "color": "yellow"
+      }
+     ],
+     "note": "손패 7장"
+    }
+   }
+  },
+  {
+   "title": "개로 짝에게 넘기기",
+   "text": "곰이 새로 시작하며 개를 냅니다. 개는 카드를 따지 못하지만 시작할 권리를 짝인 나에게 넘깁니다.",
+   "turn": "N",
+   "center": [
+    [
+     {
+      "kind": "card",
+      "label": "개",
+      "color": "gray",
+      "hl": true
+     }
+    ]
+   ],
+   "seats": {
+    "S": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "10점",
+       "color": "yellow"
+      }
+     ],
+     "note": "손패 8장"
+    },
+    "E": {
+     "pieces": [],
+     "note": "손패 6장"
+    },
+    "N": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "30점",
+       "color": "yellow"
+      }
+     ],
+     "note": "손패 6장"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "티츄",
+       "color": "orange"
+      },
+      {
+       "kind": "token",
+       "label": "20점",
+       "color": "yellow"
+      }
+     ],
+     "note": "손패 7장"
+    }
+   }
+  },
+  {
+   "title": "라운드 끝 · 카드 정리",
+   "text": "나, 여우, 곰 순서로 손패를 털었습니다. 꼴찌 고양이는 딴 카드 20점을 1등인 나에게, 손에 남은 5 두 장(10점)을 상대 팀에 줍니다. 여우는 그사이 20점을 더 땄습니다.",
+   "center": [
+    [
+     {
+      "kind": "card",
+      "label": "5",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "5",
+      "color": "black"
+     }
+    ]
+   ],
+   "seats": {
+    "S": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "1등",
+       "color": "green"
+      },
+      {
+       "kind": "token",
+       "label": "40점",
+       "color": "yellow",
+       "hl": true
+      }
+     ],
+     "note": "10+20+10"
+    },
+    "N": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "3등",
+       "color": "gray"
+      },
+      {
+       "kind": "token",
+       "label": "30점",
+       "color": "yellow"
+      }
+     ]
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "2등",
+       "color": "gray"
+      },
+      {
+       "kind": "token",
+       "label": "30점",
+       "color": "yellow"
+      }
+     ],
+     "note": "10+20"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "꼴찌",
+       "color": "gray"
+      },
+      {
+       "kind": "token",
+       "label": "0점",
+       "color": "yellow"
+      }
+     ],
+     "note": "손패 2장"
+    }
+   }
+  },
+  {
+   "title": "점수 계산",
+   "text": "카드 점수는 우리 팀 70점, 상대 팀 30점입니다. 합이 100점이면 맞게 센 것입니다. 고양이는 1등을 못 해 티츄에 실패했으니 상대 팀은 30−100으로 −70점입니다.",
+   "center": [
+    [
+     {
+      "kind": "token",
+      "label": "70",
+      "color": "green"
+     },
+     {
+      "kind": "label",
+      "label": ":"
+     },
+     {
+      "kind": "token",
+      "label": "−70",
+      "color": "red"
+     }
+    ]
+   ],
+   "seats": {
+    "S": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "40점",
+       "color": "yellow"
+      }
+     ],
+     "note": "우리 팀"
+    },
+    "N": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "30점",
+       "color": "yellow"
+      }
+     ],
+     "note": "우리 팀"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "30점",
+       "color": "yellow"
+      }
+     ],
+     "note": "상대 팀"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "−100",
+       "color": "red",
+       "hl": true
+      }
+     ],
+     "note": "티츄 실패"
+    }
+   },
+   "score": {
+    "S": 70,
+    "N": 70,
+    "E": -70,
+    "W": -70
+   }
+  }
+ ]
+}

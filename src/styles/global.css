@@ -17,6 +17,8 @@
   --sheet-red: #d0342c;   /* 우승자 동그라미 */
   --radius: 14px;
   --tap: 48px;
+  /* 고정 헤더 높이. 가이드 색인 탭과 추리 노트 이름 줄이 바로 아래에 붙는다 */
+  --head-h: calc(68px + max(0px, env(safe-area-inset-top) - 12px));
   color-scheme: light;
   font-family: system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
   line-height: 1.6;
@@ -258,6 +260,8 @@ figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 6px; line-heigh
   position: absolute; right: 0; top: calc(100% + 6px); min-width: 230px; margin: 0; padding: 6px;
   list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 12px;
   box-shadow: 0 12px 32px rgb(0 0 0 / 0.14);
+  /* 게임이 많아 화면보다 길어지면 메뉴 안에서 넘긴다 */
+  max-height: calc(100dvh - var(--head-h) - 12px); overflow-y: auto; overscroll-behavior: contain;
 }
 .game-menu li { display: flex; align-items: center; gap: 4px; }
 .game-menu li a { flex: 1; padding: 11px 10px; border-radius: 8px; text-decoration: none; }
@@ -407,6 +411,41 @@ body[data-theme='skull-king'] .site-footer { background: rgb(0 0 0 / 0.35); }
   --theme-tint: var(--tint-top-strong);
 }
 
+/* 클루: 달밤의 저택, 짙은 녹색 막대, 촛불 빛 포인트, 어두운 정원 */
+[data-theme='clue'] {
+  --bar: #14231d; --bar-accent: #f0b64a; --felt: #8a2a4c;
+  --ink: #eef1ec; --muted: #a9b5ad; --line: #32423a; --surface: #1b2a23; --bg: #15221c;
+  --theme-base: #060f0d;
+  --theme-img: url('/images/games/clue/bg.webp');
+  --theme-tint: linear-gradient(rgb(4 12 10 / 0.1), rgb(4 12 10 / 0.4));
+}
+body[data-theme='clue'] .site-footer { background: rgb(0 0 0 / 0.35); }
+[data-theme='clue'] .breadcrumb a, [data-theme='clue'] figcaption a { color: #d5ded8; }
+/* 스플렌더: 보석 상인의 창가, 보라 막대, 금빛 포인트 */
+[data-theme='splendor'] {
+  --bar: #4b2c7f; --bar-accent: #f4c653; --felt: #5d3a99;
+  --theme-base: #fbf1e8;
+  --theme-img: url('/images/games/splendor/bg.webp');
+  --theme-tint: var(--tint-top-strong);
+}
+/* 티츄: 먹으로 그린 산과 구름, 주홍 막대 */
+[data-theme='tichu'] {
+  --bar: #8c1622; --bar-accent: #f2c76b; --felt: #a3202c;
+  --theme-base: #fdf1e4;
+  --theme-img: url('/images/games/tichu/bg.webp');
+  --theme-tint: var(--tint-top-strong);
+}
+/* 우노: 색색의 카드가 흩날리는 밝은 방, 먹색 막대 */
+[data-theme='uno'] {
+  --bar: #23262d; --bar-accent: #ffcf3f; --felt: #1d5fc0;
+  --theme-base: #fdfbea;
+  --theme-img: url('/images/games/uno/bg.webp');
+  --theme-tint: var(--tint-top-strong);
+}
+/* 우노 카드는 테두리가 아니라 카드 전체가 색이다 */
+[data-theme='uno'] .piece.card:not(.back) { background: var(--pc); color: #fff; border-color: #fff; }
+[data-theme='uno'] .piece.card.c-yellow:not(.back) { color: #1d2422; }
+
 /* ── 스컬킹 점수표 ───────────────────────────────── */
 .sk-round-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
 .sk-round-head .pad-sub { margin: 0; }
@@ -433,6 +472,108 @@ li.miss .sk-round { color: #c0392b; }
 .sk-table summary { cursor: pointer; font-weight: 600; }
 .sk-table td small { display: block; color: var(--muted); }
 .sk-table tr.current th, .sk-table tr.current td { background: color-mix(in srgb, var(--felt) 10%, transparent); }
+
+/* ── 클루 추리 노트 ───────────────────────────────── */
+.cl-editions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+.cl-editions button { flex-direction: column; min-height: 62px; }
+.cl-editions button[aria-pressed='true'], .cl-chips button[aria-pressed='true'] { background: var(--felt); border-color: var(--felt); color: #fff; }
+.cl-editions small { font-weight: 500; font-size: 0.76rem; opacity: 0.85; }
+.cl-rename { margin-top: 14px; }
+.cl-rename summary, .cl-ask summary { cursor: pointer; min-height: var(--tap); display: flex; align-items: center; font-weight: 700; }
+.cl-rename fieldset { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px 10px; margin: 0 0 12px; padding: 0; border: 0; }
+.cl-rename legend { font-weight: 700; font-size: 0.88rem; }
+.cl-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 18px; }
+.cl-chips button { padding: 8px 4px; }
+/* 사건 봉투: 무엇이 남았는지 항상 맨 위에 보인다 */
+.cl-envelope {
+  display: grid; grid-template-columns: repeat(3, 1fr); margin: 4px 0 6px; border-radius: 4px; background: #17221d; color: #f3efe3;
+  box-shadow: inset 0 0 0 1px #000, inset 0 -18px 0 rgb(255 255 255 / 0.04);
+}
+.cl-envelope div { padding: 10px 6px 12px; text-align: center; }
+.cl-envelope div + div { border-left: 1px solid rgb(255 255 255 / 0.18); }
+.cl-envelope dt { font-size: 0.78rem; color: #b9c4bc; }
+.cl-envelope dd { margin: 0; font-size: 1.08rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cl-envelope .solved dd { color: #ffd06b; }
+.cl-ask-form { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px 8px; padding: 2px 0 14px; }
+.cl-ask-form label { display: grid; gap: 3px; grid-column: span 2; min-width: 0; }
+/* 첫 줄은 물어본 사람 하나, 둘째 줄은 카드 셋, 셋째 줄은 보여 준 사람과 본 카드 */
+.cl-ask-form label:first-child { grid-column: 1 / -1; }
+.cl-ask-form label:nth-child(n + 5) { grid-column: span 3; }
+.cl-ask-form label:nth-child(5):nth-last-child(2) { grid-column: 1 / -1; }
+.cl-ask-form span { font-size: 0.8rem; color: var(--muted); }
+.cl-ask-form select {
+  width: 100%; min-height: var(--tap); padding: 6px 4px; font: inherit; font-size: 1rem; color: var(--sheet-ink);
+  background: #fff; border: 1.5px solid var(--sheet-rule); border-radius: 8px;
+}
+.cl-ask-form button { grid-column: 1 / -1; }
+.pad .cl-grid { width: 100%; table-layout: fixed; border-top: 2px solid var(--ink); }
+.pad .cl-grid thead th { position: sticky; top: var(--head-h); z-index: 2; padding: 8px 2px; background: #fff; font-size: 0.82rem; }
+.pad .cl-grid thead th:first-child { width: 27%; }
+.pad .cl-grid tbody th { min-width: 0; padding: 0 4px 0 6px; font-size: 0.92rem; }
+.pad .cl-grid .cl-group th { position: static; padding: 8px 6px 5px; font-size: 0.82rem; color: var(--muted); background: var(--surface); }
+.pad .cl-grid td { min-width: 0; }
+.cl-grid td button {
+  /* 빈칸은 글자 기준선이 없어 줄이 높아지므로 블록으로 둔다 */
+  display: block; width: 100%; min-width: 0; min-height: 40px; padding: 0; border: 0; border-radius: 0; background: transparent;
+  font-size: 1.25rem; font-weight: 700; line-height: 1;
+}
+.cl-grid button[data-mark='no'] { color: #6d736f; }
+.cl-grid button[data-mark='yes'] { color: #14713c; background: #e3f3e8; }
+.cl-grid button[data-mark='maybe'] { color: #a85c00; background: #fdf0d8; }
+.cl-grid button[data-auto] { font-weight: 500; }
+.cl-grid button[data-auto][data-mark='no'] { color: #b3b8b4; }
+.cl-grid button:focus-visible { outline: 3px solid var(--felt); outline-offset: -3px; }
+.cl-held th span { color: #868c88; text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.pad .cl-answer th, .cl-answer td { background: #fff3c4; }
+.cl-answer th span { font-weight: 800; box-shadow: 0 2.5px 0 var(--sheet-red); }
+.cl-help { font-size: 0.85rem; margin-top: 10px; }
+.cl-log { margin: 0; padding-left: 1.6rem; }
+.cl-log li { padding: 6px 0; border-bottom: 1px dashed var(--sheet-rule); }
+.cl-log li > span { display: inline-block; width: calc(100% - 78px); vertical-align: middle; }
+.cl-log small { display: block; color: var(--muted); }
+.cl-log button { min-height: 40px; padding: 4px 10px; font-size: 0.88rem; vertical-align: middle; }
+
+/* ── 티츄 점수표 ─────────────────────────────────── */
+.pad [data-side='0'] { --side: #1d5c92; --side-soft: #e4eef7; }
+.pad [data-side='1'] { --side: #a3202c; --side-soft: #fae6e6; }
+.tc-names li::marker { color: var(--side); }
+.tc-board { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+.tc-board > div { padding: 10px 10px 12px; text-align: center; background: var(--side-soft); border-top: 4px solid var(--side); }
+.tc-team { display: block; font-size: 0.9rem; font-weight: 700; color: var(--side); overflow-wrap: anywhere; }
+.tc-total { display: block; font-size: 2.4rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.tc-board progress { width: 100%; height: 6px; appearance: none; border: 0; background: #fff; }
+.tc-board progress::-webkit-progress-bar { background: #fff; }
+.tc-board progress::-webkit-progress-value { background: var(--side); }
+.tc-board progress::-moz-progress-bar { background: var(--side); }
+.tc-field { margin: 0 0 14px; }
+.tc-field > span { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+.tc-seats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.tc-seats button { flex-direction: column; padding: 6px 2px; border: 1.5px solid var(--side); color: var(--side); background: #fff; overflow-wrap: anywhere; }
+.tc-seats button[aria-pressed='true'] { background: var(--side); color: #fff; }
+.tc-seats small { font-weight: 500; font-size: 0.78rem; }
+.tc-double { width: 100%; margin-bottom: 14px; }
+.tc-double[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.tc-split { display: grid; grid-template-columns: 2.6em 1fr 2.6em; align-items: center; gap: 8px; }
+.tc-split strong { font-size: 1.4rem; text-align: center; color: var(--side); font-variant-numeric: tabular-nums; }
+/* 왼쪽이 1·3번 팀, 오른쪽이 2·4번 팀 몫 */
+.tc-split input { appearance: none; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; }
+.tc-split input::-webkit-slider-runnable-track { height: 14px; border-radius: 7px; background: linear-gradient(90deg, #1d5c92 var(--p), #a3202c var(--p)); }
+.tc-split input::-moz-range-track { height: 14px; border-radius: 7px; background: linear-gradient(90deg, #1d5c92 var(--p), #a3202c var(--p)); }
+.tc-split input::-webkit-slider-thumb { appearance: none; width: 32px; height: 32px; margin-top: -9px; border-radius: 50%; background: #fff; border: 3px solid #1d2422; }
+.tc-split input::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 3px solid #1d2422; }
+.tc-split input:focus-visible { outline: 3px solid var(--felt); outline-offset: 2px; }
+.tc-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+.tc-steps button { min-height: 40px; padding: 4px 6px; font-size: 0.9rem; }
+.tc-preview { margin: 0; text-align: center; }
+.tc-preview strong { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.tc-preview + .block { margin-top: 8px; }
+.tc-result { margin: 12px 0; padding: 14px; text-align: center; font-size: 1.3rem; font-weight: 800; border: 2.5px solid var(--sheet-red); }
+.pad .tc-rounds { width: 100%; table-layout: fixed; }
+.pad .tc-rounds thead th:first-child { width: 4.2em; }
+.pad .tc-rounds tbody th { min-width: 0; text-align: center; }
+.tc-rounds td { padding: 6px 4px; font-variant-numeric: tabular-nums; font-weight: 600; }
+.tc-rounds td small { display: block; font-weight: 400; color: var(--muted); }
+
 button.link { background: none; border: 0; padding: 0; min-height: 0; color: inherit; text-decoration: underline; font: inherit; }
 
 /* ── 테마 배경 위 글자 가독성 ─────────────────────────
@@ -442,7 +583,7 @@ button.link { background: none; border: 0; padding: 0; min-height: 0; color: inh
   --muted: #4b504c;
   --halo: 0 0 1px rgb(255 251 242), 0 0 6px rgb(255 251 242 / 0.95), 0 0 14px rgb(255 251 242 / 0.75);
 }
-[data-theme='home'], [data-theme='decrypto'], [data-theme='skull-king'] {
+[data-theme='home'], [data-theme='decrypto'], [data-theme='skull-king'], [data-theme='clue'] {
   --halo: 0 0 1px rgb(0 0 0 / 0.9), 0 0 6px rgb(0 0 0 / 0.85), 0 0 14px rgb(0 0 0 / 0.6);
 }
 body[data-theme] main { text-shadow: var(--halo); }
@@ -482,6 +623,8 @@ dialog.demo::backdrop { background: rgb(10 12 14 / 0.7); }
 .seat.turn .seat-name { background: #ffd666; color: #2a2200; }
 .seat-score { margin-left: 5px; font-size: 0.7rem; background: #fff; color: #1d2422; border-radius: 999px; padding: 0 6px; }
 .seat small { font-size: 0.68rem; color: #f3efe3; line-height: 1.25; background: rgb(0 0 0 / 0.5); border-radius: 6px; padding: 1px 5px; }
+/* 둘이 하는 예시(스플렌더)는 양옆 자리가 없으니 가운데를 판 너비만큼 쓴다 */
+.demo-table:not(:has(.seat-E)):not(:has(.seat-W)) .demo-center { grid-column: 1 / -1; }
 .demo-center { grid-area: c; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-width: 0; }
 .pieces { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; align-items: center; }
 .piece {
@@ -549,6 +692,8 @@ dialog.demo .demo-nav { position: static; }
 .print-table .row-head { width: 26%; text-align: left; font-weight: 600; }
 .print-table .row-head small { display: block; font-weight: 400; color: #555; font-size: 0.68rem; line-height: 1.2; }
 .print-table .name-cell { height: 30px; }
+/* 짧은 표는 한 장에 여러 판을 넣는다 */
+.print-sheet > .print-table + .print-table { margin-top: 18px; }
 .print-table .sub { font-weight: 400; font-size: 0.68rem; }
 .print-table tr.total th, .print-table tr.total td { border-top: 2px solid #111; height: 32px; }
 .print-table caption { text-align: left; font-weight: 700; padding: 6px 0 4px; }
@@ -558,6 +703,16 @@ dialog.demo .demo-nav { position: static; }
 .print-table.decrypto td.clue { width: 50%; }
 .print-table.decrypto tr.round-start td, .print-table.decrypto tr.round-start th { border-top: 2px solid #111; }
 .print-table.decrypto-keywords td.tall { height: 120px; vertical-align: top; }
+/* 클루 추리 노트: 한 장에 두 부. 고른 판본만 보이고 인쇄된다 */
+.print-editions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 14px; padding: 0; border: 0; }
+.print-editions legend { padding: 0 0 6px; font-weight: 700; }
+.print-editions label { display: flex; gap: 8px; align-items: center; min-height: var(--tap); padding: 8px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.print-editions small { display: block; color: var(--muted); }
+.clue-copies { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; min-width: 620px; }
+main:has(.print-editions input[value='new']:checked) .clue-copies[data-edition='classic'],
+main:has(.print-editions input[value='classic']:checked) .clue-copies[data-edition='new'] { display: none; }
+.print-table.clue tr.group th { height: 22px; text-align: left; background: #ececec; }
+.print-sheet.landscape .print-table.clue .row-head { width: 28%; }
 .print-team, .print-tokens { margin: 6px 0; }
 .print-notes { margin: 8px 0 0; padding-left: 18px; color: #333; font-size: 0.75rem; }
 .print-link { margin-top: 6px; }
@@ -579,6 +734,10 @@ dialog.demo .demo-nav { position: static; }
   .print-sheet.landscape { page: landscape-sheet; }
   .print-table tr { break-inside: avoid; }
   .decrypto-sides { grid-template-columns: 1fr 1fr; }
+  /* 오른쪽 끝 선이 종이 여백에서 잘리지 않게 1px 띄운다 */
+  .clue-copies { min-width: 0; gap: 14mm; padding-right: 1px; }
+  .print-table.clue th, .print-table.clue td { height: 23px; }
+  .print-table.clue tr.group th { height: 19px; print-color-adjust: exact; }
   .print-table.decrypto th, .print-table.decrypto td { height: 20px; }
   .print-table.decrypto-keywords { margin-top: 8px; }
   .print-table.decrypto-keywords td.tall { height: 90px; }

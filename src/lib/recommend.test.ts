@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DIFFICULTY_LABEL, recommend, type GameInfo } from './recommend';
+import { DIFFICULTY_LABEL, recommend, type GameInfo, playersText } from './recommend';
 
 const games: GameInfo[] = [
   { id: 'camel', name: '카멜 업', players: { min: 3, max: 8 }, playMinutes: 45, difficulty: 1 },
@@ -47,5 +47,12 @@ describe('recommend', () => {
 
   it('난이도 라벨', () => {
     expect(DIFFICULTY_LABEL).toEqual({ 1: '쉬움', 2: '보통', 3: '어려움' });
+  });
+});
+
+describe('playersText', () => {
+  it('인원 범위를 적고, 정해진 인원만 되는 게임은 숫자 하나로 적는다', () => {
+    expect(playersText({ min: 2, max: 6 })).toBe('2~6');
+    expect(playersText({ min: 4, max: 4 })).toBe('4');
   });
 });

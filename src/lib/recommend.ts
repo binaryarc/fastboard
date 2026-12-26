@@ -26,6 +26,9 @@ export interface Recommendation<G extends GameInfo = GameInfo> {
 
 export const DIFFICULTY_LABEL: Record<Difficulty, string> = { 1: '쉬움', 2: '보통', 3: '어려움' };
 
+/** 인원 표시. 정해진 인원만 되는 게임(티츄)은 숫자 하나로 적는다 */
+export const playersText = (p: { min: number; max: number }) => (p.min === p.max ? `${p.min}` : `${p.min}~${p.max}`);
+
 const STEP = ['', '한', '두'];
 
 export function recommend<G extends GameInfo>(
@@ -56,7 +59,7 @@ export function recommend<G extends GameInfo>(
     .map(({ game }) => ({
       game,
       reasons: [
-        `${game.players.min}~${game.players.max}명`,
+        `${playersText(game.players)}명`,
         `난이도 ${DIFFICULTY_LABEL[game.difficulty]}`,
         `약 ${game.playMinutes}분`,
       ],

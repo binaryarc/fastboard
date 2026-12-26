@@ -28,6 +28,22 @@ describe('printSheetOf — 항목형', () => {
   });
 });
 
+describe('printSheetOf — 한 장에 여러 판', () => {
+  const games = (n: number) => {
+    const s = printSheetOf({
+      ...base,
+      scoring: { type: 'categories', categories: Array.from({ length: n }, (_, i) => ({ id: `c${i}`, label: `항목${i}` })) },
+    });
+    return s.kind === 'table' ? s.games : undefined;
+  };
+  it('항목이 4개 이하인 짧은 표는 종이가 비지 않게 여러 판을 쓸 수 있게 한다', () => {
+    expect([2, 3, 4].map(games)).toEqual([6, 4, 3]);
+  });
+  it('항목이 많은 표는 한 판만 넣는다', () => {
+    expect([6, 13].map(games)).toEqual([1, 1]);
+  });
+});
+
 describe('printSheetOf — 플레이어 칸 수 범위', () => {
   const cat = { type: 'categories' as const, categories: [{ id: 'a', label: 'A' }] };
   it('최대 인원이 적어도 4칸은 준다(1~2인 게임에서 손님이 늘어도 쓰게)', () => {
@@ -78,5 +94,31 @@ describe('printSheetOf — 디크립토', () => {
     expect(sheet.cluesPerRound).toBe(3);
     expect(sheet.sides).toEqual(['우리 팀', '상대 팀']);
     expect(sheet.keywords).toBe(4);
+  });
+});
+
+describe('printSheetOf — 클루', () => {
+  const sheet = printSheetOf({ ...base, players: { min: 2, max: 6 }, scoring: { type: 'notes', template: 'clue' } });
+
+  it('판본마다 카드 21장과 플레이어 6칸, 한 장에 두 부씩', () => {
+    if (sheet.kind !== 'clue') throw new Error('추리 노트가 아님');
+    expect(sheet.playerColumns).toBe(6);
+    expect(sheet.copies).toBe(2);
+    expect(sheet.orientation).toBe('landscape');
+    expect(sheet.editions.map((e) => e.label)).toEqual(['신판', '구판']);
+    for (const e of sheet.editions) {
+      expect(e.groups.map((g) => g.items.length)).toEqual([6, 6, 9]);
+      expect(e.groups.map((g) => g.label)).toEqual(['누가', '무엇으로', '어디에서']);
+    }
+  });
+});
+
+describe('printSheetOf — 티츄', () => {
+  it('두 팀 칸에 카드 점수·티츄·누계를 적는다', () => {
+    const sheet = printSheetOf({ ...base, players: { min: 4, max: 4 }, scoring: { type: 'notes', template: 'tichu' } });
+    if (sheet.kind !== 'table') throw new Error('표가 아님');
+    expect(sheet.playerColumns).toBe(2);
+    expect(sheet.subColumns).toEqual(['카드', '티츄', '누계']);
+    expect(sheet.rows.length).toBeGreaterThanOrEqual(12);
   });
 });

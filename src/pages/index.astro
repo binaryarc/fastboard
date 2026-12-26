@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { DIFFICULTY_LABEL } from '../lib/recommend';
+import { DIFFICULTY_LABEL, playersText } from '../lib/recommend';
 
 const games = (await getCollection('games')).sort((a, b) => a.data.name.localeCompare(b.data.name, 'ko'));
 const description =
@@ -37,7 +37,7 @@ const jsonLd = {
               {g.data.icon && <img class="game-icon" src={g.data.icon} alt="" width="56" height="56" />}
               <strong>{g.data.name}</strong>
               <span class="muted">
-                {g.data.players.min}~{g.data.players.max}명 · {g.data.playMinutes}분 · 난이도{' '}
+                {playersText(g.data.players)}명 · {g.data.playMinutes}분 · 난이도{' '}
                 {DIFFICULTY_LABEL[g.data.difficulty]}
               </span>
             </a>

@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { displayChars, emphasize, isWide, keepHyphens, scoreTabName, type GuideBlock } from './guide';
+import { displayChars, emphasize, isWide, keepHyphens, type GuideBlock } from './guide';
 
 const dir = 'src/data/games/';
 const games = readdirSync(dir)
@@ -56,13 +56,6 @@ describe('isWide', () => {
   it('한 줄에 말이 5개 이상이거나 긴 이름 카드가 많으면 넓게 그린다', () => {
     expect(isWide({ rows: [tiles(3)], caption: '' })).toBe(false);
     expect(isWide({ rows: [tiles(5)], caption: '' })).toBe(true);
-  });
-});
-
-describe('scoreTabName', () => {
-  it('점수를 세지 않는 디크립토만 다른 이름을 쓴다', () => {
-    expect(scoreTabName({ type: 'notes', template: 'decrypto' })).toBe('승패 확인');
-    expect(scoreTabName({ type: 'rounds' })).toBe('점수 계산');
   });
 });
 

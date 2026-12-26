@@ -10,6 +10,8 @@ const yacht = {
   scoring: { type: 'categories' },
 };
 const skull = { ...yacht, name: '스컬킹', nameEn: 'Skull King', aliases: [], scoring: { type: 'notes', template: 'skull-king' } };
+const clue = { ...yacht, name: '클루', nameEn: 'Clue', aliases: [], scoring: { type: 'notes', template: 'clue' } };
+const tichu = { ...yacht, name: '티츄', nameEn: 'Tichu', aliases: [], scoring: { type: 'notes', template: 'tichu' } };
 const decrypto = { ...yacht, name: '디크립토', nameEn: 'Decrypto', aliases: [], scoring: { type: 'notes', template: 'decrypto' } };
 
 describe('searchNames', () => {
@@ -71,5 +73,22 @@ describe('printMeta', () => {
     expect(title).toContain('노트 시트');
     expect(title).toContain('종이');
     expect(title).not.toContain('점수판');
+  });
+});
+
+describe('클루·티츄 검색 문구', () => {
+  it('클루는 추리 노트·시트지·메모지로 찾는 사람을 위해 그 말을 모두 넣는다', () => {
+    const sheet = sheetMeta(clue);
+    expect(sheet.title).toContain('추리 노트');
+    expect(sheet.title).toContain('시트지');
+    for (const kw of ['종이', '메모지', '신판', '구판']) expect(sheet.description).toContain(kw);
+    expect(sheet.description).not.toMatch(/키워드별/);
+    const print = printMeta(clue);
+    for (const kw of ['추리 노트', '시트지', '인쇄', 'PDF']) expect(print.title).toContain(kw);
+  });
+
+  it('티츄는 점수표이며 티츄 선언을 언급한다', () => {
+    expect(sheetMeta(tichu).title).toContain('점수 계산기');
+    expect(sheetMeta(tichu).description).toMatch(/티츄 선언/);
   });
 });

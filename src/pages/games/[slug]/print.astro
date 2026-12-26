@@ -36,6 +36,22 @@ const sub = sheet.kind === 'table' ? (sheet.subColumns ?? []) : [];
     </p>
   </div>
 
+  {
+    sheet.kind === 'clue' && (
+      <fieldset class="print-editions no-print">
+        <legend>가지고 있는 클루</legend>
+        {sheet.editions.map((e, i) => (
+          <label>
+            <input type="radio" name="edition" value={e.id} checked={i === 0} />
+            <span>
+              {e.label} <small>{e.hint}</small>
+            </span>
+          </label>
+        ))}
+      </fieldset>
+    )
+  }
+
   <section class:list={['print-sheet', sheet.orientation]} aria-label={`${g.name} 빈 ${sheetName}`}>
     <header class="print-head">
       <strong>{g.name} {sheetName}</strong>
@@ -43,7 +59,8 @@ const sub = sheet.kind === 'table' ? (sheet.subColumns ?? []) : [];
     </header>
 
     {
-      sheet.kind === 'table' && (
+      sheet.kind === 'table' &&
+        Array.from({ length: sheet.games ?? 1 }, () => (
         <table class="print-table">
           <thead>
             <tr>
@@ -72,7 +89,7 @@ const sub = sheet.kind === 'table' ? (sheet.subColumns ?? []) : [];
             ))}
           </tbody>
         </table>
-      )
+        ))
     }
 
     {
@@ -134,6 +151,45 @@ const sub = sheet.kind === 'table' ? (sheet.subColumns ?? []) : [];
           <p class="print-tokens">가로채기 ☐ ☐ &nbsp;&nbsp; 오해 ☐ ☐</p>
         </>
       )
+    }
+
+    {
+      sheet.kind === 'clue' &&
+        sheet.editions.map((e) => (
+          <div class="clue-copies" data-edition={e.id}>
+            {Array.from({ length: sheet.copies }, () => (
+              <table class="print-table clue">
+                <thead>
+                  <tr>
+                    <th class="row-head">플레이어</th>
+                    {cols.map(() => (
+                      <th class="name-cell" />
+                    ))}
+                  </tr>
+                </thead>
+                {e.groups.map((grp) => (
+                  <tbody>
+                    <tr class="group">
+                      <th colspan={cols.length + 1} scope="rowgroup">
+                        {grp.label}
+                      </th>
+                    </tr>
+                    {grp.items.map((item) => (
+                      <tr>
+                        <th scope="row" class="row-head">
+                          {item}
+                        </th>
+                        {cols.map(() => (
+                          <td />
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                ))}
+              </table>
+            ))}
+          </div>
+        ))
     }
 
     {sheet.notes.length > 0 && <ul class="print-notes">{sheet.notes.map((n) => <li>{n}</li>)}</ul>}

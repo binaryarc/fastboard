@@ -1,8 +1,10 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
+import ClueSheet from '../../../components/ClueSheet';
 import DecryptoSheet from '../../../components/DecryptoSheet';
 import ScoreSheet from '../../../components/ScoreSheet';
 import SkullKingSheet from '../../../components/SkullKingSheet';
+import TichuSheet from '../../../components/TichuSheet';
 import { sheetNameOf } from '../../../lib/sheet';
 import Base from '../../../layouts/Base.astro';
 import { sheetMeta } from '../../../lib/seo';
@@ -14,9 +16,8 @@ export async function getStaticPaths() {
 
 const { game } = Astro.props as { game: CollectionEntry<'games'> };
 const g = game.data;
-// 점수를 내는 기록지는 "점수표", 기록만 하는 기록지는 "노트 시트"로 부른다(lib/sheet)
+// 점수를 내는 기록지는 "점수표", 기록만 하는 기록지는 "노트 시트"·"추리 노트"로 부른다(lib/sheet)
 const sheetName = sheetNameOf(g.scoring);
-const isNotes = sheetName === '노트 시트';
 const template = g.scoring.type === 'notes' ? g.scoring.template : null;
 const meta = sheetMeta(g);
 const jsonLd = {
@@ -47,6 +48,10 @@ const jsonLd = {
       <DecryptoSheet client:load gameName={g.name} />
     ) : template === 'skull-king' ? (
       <SkullKingSheet client:load gameName={g.name} />
+    ) : template === 'clue' ? (
+      <ClueSheet client:load gameName={g.name} />
+    ) : template === 'tichu' ? (
+      <TichuSheet client:load gameName={g.name} />
     ) : g.scoring.type !== 'notes' ? (
       <ScoreSheet
         client:load

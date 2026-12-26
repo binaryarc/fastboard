@@ -1,6 +1,5 @@
 // 게임 가이드(세팅·진행 순서·점수 계산) 콘텐츠 형식과 도우미(ADR-014). 스키마: src/content.config.ts
 import type { Piece } from './demo';
-import type { ScoringKind } from './sheet';
 
 /** 말을 판 위에 놓아 보여 주는 예시 */
 export interface GuideExample {
@@ -60,9 +59,6 @@ export function isWide(ex: GuideExample): boolean {
   if (ex.stack) return ex.rows.length > 3;
   return ex.rows.some((row) => row.reduce((n, p) => n + weight(p), 0) >= 5);
 }
-
-/** 세 번째 탭 이름. 디크립토는 점수를 세지 않고 승패만 가린다 */
-export const scoreTabName = (s: ScoringKind) => (s.template === 'decrypto' ? '승패 확인' : '점수 계산');
 
 interface GuideGame {
   name: string;
