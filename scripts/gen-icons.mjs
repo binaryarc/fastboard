@@ -1,6 +1,6 @@
-// public/favicon.svg → PWA 아이콘·OG 이미지(PNG) 생성. 아이콘을 바꾸면 `node scripts/gen-icons.mjs` 재실행.
+// public/favicon.svg → favicon.ico·PWA 아이콘·OG 이미지(PNG) 생성. 아이콘을 바꾸면 `node scripts/gen-icons.mjs` 재실행.
 // sharp는 astro 의존성으로 이미 설치돼 있어 별도 추가하지 않는다.
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import sharp from 'sharp';
 
 const svg = await readFile(new URL('../public/favicon.svg', import.meta.url));
@@ -15,6 +15,27 @@ await sharp({ create: { width: 512, height: 512, channels: 4, background: '#1f3a
   .composite([{ input: inner, gravity: 'center' }])
   .png()
   .toFile(out('icons/icon-maskable-512.png'));
+
+// favicon.ico: 브라우저·검색로봇이 /favicon.ico를 직접 요청한다(네이버 수집 진단에서 404로 잡힘).
+// sharp는 ICO를 쓰지 못하므로 PNG 여러 장을 ICO 컨테이너(헤더 6바이트 + 항목당 16바이트)에 넣는다.
+const icoSizes = [16, 32, 48];
+const pngs = await Promise.all(icoSizes.map((s) => sharp(svg).resize(s, s).png().toBuffer()));
+const header = Buffer.alloc(6 + 16 * pngs.length);
+header.writeUInt16LE(0, 0); // 예약
+header.writeUInt16LE(1, 2); // 종류: 아이콘
+header.writeUInt16LE(pngs.length, 4);
+let offset = header.length;
+pngs.forEach((png, i) => {
+  const e = 6 + 16 * i;
+  header.writeUInt8(icoSizes[i], e); // 너비
+  header.writeUInt8(icoSizes[i], e + 1); // 높이
+  header.writeUInt16LE(1, e + 4); // 색 평면
+  header.writeUInt16LE(32, e + 6); // 픽셀당 비트
+  header.writeUInt32LE(png.length, e + 8);
+  header.writeUInt32LE(offset, e + 12);
+  offset += png.length;
+});
+await writeFile(out('favicon.ico'), Buffer.concat([header, ...pngs]));
 
 // OG 이미지 1200×630
 const og = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
