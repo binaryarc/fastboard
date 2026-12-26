@@ -65,7 +65,7 @@ export const printMeta = (g: GameSeoInput): PageMeta =>
 
 /** 전용 점수표에서 무엇을 적으면 되는지 */
 const SCORE_HOW: Record<string, string> = {
-  'skull-king': '예측(비드)·획득 트릭·보너스만 입력하면 라운드 점수와 누계, 순위가 자동 계산됩니다.',
+  'skull-king': '예측(비딩)·획득 트릭·보너스만 입력하면 라운드 점수와 누계, 순위가 자동 계산됩니다.',
   tichu: '1등, 티츄 선언, 카드 점수만 고르면 두 팀의 라운드 점수와 누계가 자동 계산됩니다.',
 };
 

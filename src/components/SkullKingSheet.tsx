@@ -1,5 +1,5 @@
 // 스컬킹 점수표(Preact island). 계산은 lib/notes/skull-king, 저장은 lib/score/storage에만 위임한다.
-// 한 사람이 휴대폰 1대로 모두의 예측(비드)·획득 트릭·보너스를 적으면 라운드 점수와 누계가 바로 나온다.
+// 한 사람이 휴대폰 1대로 모두의 예측(비딩)·획득 트릭·보너스를 적으면 라운드 점수와 누계가 바로 나온다.
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { rankPlayers } from '../lib/score/engine';
 import {

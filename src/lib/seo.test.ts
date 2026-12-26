@@ -47,8 +47,8 @@ describe('sheetMeta', () => {
     expect(description).toMatch(/종이/);
   });
 
-  it('스컬킹 설명은 예측(비드)과 트릭을 언급한다', () => {
-    expect(sheetMeta(skull).description).toMatch(/비드/);
+  it('스컬킹 설명은 예측(비딩)과 트릭을 언급한다', () => {
+    expect(sheetMeta(skull).description).toMatch(/비딩/);
     expect(sheetMeta(skull).title).toContain('점수판');
   });
 
