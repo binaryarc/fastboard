@@ -562,6 +562,10 @@ dialog.demo .demo-nav { position: static; }
 .print-notes { margin: 8px 0 0; padding-left: 18px; color: #333; font-size: 0.75rem; }
 .print-link { margin-top: 6px; }
 
+/* 제휴 링크 광고 표시(ADR-013). 글 첫머리에서 바로 읽히도록 흐리게 처리하지 않는다 */
+.ad-notice { margin: 8px 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font-size: 0.88rem; }
+.ad-badge { margin-left: 8px; padding: 1px 6px; border: 1px solid currentColor; border-radius: 4px; font-size: 0.75em; }
+
 @page { size: A4 portrait; margin: 10mm; }
 @page landscape-sheet { size: A4 landscape; margin: 8mm; }
 @media print {

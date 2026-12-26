@@ -1,0 +1,37 @@
+// 쿠팡 파트너스 제휴 링크(ADR-013). 게임 가이드 페이지에서만 쓴다. 점수표·인쇄 페이지에는 넣지 않는다.
+
+/**
+ * 가이드 첫머리에 두는 광고 표시 문구.
+ * 공정위 「추천·보증 등에 관한 표시·광고 심사지침」(2024-12-01 시행)에 따라 글의 첫 부분에 두고,
+ * "받을 수 있음" 같은 조건부 표현은 쓰지 않는다.
+ */
+export const AFFILIATE_NOTICE =
+  '광고 · 이 글에는 쿠팡 파트너스 링크가 있습니다. 이 링크로 구매하면 fastboard가 쿠팡에서 수수료를 받습니다.';
+
+export interface BuyLink {
+  href: string;
+  label: string;
+  badge: string;
+  rel: string;
+}
+
+/** 쿠팡 파트너스에서 만든 링크인지. 일반 상품 주소(www.coupang.com)는 수수료가 잡히지 않아 거른다 */
+export function isPartnerUrl(url: string): boolean {
+  try {
+    const u = new URL(url);
+    return u.protocol === 'https:' && u.hostname === 'link.coupang.com';
+  } catch {
+    return false;
+  }
+}
+
+/** 게임의 구매 링크. 링크가 없으면 null(화면에 아무것도 그리지 않는다). 주소는 약관에 따라 바꾸지 않는다 */
+export function buyLinkOf(g: { name: string; buyUrl?: string }): BuyLink | null {
+  if (!g.buyUrl) return null;
+  return {
+    href: g.buyUrl,
+    label: `쿠팡에서 ${g.name} 보기`,
+    badge: '광고',
+    rel: 'sponsored nofollow noopener',
+  };
+}

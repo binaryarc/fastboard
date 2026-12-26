@@ -1,7 +1,7 @@
 ---
 title: 설계 결정 기록(ADR)
 description: fastboard의 주요 설계 결정과 근거, 공식 문서 확인 결과
-updated: 2026-12-20
+updated: 2026-12-26
 tags: [adr, architecture, decisions]
 ---
 
@@ -123,6 +123,15 @@ tags: [adr, architecture, decisions]
   - JSON이 길어진다(앞 단계 내용 반복).
   - 실제 구성물 그림과 다르게 단순한 모양으로만 보인다.
 - **경계**: 시나리오의 규칙·점수는 해당 게임 JSON(공식 룰북 확인본)을 근거로 하며, 거기 없는 규칙은 쓰지 않는다.
+
+## ADR-013 쿠팡 파트너스 제휴 링크
+
+- **결정**: 게임 가이드 페이지 끝에만 구매 링크를 하나 둔다. 점수표·기록지·인쇄 페이지에는 넣지 않는다(ADR-007과 같은 이유).
+- 게임 JSON의 `buyUrl`에 링크를 넣은 게임만 표시한다. 값이 없으면 광고 문구와 버튼을 모두 그리지 않는다.
+- 광고 표시 문구는 가이드 첫머리에 두고 "수수료를 받습니다"처럼 단정해서 쓴다. 공정거래위원회 「추천·보증 등에 관한 표시·광고 심사지침」(2024-12-01 시행)이 글의 제목이나 첫 부분에 표시하도록 하고, "받을 수 있음" 같은 조건부 표현을 불명확한 예로 들기 때문이다.
+- 링크에는 `rel="sponsored nofollow noopener"`를 붙인다([Google 안내](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)).
+- 쿠팡 스크립트·배너·상품 이미지는 쓰지 않는다. 글자 링크만 쓰므로 CSP를 바꿀 필요가 없고, 가격이 낡을 일도 없다.
+- `buyUrl`은 `https://link.coupang.com/` 주소만 받는다. 일반 상품 주소를 넣으면 빌드가 실패한다(`src/lib/affiliate.ts`).
 
 ## 확인 출처 (2026-12-20 확인)
 

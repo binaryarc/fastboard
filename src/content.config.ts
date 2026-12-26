@@ -2,6 +2,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { isPartnerUrl } from './lib/affiliate';
 import { PIECE_COLORS, PIECE_KINDS } from './lib/demo';
 
 const category = z.object({
@@ -75,6 +76,11 @@ const games = defineCollection({
         template: z.enum(['decrypto', 'skull-king']),
       }),
     ]),
+    // 쿠팡 파트너스 링크(ADR-013). 넣으면 가이드 첫머리에 광고 표시, 끝에 구매 버튼이 나온다
+    buyUrl: z
+      .string()
+      .refine(isPartnerUrl, '쿠팡 파트너스에서 만든 https://link.coupang.com/ 주소만 쓸 수 있습니다')
+      .optional(),
     reviewed: z.boolean(),
     updated: z.string(),
   }),
