@@ -1,0 +1,26 @@
+---
+// 쿠팡 구매 이미지 카드(ADR-013). 게임 배경 그림 위에 아이콘과 이름을 얹는다. 자체 제작 그림만 쓴다.
+import type { BuyLink } from '../lib/affiliate';
+
+interface Props {
+  gameId: string;
+  icon?: string;
+  name: string;
+  link: BuyLink;
+  /** 미리보기 페이지 전용: 링크 없이 모양만 그린다 */
+  preview?: boolean;
+}
+
+const { gameId, icon, name, link, preview = false } = Astro.props;
+const Tag = preview ? 'div' : 'a';
+const attrs = preview ? {} : { href: link.href, rel: link.rel, target: '_blank', 'aria-label': `${link.label} (${link.badge})` };
+---
+
+<Tag class="buy-card" data-theme={gameId} {...attrs}>
+  <span class="buy-art"><span class="ad-badge">{link.badge}</span></span>
+  <span class="buy-bar">
+    {icon && <img class="game-icon lg" src={icon} alt="" width="72" height="72" loading="lazy" />}
+    <strong>{name}</strong>
+    <span class="buy-go">쿠팡에서 보기 ›</span>
+  </span>
+</Tag>

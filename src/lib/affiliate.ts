@@ -6,7 +6,7 @@
  * "받을 수 있음" 같은 조건부 표현은 쓰지 않는다.
  */
 export const AFFILIATE_NOTICE =
-  '광고 · 이 글에는 쿠팡 파트너스 링크가 있습니다. 이 링크로 구매하면 fastboard가 쿠팡에서 수수료를 받습니다.';
+  '광고 · 쿠팡 링크로 구매하면 수수료를 받습니다';
 
 export interface BuyLink {
   href: string;
@@ -31,7 +31,8 @@ export function buyLinkOf(g: { name: string; buyUrl?: string }): BuyLink | null 
   return {
     href: g.buyUrl,
     label: `쿠팡에서 ${g.name} 보기`,
-    badge: '광고',
+    // 카드 그림은 자체 제작 그림이라 실제 상품 사진이 아님을 함께 밝힌다
+    badge: '광고 · 예시 그림',
     rel: 'sponsored nofollow noopener',
   };
 }

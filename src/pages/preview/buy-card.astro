@@ -1,0 +1,29 @@
+---
+// 쿠팡 구매 카드 모양 확인용 임시 페이지. 검색 제외(noindex·sitemap 제외), 링크 없음.
+// 실제 링크를 넣어 게임 페이지에 켜면 이 파일과 astro.config.mjs의 sitemap 필터를 지운다.
+import { getCollection } from 'astro:content';
+import BuyCard from '../../components/BuyCard.astro';
+import Base from '../../layouts/Base.astro';
+import { AFFILIATE_NOTICE, buyLinkOf } from '../../lib/affiliate';
+
+const games = (await getCollection('games')).sort((a, b) => a.data.name.localeCompare(b.data.name, 'ko'));
+---
+
+<Base title="구매 카드 미리보기" description="모양 확인용 페이지입니다." noindex>
+  <h1>구매 카드 미리보기</h1>
+  <p class="notice">모양만 확인하는 페이지입니다. 아직 쿠팡 링크가 없어 눌러도 이동하지 않습니다.</p>
+  <h2>가이드 첫머리에 나올 문구</h2>
+  <p class="ad-notice">{AFFILIATE_NOTICE}</p>
+  <h2>가이드 맨 아래에 나올 카드</h2>
+  {
+    games.map((g) => (
+      <BuyCard
+        preview
+        gameId={g.id}
+        icon={g.data.icon}
+        name={g.data.name}
+        link={buyLinkOf({ name: g.data.name, buyUrl: 'https://link.coupang.com/' })!}
+      />
+    ))
+  }
+</Base>

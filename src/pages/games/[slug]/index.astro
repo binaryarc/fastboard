@@ -1,6 +1,7 @@
 ---
 // 게임 가이드: 세팅 → 진행 → 점수 계산 순서. 검색 키워드 "<게임명> 세팅/룰/점수 계산"을 겨냥한다.
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import BuyCard from '../../../components/BuyCard.astro';
 import DemoPlayer from '../../../components/DemoPlayer';
 import Base from '../../../layouts/Base.astro';
 import { AFFILIATE_NOTICE, buyLinkOf } from '../../../lib/affiliate';
@@ -95,9 +96,7 @@ const jsonLd = {
     buy && (
       <section class="no-print">
         <h2>게임 구매</h2>
-        <a class="button block" href={buy.href} rel={buy.rel} target="_blank">
-          {buy.label} <span class="ad-badge">{buy.badge}</span>
-        </a>
+        <BuyCard gameId={game.id} icon={g.icon} name={g.name} link={buy} />
       </section>
     )
   }
