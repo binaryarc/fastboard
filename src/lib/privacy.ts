@@ -10,7 +10,7 @@ export interface PolicySection {
 }
 
 export const PRIVACY_POLICY: { effectiveDate: string; sections: PolicySection[] } = {
-  effectiveDate: '2026-12-21',
+  effectiveDate: '2026-12-26',
   sections: [
     {
       heading: '수집하는 정보',
@@ -31,6 +31,13 @@ export const PRIVACY_POLICY: { effectiveDate: string; sections: PolicySection[] 
         'Google을 포함한 제3자 광고 업체는 쿠키를 사용해 이용자의 이전 방문 기록을 바탕으로 광고를 게재합니다. Google은 광고 쿠키를 사용해 이 사이트와 다른 사이트 방문 기록을 바탕으로 Google과 파트너가 이용자에게 광고를 게재할 수 있게 합니다.',
         '맞춤 광고를 원하지 않으면 Google 광고 설정(https://www.google.com/settings/ads)에서 끌 수 있고, 다른 제3자 업체의 맞춤 광고 쿠키는 https://www.aboutads.info 에서 거부할 수 있습니다.',
         '광고 쿠키와 관련해 Google이 정보를 사용하는 방식은 https://policies.google.com/technologies/partner-sites 에서 확인할 수 있습니다.',
+      ],
+    },
+    {
+      heading: '제휴 링크',
+      paragraphs: [
+        '일부 게임 가이드 페이지에 쿠팡 파트너스 링크를 둘 수 있으며, 이 링크로 구매하면 fastboard가 쿠팡에서 수수료를 받습니다. 링크가 있는 페이지에는 광고라고 표시하고, 점수 입력 화면에는 제휴 링크를 넣지 않습니다.',
+        '링크를 누르면 쿠팡으로 이동하며, 그 뒤의 정보 처리에는 쿠팡의 개인정보 처리방침(https://privacy.coupang.com/ko/center/coupang/)이 적용됩니다. 이용자의 점수 기록은 쿠팡에 전달되지 않습니다.',
       ],
     },
     {
