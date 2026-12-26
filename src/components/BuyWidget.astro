@@ -1,0 +1,14 @@
+---
+// 쿠팡 파트너스 상품 상자(ADR-013). iframe 속성은 쿠팡이 발급한 코드 그대로 두고 고치지 않는다(약관 제8조).
+interface Props {
+  name: string;
+  src: string;
+}
+
+const { name, src } = Astro.props;
+---
+
+<div class="buy-widget" role="group" aria-label={`쿠팡 ${name} 광고`}>
+  <span class="ad-badge">광고</span>
+  <iframe src={src} width="120" height="240" frameborder="0" scrolling="no" referrerpolicy="unsafe-url"></iframe>
+</div>

@@ -34,9 +34,14 @@ describe('개인정보처리방침', () => {
     expect(PRIVACY_POLICY.effectiveDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
-  it('쿠팡 제휴 링크의 위치와 수수료, 이동 뒤 적용되는 방침을 밝힌다', () => {
-    const text = PRIVACY_POLICY.sections.find((x) => x.heading === '제휴 링크')?.paragraphs.join(' ') ?? '';
+  it('쿠팡 제휴 광고의 위치와 수수료를 밝힌다', () => {
+    const text = PRIVACY_POLICY.sections.find((x) => x.heading === '제휴 광고')?.paragraphs.join(' ') ?? '';
     for (const kw of ['쿠팡 파트너스', '게임 가이드', '수수료를 받습니다', '쿠팡의 개인정보 처리방침']) expect(text).toContain(kw);
     expect(text).toMatch(/점수 입력 화면에는 .*넣지 않습니다/);
+  });
+
+  it('광고를 누르지 않아도 페이지를 열면 쿠팡에 전달되는 정보를 밝힌다', () => {
+    const text = PRIVACY_POLICY.sections.find((x) => x.heading === '제휴 광고')?.paragraphs.join(' ') ?? '';
+    for (const kw of ['누르지 않아도', '접속 IP', '페이지 주소', '쿠키']) expect(text).toContain(kw);
   });
 });

@@ -1,10 +1,10 @@
 ---
 // 게임 가이드: 세팅 → 진행 → 점수 계산 순서. 검색 키워드 "<게임명> 세팅/룰/점수 계산"을 겨냥한다.
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
-import BuyCard from '../../../components/BuyCard.astro';
+import BuyWidget from '../../../components/BuyWidget.astro';
 import DemoPlayer from '../../../components/DemoPlayer';
 import Base from '../../../layouts/Base.astro';
-import { AFFILIATE_NOTICE, buyLinkOf } from '../../../lib/affiliate';
+import { AFFILIATE_NOTICE } from '../../../lib/affiliate';
 import { guideMeta } from '../../../lib/seo';
 import SetupFigure from '../../../components/SetupFigure.astro';
 import { DIFFICULTY_LABEL } from '../../../lib/recommend';
@@ -20,7 +20,6 @@ const g = game.data;
 // 예시 진행 시나리오가 있는 게임만 버튼을 보여 준다
 const demo = await getEntry('demos', game.id);
 const sheetName = sheetNameOf(g.scoring);
-const buy = buyLinkOf(g);
 const url = (p: string) => new URL(p, Astro.site).href;
 const meta = guideMeta(g);
 const jsonLd = {
@@ -46,7 +45,7 @@ const jsonLd = {
     {g.icon && <img class="game-icon lg" src={g.icon} alt="" width="72" height="72" />}
     <h1>{g.name} <small class="muted">{g.nameEn}</small></h1>
   </div>
-  {buy && <p class="ad-notice">{AFFILIATE_NOTICE}</p>}
+  {g.buyWidget && <p class="ad-notice">{AFFILIATE_NOTICE}</p>}
   <p class="meta">
     {g.players.min}~{g.players.max}명 · 약 {g.playMinutes}분 · 난이도 {DIFFICULTY_LABEL[g.difficulty]} · {g.age}세 이상
   </p>
@@ -93,10 +92,10 @@ const jsonLd = {
   }
 
   {
-    buy && (
+    g.buyWidget && (
       <section class="no-print">
         <h2>게임 구매</h2>
-        <BuyCard gameId={game.id} icon={g.icon} name={g.name} link={buy} />
+        <BuyWidget name={g.name} src={g.buyWidget} />
       </section>
     )
   }

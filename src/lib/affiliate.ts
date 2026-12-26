@@ -1,4 +1,4 @@
-// 쿠팡 파트너스 제휴 링크(ADR-013). 게임 가이드 페이지에서만 쓴다. 점수표·인쇄 페이지에는 넣지 않는다.
+// 쿠팡 파트너스 제휴 광고(ADR-013). 게임 가이드 페이지에서만 쓴다. 점수표·인쇄 페이지에는 넣지 않는다.
 
 /**
  * 가이드 첫머리에 두는 광고 표시 문구.
@@ -9,31 +9,12 @@
 export const AFFILIATE_NOTICE =
   '광고 · 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
 
-export interface BuyLink {
-  href: string;
-  label: string;
-  badge: string;
-  rel: string;
-}
-
-/** 쿠팡 파트너스에서 만든 링크인지. 일반 상품 주소(www.coupang.com)는 수수료가 잡히지 않아 거른다 */
-export function isPartnerUrl(url: string): boolean {
+/** 쿠팡 파트너스가 발급한 상품 상자(iframe) 주소인지. 이 주소가 아니면 빌드를 실패시킨다 */
+export function isWidgetUrl(url: string): boolean {
   try {
     const u = new URL(url);
-    return u.protocol === 'https:' && u.hostname === 'link.coupang.com';
+    return u.protocol === 'https:' && u.hostname === 'coupa.ng' && u.pathname.length > 1;
   } catch {
     return false;
   }
-}
-
-/** 게임의 구매 링크. 링크가 없으면 null(화면에 아무것도 그리지 않는다). 주소는 약관에 따라 바꾸지 않는다 */
-export function buyLinkOf(g: { name: string; buyUrl?: string }): BuyLink | null {
-  if (!g.buyUrl) return null;
-  return {
-    href: g.buyUrl,
-    label: `쿠팡에서 ${g.name} 보기`,
-    // 카드 그림은 자체 제작 그림이라 실제 상품 사진이 아님을 함께 밝힌다
-    badge: '광고 · 예시 그림',
-    rel: 'sponsored nofollow noopener',
-  };
 }

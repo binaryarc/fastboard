@@ -1,41 +1,30 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { AFFILIATE_NOTICE, buyLinkOf, isPartnerUrl } from './affiliate';
+import { AFFILIATE_NOTICE, isWidgetUrl } from './affiliate';
 
-const PARTNER = 'https://link.coupang.com/a/abc123';
-
-describe('isPartnerUrl', () => {
-  it('쿠팡 파트너스 링크만 통과시킨다', () => {
-    expect(isPartnerUrl(PARTNER)).toBe(true);
-    expect(isPartnerUrl('https://link.coupang.com/re/AFFSDP?lptag=AF1')).toBe(true);
+describe('isWidgetUrl', () => {
+  it('쿠팡 파트너스가 발급한 상품 상자 주소만 받는다', () => {
+    expect(isWidgetUrl('https://coupa.ng/abc123')).toBe(true);
   });
 
-  it('수수료가 잡히지 않는 일반 상품 주소와 다른 사이트는 거른다', () => {
-    expect(isPartnerUrl('https://www.coupang.com/vp/products/1')).toBe(false);
-    expect(isPartnerUrl('http://link.coupang.com/a/abc123')).toBe(false);
-    expect(isPartnerUrl('https://link.coupang.com.evil.example/a/abc123')).toBe(false);
-    expect(isPartnerUrl('javascript:alert(1)')).toBe(false);
-    expect(isPartnerUrl('')).toBe(false);
+  it('다른 주소·http·비슷한 도메인·빈 경로는 거부한다', () => {
+    expect(isWidgetUrl('https://www.coupang.com/vp/products/1')).toBe(false);
+    expect(isWidgetUrl('https://link.coupang.com/a/abc123')).toBe(false);
+    expect(isWidgetUrl('http://coupa.ng/abc123')).toBe(false);
+    expect(isWidgetUrl('https://coupa.ng.evil.example/abc123')).toBe(false);
+    expect(isWidgetUrl('https://coupa.ng/')).toBe(false);
+    expect(isWidgetUrl('javascript:alert(1)')).toBe(false);
+    expect(isWidgetUrl('')).toBe(false);
   });
 });
 
-describe('buyLinkOf', () => {
-  it('링크가 없는 게임은 아무것도 보여 주지 않는다', () => {
-    expect(buyLinkOf({ name: '루미큐브' })).toBeNull();
-  });
-
-  it('링크가 있으면 주소를 바꾸지 않고 게임 이름과 광고 표시를 붙인다', () => {
-    const link = buyLinkOf({ name: '루미큐브', buyUrl: PARTNER });
-    expect(link?.href).toBe(PARTNER);
-    expect(link?.label).toContain('루미큐브');
-    expect(link?.label).toContain('쿠팡');
-    // 카드 그림은 실제 상품 사진이 아니므로 광고 표시와 함께 밝힌다
-    expect(link?.badge).toBe('광고 · 예시 그림');
-  });
-
-  it('검색엔진에 광고 링크임을 알린다', () => {
-    expect(buyLinkOf({ name: '루미큐브', buyUrl: PARTNER })?.rel.split(' ')).toEqual(
-      expect.arrayContaining(['sponsored', 'nofollow', 'noopener']),
-    );
+describe('Nginx CSP 템플릿', () => {
+  it('상품 상자 프레임만 허용하고 외부 스크립트는 열지 않는다', () => {
+    const conf = readFileSync('deploy/nginx/fastboard.conf.template', 'utf-8');
+    const csp = conf.match(/Content-Security-Policy "([^"]+)"/)?.[1] ?? '';
+    const directive = (name: string) => csp.split('; ').find((d) => d.startsWith(`${name} `));
+    expect(directive('frame-src')).toBe('frame-src https://coupa.ng https://*.coupang.com');
+    expect(directive('script-src')).toBe("script-src 'self' 'unsafe-inline'");
   });
 });
 

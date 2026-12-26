@@ -562,16 +562,12 @@ dialog.demo .demo-nav { position: static; }
 .print-notes { margin: 8px 0 0; padding-left: 18px; color: #333; font-size: 0.75rem; }
 .print-link { margin-top: 6px; }
 
-/* 제휴 링크 광고 표시(ADR-013). 글 첫머리에서 바로 읽히도록 흐리게 처리하지 않는다 */
+/* 제휴 광고 표시(ADR-013). 글 첫머리에서 바로 읽히도록 흐리게 처리하지 않는다 */
 .ad-notice { margin: 8px 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font-size: 0.88rem; }
-.ad-badge { position: absolute; top: 8px; right: 8px; padding: 2px 8px; border-radius: 6px; background: rgb(0 0 0 / 0.72); color: #fff; font-size: 0.75rem; line-height: 1.5; }
-/* 구매 이미지 카드: 위는 게임 배경 그림, 아래는 게임 색 막대 */
-.buy-card { display: block; text-shadow: none; margin: 12px 0 20px; border-radius: 16px; overflow: hidden; text-decoration: none; background: var(--bar); color: #fff; box-shadow: 0 2px 10px rgb(0 0 0 / 0.22); }
-.buy-art { position: relative; display: block; height: 128px; background: var(--theme-img) top center / cover no-repeat; }
-.buy-bar { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 14px 14px 100px; min-height: 60px; }
-.buy-bar .game-icon { position: absolute; left: 14px; bottom: 14px; box-shadow: 0 2px 8px rgb(0 0 0 / 0.35); }
-.buy-bar strong { flex: 1; font-size: 1.15rem; line-height: 1.25; }
-.buy-go { flex: none; padding: 8px 12px; border-radius: 10px; background: #fff; color: #1b1b1b; font-weight: 700; font-size: 0.9rem; }
+.ad-badge { padding: 2px 8px; border-radius: 6px; background: rgb(0 0 0 / 0.72); color: #fff; font-size: 0.75rem; line-height: 1.5; text-shadow: none; }
+/* 쿠팡 상품 상자(120×240 고정). 작은 상자가 떠 보이지 않게 흰 판 가운데에 둔다 */
+.buy-widget { display: grid; justify-items: center; gap: 8px; margin: 12px 0 20px; padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.buy-widget iframe { display: block; }
 
 @page { size: A4 portrait; margin: 10mm; }
 @page landscape-sheet { size: A4 landscape; margin: 8mm; }
