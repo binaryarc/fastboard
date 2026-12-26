@@ -1,0 +1,6 @@
+---
+// 문장 속 수량을 굵게 보여 준다(룰을 훑을 때 "몇 장?"을 먼저 찾기 때문)
+import { emphasize, keepHyphens } from '../lib/guide';
+
+const { text } = Astro.props as { text: string };
+---{emphasize(keepHyphens(text)).map((p) => (p.strong ? <b>{p.text}</b> : p.text))}

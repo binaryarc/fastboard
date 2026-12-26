@@ -26,6 +26,45 @@ const marker = z.object({
   note: z.string().optional(),
 });
 
+// 게임 말 한 개. 형식 설명: src/lib/demo.ts
+const piece = z.object({
+  kind: z.enum(PIECE_KINDS),
+  label: z.string().max(8).optional(),
+  color: z.enum(PIECE_COLORS).optional(),
+  back: z.boolean().optional(),
+  hl: z.boolean().optional(),
+});
+
+// 가이드 본문의 룰 한 묶음. 형식 설명: src/lib/guide.ts
+const block = z.object({
+  title: z.string().max(24),
+  text: z.string().max(160).optional(),
+  examples: z
+    .array(
+      z.object({
+        rows: z.array(z.array(piece).min(1)).min(1),
+        caption: z.string().max(120),
+        ok: z.boolean().optional(),
+        stack: z.boolean().optional(),
+      }),
+    )
+    .optional(),
+  steps: z.array(z.string()).optional(),
+  choices: z.array(z.object({ name: z.string().max(16), text: z.string(), piece })).min(2).optional(),
+  notes: z.array(z.string()).optional(),
+  scores: z
+    .array(
+      z.object({
+        label: z.string().max(40),
+        value: z.string().max(8),
+        note: z.string().optional(),
+        pieces: z.array(piece).optional(),
+      }),
+    )
+    .optional(),
+  fold: z.boolean().optional(),
+});
+
 const games = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/data/games' }),
   schema: z.object({
@@ -41,8 +80,8 @@ const games = defineCollection({
     difficulty: z.union([z.literal(1), z.literal(2), z.literal(3)]),
     summary: z.string().max(160),
     setup: z.array(z.string()).min(1),
-    flow: z.array(z.string()).min(1),
-    scoringNotes: z.array(z.string()).default([]),
+    flow: z.array(block).min(1),
+    scoringNotes: z.array(block).min(1),
     images: z
       .array(
         z.object({
@@ -86,15 +125,9 @@ const games = defineCollection({
   }),
 });
 
-// 예시 진행 보기(팝업) 시나리오. 파일 이름 = 게임 id. 형식 설명: src/lib/demo.ts
+// 예시 진행 보기(팝업) 시나리오의 자리. 형식 설명: src/lib/demo.ts
 const seat = z.enum(['N', 'E', 'S', 'W']);
-const piece = z.object({
-  kind: z.enum(PIECE_KINDS),
-  label: z.string().max(8).optional(),
-  color: z.enum(PIECE_COLORS).optional(),
-  back: z.boolean().optional(),
-  hl: z.boolean().optional(),
-});
+// 파일 이름 = 게임 id
 const demos = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/data/demos' }),
   schema: z.object({

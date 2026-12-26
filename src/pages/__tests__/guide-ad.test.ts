@@ -8,7 +8,7 @@ describe('가이드 페이지의 쿠팡 구매 버튼(ADR-013)', () => {
   it('예시 진행 보기 다음, 세팅 앞에 하나만 둔다', () => {
     expect(guide.split('buy-button').length - 1).toBe(1);
     expect(guide.indexOf('buy-button')).toBeGreaterThan(guide.indexOf('<DemoPlayer'));
-    expect(guide.indexOf('buy-button')).toBeLessThan(guide.indexOf('<h2>세팅</h2>'));
+    expect(guide.indexOf('buy-button')).toBeLessThan(guide.indexOf('id="setup"'));
   });
 
   it('광고 표시 문구가 버튼보다 먼저 나온다', () => {

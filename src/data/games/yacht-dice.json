@@ -23,28 +23,389 @@
     "시작 전에 점수 판본(보너스 유무, 스몰 스트레이트 점수 등)을 모두 함께 정해 둡니다."
   ],
   "flow": [
-    "자기 차례에 주사위 5개를 모두 굴립니다.",
-    "남길 주사위를 옆으로 빼 두고 나머지만 다시 굴립니다.",
-    "다시 굴리기는 차례당 최대 2번까지 할 수 있습니다(총 3번).",
-    "원하는 모양이 나오면 3번을 다 쓰지 않고 멈춰도 됩니다.",
-    "아직 비어 있는 칸 하나를 골라 점수를 기록합니다.",
-    "조건이 맞지 않는 칸에 넣으면 그 칸은 0점이 됩니다.",
-    "한 번 기록한 칸은 다시 쓸 수 없습니다.",
-    "모든 사람이 12칸을 다 채우면 게임이 끝나고 총점이 가장 높은 사람이 이깁니다."
+    {
+      "title": "내 차례에 하는 일",
+      "steps": [
+        "주사위 5개를 모두 굴립니다.",
+        "남길 주사위를 옆으로 빼 두고 나머지만 다시 굴립니다. 다시 굴리기는 차례당 2번까지라 모두 3번 굴릴 수 있습니다.",
+        "아직 비어 있는 칸 하나를 골라 점수를 기록합니다."
+      ],
+      "examples": [
+        {
+          "rows": [
+            [
+              {
+                "kind": "die",
+                "label": "2",
+                "color": "white"
+              },
+              {
+                "kind": "die",
+                "label": "4",
+                "color": "white",
+                "hl": true
+              },
+              {
+                "kind": "die",
+                "label": "4",
+                "color": "white",
+                "hl": true
+              },
+              {
+                "kind": "die",
+                "label": "6",
+                "color": "white"
+              },
+              {
+                "kind": "die",
+                "label": "4",
+                "color": "white",
+                "hl": true
+              }
+            ],
+            [
+              {
+                "kind": "die",
+                "label": "4",
+                "color": "white",
+                "hl": true
+              },
+              {
+                "kind": "die",
+                "label": "4",
+                "color": "white",
+                "hl": true
+              },
+              {
+                "kind": "die",
+                "label": "4",
+                "color": "white",
+                "hl": true
+              },
+              {
+                "kind": "die",
+                "label": "1",
+                "color": "white"
+              },
+              {
+                "kind": "die",
+                "label": "5",
+                "color": "white"
+              }
+            ],
+            [
+              {
+                "kind": "die",
+                "label": "4",
+                "color": "white",
+                "hl": true
+              },
+              {
+                "kind": "die",
+                "label": "4",
+                "color": "white",
+                "hl": true
+              },
+              {
+                "kind": "die",
+                "label": "4",
+                "color": "white",
+                "hl": true
+              },
+              {
+                "kind": "die",
+                "label": "4",
+                "color": "white",
+                "hl": true
+              },
+              {
+                "kind": "die",
+                "label": "5",
+                "color": "white"
+              }
+            ]
+          ],
+          "caption": "4를 남기며 세 번 굴려 같은 눈 4개를 만들었습니다. 표시된 주사위가 남긴 것입니다."
+        }
+      ],
+      "notes": [
+        "원하는 모양이 나오면 3번을 다 쓰지 않고 멈춰도 됩니다."
+      ]
+    },
+    {
+      "title": "칸에 적을 때",
+      "notes": [
+        "조건이 맞지 않는 칸에 넣으면 그 칸은 0점이 됩니다.",
+        "한 번 기록한 칸은 다시 쓸 수 없습니다."
+      ]
+    },
+    {
+      "title": "게임이 끝나는 때",
+      "text": "모든 사람이 12칸을 다 채우면 끝나고, 총점이 가장 높은 사람이 이깁니다. 동점이면 공동 승리로 합니다. 다른 방식이 필요하면 시작 전에 정합니다."
+    }
   ],
   "scoringNotes": [
-    "요트는 공식 룰북이 없는 전통 주사위 게임이라, 국내에서 가장 널리 쓰이는 방식(닌텐도 「세계 게임전집 51」의 요트와 같은 점수)을 기준으로 합니다.",
-    "1~6 칸: 해당 숫자가 나온 주사위의 눈만 더합니다(예: 4가 3개면 4 칸에 12점).",
-    "보너스: 1~6 칸 합계가 63점 이상이면 35점을 더합니다. 63점은 각 숫자를 3개씩 모은 합과 같습니다.",
-    "초이스: 조건 없이 주사위 5개의 눈을 모두 더합니다.",
-    "포 오브 어 카인드: 같은 눈이 4개 이상이면 주사위 5개의 합을 기록합니다.",
-    "풀 하우스: 같은 눈 3개와 다른 같은 눈 2개가 나오면 주사위 5개의 합을 기록합니다.",
-    "스몰 스트레이트: 4개가 연달아 이어지면(1-2-3-4, 2-3-4-5, 3-4-5-6) 15점.",
-    "라지 스트레이트: 5개가 연달아 이어지면(1-2-3-4-5, 2-3-4-5-6) 30점.",
-    "요트: 5개가 모두 같은 눈이면 50점.",
-    "동점이면 공동 승리로 합니다. 다른 방식이 필요하면 시작 전에 정합니다.",
-    "판본 차이: 1938년 책에 실린 옛 규칙은 보너스가 없고, 포 오브 어 카인드는 같은 눈 4개만 더합니다. 스트레이트도 1-2-3-4-5와 2-3-4-5-6 두 가지뿐이고 둘 다 30점입니다. 시작 전에 어느 규칙으로 할지 정합니다.",
-    "야찌(Yahtzee) 방식을 섞어 풀 하우스를 25점으로 고정해 세는 곳도 있습니다. 이 방식으로 할 때도 시작 전에 함께 정합니다."
+    {
+      "title": "1~6 칸",
+      "scores": [
+        {
+          "label": "4 칸에 적는다면",
+          "value": "12",
+          "note": "해당 숫자가 나온 주사위의 눈만 더합니다.",
+          "pieces": [
+            {
+              "kind": "die",
+              "label": "4",
+              "color": "white",
+              "hl": true
+            },
+            {
+              "kind": "die",
+              "label": "4",
+              "color": "white",
+              "hl": true
+            },
+            {
+              "kind": "die",
+              "label": "4",
+              "color": "white",
+              "hl": true
+            },
+            {
+              "kind": "die",
+              "label": "2",
+              "color": "white"
+            },
+            {
+              "kind": "die",
+              "label": "6",
+              "color": "white"
+            }
+          ]
+        },
+        {
+          "label": "보너스",
+          "value": "+35",
+          "note": "1~6 칸 합계가 63점 이상일 때 더합니다. 63점은 각 숫자를 3개씩 모은 합과 같습니다."
+        }
+      ]
+    },
+    {
+      "title": "나머지 칸",
+      "text": "눈의 합으로 적는 칸은 그림에 나온 주사위의 점수를 예로 적었습니다.",
+      "scores": [
+        {
+          "label": "초이스",
+          "value": "합 18",
+          "note": "조건 없이 5개의 눈을 모두 더합니다.",
+          "pieces": [
+            {
+              "kind": "die",
+              "label": "1",
+              "color": "white"
+            },
+            {
+              "kind": "die",
+              "label": "3",
+              "color": "white"
+            },
+            {
+              "kind": "die",
+              "label": "4",
+              "color": "white"
+            },
+            {
+              "kind": "die",
+              "label": "4",
+              "color": "white"
+            },
+            {
+              "kind": "die",
+              "label": "6",
+              "color": "white"
+            }
+          ]
+        },
+        {
+          "label": "포 오브 어 카인드",
+          "value": "합 22",
+          "note": "같은 눈이 4개 이상이면 5개의 합",
+          "pieces": [
+            {
+              "kind": "die",
+              "label": "5",
+              "color": "white",
+              "hl": true
+            },
+            {
+              "kind": "die",
+              "label": "5",
+              "color": "white",
+              "hl": true
+            },
+            {
+              "kind": "die",
+              "label": "5",
+              "color": "white",
+              "hl": true
+            },
+            {
+              "kind": "die",
+              "label": "5",
+              "color": "white",
+              "hl": true
+            },
+            {
+              "kind": "die",
+              "label": "2",
+              "color": "white"
+            }
+          ]
+        },
+        {
+          "label": "풀 하우스",
+          "value": "합 21",
+          "note": "같은 눈 3개와 다른 같은 눈 2개면 5개의 합",
+          "pieces": [
+            {
+              "kind": "die",
+              "label": "3",
+              "color": "white"
+            },
+            {
+              "kind": "die",
+              "label": "3",
+              "color": "white"
+            },
+            {
+              "kind": "die",
+              "label": "3",
+              "color": "white"
+            },
+            {
+              "kind": "die",
+              "label": "6",
+              "color": "white"
+            },
+            {
+              "kind": "die",
+              "label": "6",
+              "color": "white"
+            }
+          ]
+        },
+        {
+          "label": "스몰 스트레이트",
+          "value": "15",
+          "note": "4개가 연달아 이어지면(1-2-3-4, 2-3-4-5, 3-4-5-6)",
+          "pieces": [
+            {
+              "kind": "die",
+              "label": "1",
+              "color": "white",
+              "hl": true
+            },
+            {
+              "kind": "die",
+              "label": "2",
+              "color": "white",
+              "hl": true
+            },
+            {
+              "kind": "die",
+              "label": "3",
+              "color": "white",
+              "hl": true
+            },
+            {
+              "kind": "die",
+              "label": "4",
+              "color": "white",
+              "hl": true
+            },
+            {
+              "kind": "die",
+              "label": "6",
+              "color": "white"
+            }
+          ]
+        },
+        {
+          "label": "라지 스트레이트",
+          "value": "30",
+          "note": "5개가 연달아 이어지면(1-2-3-4-5, 2-3-4-5-6)",
+          "pieces": [
+            {
+              "kind": "die",
+              "label": "2",
+              "color": "white"
+            },
+            {
+              "kind": "die",
+              "label": "3",
+              "color": "white"
+            },
+            {
+              "kind": "die",
+              "label": "4",
+              "color": "white"
+            },
+            {
+              "kind": "die",
+              "label": "5",
+              "color": "white"
+            },
+            {
+              "kind": "die",
+              "label": "6",
+              "color": "white"
+            }
+          ]
+        },
+        {
+          "label": "요트",
+          "value": "50",
+          "note": "5개가 모두 같은 눈",
+          "pieces": [
+            {
+              "kind": "die",
+              "label": "6",
+              "color": "white"
+            },
+            {
+              "kind": "die",
+              "label": "6",
+              "color": "white"
+            },
+            {
+              "kind": "die",
+              "label": "6",
+              "color": "white"
+            },
+            {
+              "kind": "die",
+              "label": "6",
+              "color": "white"
+            },
+            {
+              "kind": "die",
+              "label": "6",
+              "color": "white"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "방식마다 다른 점수",
+      "fold": true,
+      "notes": [
+        "요트는 여러 방식이 전해지는 주사위 게임입니다. 이 점수표는 국내에서 가장 널리 쓰이는 방식(닌텐도 「세계 게임전집 51」의 요트와 같은 점수)을 기준으로 합니다.",
+        "1938년 책에 실린 옛 규칙은 보너스가 없고, 포 오브 어 카인드는 같은 눈 4개만 더합니다. 스트레이트도 1-2-3-4-5와 2-3-4-5-6 두 가지뿐이고 둘 다 30점입니다.",
+        "야찌(Yahtzee) 방식을 섞어 풀 하우스를 25점으로 고정해 세는 곳도 있습니다.",
+        "어느 방식으로 할지 시작 전에 함께 정합니다."
+      ]
+    }
   ],
   "images": [
     {
@@ -167,5 +528,5 @@
     ]
   },
   "reviewed": true,
-  "updated": "2026-12-21"
+  "updated": "2026-12-26"
 }

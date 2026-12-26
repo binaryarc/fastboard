@@ -59,7 +59,7 @@ SITE_URL=https://<도메인> npm run build   # dist/ 생성
 
 ## 게임 추가하기
 
-`src/data/games/<slug>.json` 파일 하나를 추가하면 가이드와 점수표 페이지가 생성됩니다. 스키마는 빌드할 때 검증됩니다.
+`src/data/games/<slug>.json` 파일 하나를 추가하면 가이드와 점수표 페이지가 생성됩니다. 스키마는 빌드할 때 검증됩니다. 제목이나 점수에 새 글자를 썼다면 `node scripts/gen-font.mjs`로 제목 글꼴을 다시 만듭니다(`uv` 필요).
 
 ## 문서
 
@@ -72,3 +72,5 @@ fastboard는 비공식 도우미입니다. 게임 이름과 상표는 각 권리
 ## 라이선스
 
 코드: [MIT](LICENSE)
+
+제목 글꼴: Do Hyeon, [SIL Open Font License 1.1](src/assets/fonts/OFL.txt)

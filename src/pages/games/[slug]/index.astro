@@ -2,12 +2,17 @@
 // 게임 가이드: 세팅 → 진행 → 점수 계산 순서. 검색 키워드 "<게임명> 세팅/룰/점수 계산"을 겨냥한다.
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import DemoPlayer from '../../../components/DemoPlayer';
+import Emphasis from '../../../components/Emphasis.astro';
+import GuideBlock from '../../../components/GuideBlock.astro';
+import GuideTabs from '../../../components/GuideTabs.astro';
 import Base from '../../../layouts/Base.astro';
 import { AFFILIATE_NOTICE } from '../../../lib/affiliate';
+import { scoreTabName } from '../../../lib/guide';
 import { guideMeta } from '../../../lib/seo';
 import SetupFigure from '../../../components/SetupFigure.astro';
 import { DIFFICULTY_LABEL } from '../../../lib/recommend';
 import { sheetNameOf } from '../../../lib/sheet';
+import '../../../styles/guide.css';
 
 export async function getStaticPaths() {
   const games = await getCollection('games');
@@ -21,6 +26,11 @@ const demo = await getEntry('demos', game.id);
 const sheetName = sheetNameOf(g.scoring);
 const url = (p: string) => new URL(p, Astro.site).href;
 const meta = guideMeta(g);
+const tabs = [
+  { id: 'setup', name: '세팅' },
+  { id: 'flow', name: '진행 순서' },
+  { id: 'score', name: scoreTabName(g.scoring) },
+];
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -45,9 +55,12 @@ const jsonLd = {
     <h1>{g.name} <small class="muted">{g.nameEn}</small></h1>
   </div>
   {g.buyUrl && <p class="ad-notice">{AFFILIATE_NOTICE}</p>}
-  <p class="meta">
-    {g.players.min}~{g.players.max}명 · 약 {g.playMinutes}분 · 난이도 {DIFFICULTY_LABEL[g.difficulty]} · {g.age}세 이상
-  </p>
+  <dl class="facts">
+    <div><dt>인원</dt><dd>{g.players.min}~{g.players.max}명</dd></div>
+    <div><dt>시간</dt><dd>약 {g.playMinutes}분</dd></div>
+    <div><dt>난이도</dt><dd>{DIFFICULTY_LABEL[g.difficulty]}</dd></div>
+    <div><dt>나이</dt><dd>{g.age}세부터</dd></div>
+  </dl>
   <p>{g.summary}</p>
   <a class="button primary block" href={`/games/${game.id}/score/`}>{g.name} {sheetName} 열기</a>
   {demo && (
@@ -65,33 +78,38 @@ const jsonLd = {
     )
   }
 
-  <section>
-    <h2>세팅</h2>
-    {
-      g.images.length > 0 && (
-        <div class="gallery">
-          {g.images.map((img, i) => (
-            <SetupFigure img={img} eager={i === 0} />
-          ))}
-        </div>
-      )
-    }
-    <ol class="steps">{g.setup.map((s) => <li>{s}</li>)}</ol>
-  </section>
+  <div class="guide" style={`--board: url('/images/games/${game.id}/demo-board.webp')`}>
+    <section id="setup">
+      <GuideTabs tabs={tabs} current="setup" />
+      <div class="rule">
+        {
+          g.images.length > 0 && (
+            <div class="gallery">
+              {g.images.map((img, i) => (
+                <SetupFigure img={img} eager={i === 0} />
+              ))}
+            </div>
+          )
+        }
+        <h3>하나씩 확인하며 놓기</h3>
+        <ol class="checks">
+          {g.setup.map((s) => <li><label><input type="checkbox" /><span><Emphasis text={s} /></span></label></li>)}
+        </ol>
+      </div>
+    </section>
 
-  <section>
-    <h2>진행 순서</h2>
-    <ol class="steps">{g.flow.map((s) => <li>{s}</li>)}</ol>
-  </section>
+    <section id="flow">
+      <GuideTabs tabs={tabs} current="flow" />
+      {g.flow.map((b) => <GuideBlock block={b} />)}
+    </section>
 
-  {
-    g.scoringNotes.length > 0 && (
-      <section>
-        <h2>점수 계산</h2>
-        <ul>{g.scoringNotes.map((s) => <li>{s}</li>)}</ul>
-        <a class="button block" href={`/games/${game.id}/score/`}>{sheetName}로 바로 기록하기</a>
-        <p class="muted print-link"><a href={`/games/${game.id}/print/`}>종이에 인쇄할 빈 {sheetName} (PDF 저장)</a></p>
-      </section>
-    )
-  }
+    <section id="score">
+      <GuideTabs tabs={tabs} current="score" />
+      {g.scoringNotes.map((b) => <GuideBlock block={b} />)}
+      <div class="rule">
+        <a class="button primary block" href={`/games/${game.id}/score/`}>{sheetName}로 바로 기록하기</a>
+        <p class="print-link"><a href={`/games/${game.id}/print/`}>종이에 인쇄할 빈 {sheetName} (PDF 저장)</a></p>
+      </div>
+    </section>
+  </div>
 </Base>

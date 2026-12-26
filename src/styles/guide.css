@@ -1,0 +1,149 @@
+/* 게임 가이드 페이지 전용(ADR-014). 배경 그림 위에 종이 룰 시트를 펴 놓고, 룰은 판 위의 말로 보여 준다. */
+@font-face {
+  font-family: 'Do Hyeon'; font-display: swap;
+  src: url('../assets/fonts/dohyeon-guide.woff2') format('woff2');
+}
+:root {
+  --display: 'Do Hyeon', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  /* 고정 헤더 높이. 색인 탭이 바로 아래에 붙는다 */
+  --head-h: calc(68px + max(0px, env(safe-area-inset-top) - 12px));
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.game-title h1 { font-family: var(--display); font-weight: 400; font-size: 2rem; line-height: 1.1; }
+.game-title h1 small { font-family: system-ui, sans-serif; font-size: 0.9rem; }
+
+/* 게임 상자 옆면처럼 인원·시간·난이도·나이를 한 줄로 */
+.facts {
+  display: grid; grid-template-columns: repeat(4, auto); margin: 14px 0; padding: 10px 0;
+  background: #fff; color: #1d2422; text-shadow: none; border-radius: 3px; box-shadow: 0 2px 8px rgb(0 0 0 / 0.14);
+}
+.facts div { text-align: center; padding: 0 6px; }
+.facts div + div { border-left: 1px solid #e3e3de; }
+.facts dt { font-size: 0.75rem; color: #5c625e; }
+.facts dd { margin: 0; font-family: var(--display); font-size: 1.15rem; line-height: 1.3; white-space: nowrap; }
+
+/* ── 종이 룰 시트 ── */
+.guide {
+  --ink: #1d2422; --muted: #5c625e; --line: #dfdfd9; --surface: #f4f4f1; --bg: #fff;
+  margin: 32px -16px 0; background: #fff; color: var(--ink); text-shadow: none; box-shadow: 0 8px 30px rgb(0 0 0 / 0.22);
+}
+.guide section { scroll-margin-top: var(--head-h); }
+.guide-tabs {
+  position: sticky; top: var(--head-h); z-index: 10; display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; gap: 4px;
+  padding: 6px 10px 0; background: var(--bar);
+}
+.guide-tabs > * { margin: 0; padding: 12px 4px 11px; text-align: center; font: 400 1.05rem/1 var(--display); }
+.guide-tabs a { color: var(--bar-ink); text-decoration: none; }
+.guide-tabs h2 { padding: 14px 4px 13px; font-size: 1.2rem; background: #fff; color: var(--ink); border-radius: 7px 7px 0 0; }
+
+.rule { padding: 26px 18px 24px; }
+.rule + .rule { border-top: 1px solid var(--line); }
+.rule h3 { margin: 0 0 8px; font: 400 1.45rem/1.25 var(--display); }
+.rule > p { margin: 0 0 16px; }
+.rule > :last-child { margin-bottom: 0; }
+.rule b { font-weight: 700; }
+
+/* 세팅: 놓을 때마다 눌러 표시하는 확인 칸 */
+.guide .gallery { margin: 0 0 26px; }
+.guide .gallery figcaption, body[data-theme] .guide .gallery figcaption a { color: var(--muted); }
+.checks { list-style: none; margin: 0; padding: 0; }
+.checks label { display: grid; grid-template-columns: 26px 1fr; gap: 12px; padding: 11px 0; cursor: pointer; }
+.checks li + li { border-top: 1px dashed #cfcfc8; }
+.checks input {
+  appearance: none; width: 26px; height: 26px; margin: 0; border: 2px solid var(--felt); border-radius: 5px; background: #fff;
+  display: grid; place-items: center; cursor: pointer;
+}
+.checks input:checked { background: var(--felt); }
+.checks input:checked::after { content: ''; width: 7px; height: 13px; margin-top: -3px; border: solid #fff; border-width: 0 3px 3px 0; rotate: 45deg; }
+.checks input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-color: #b5b9b6; }
+.checks input:focus-visible, .guide-tabs a:focus-visible, .fold summary:focus-visible { outline: 3px solid var(--felt); outline-offset: 2px; }
+.guide-tabs a:focus-visible { outline-color: var(--bar-accent); outline-offset: -4px; }
+
+/* ── 판과 말 ── */
+.board {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
+  min-height: 92px; padding: 16px 8px; border-radius: 3px; background: var(--bar) var(--board) center / cover;
+  box-shadow: inset 0 2px 10px rgb(0 0 0 / 0.4);
+}
+.guide .pieces { gap: 4px; }
+.guide .piece { font-family: var(--display); font-weight: 400; }
+.guide .piece.tile { width: 32px; height: 44px; font-size: 1.45rem; border-radius: 5px; box-shadow: 0 2px 0 #b9ab84, 0 4px 6px rgb(0 0 0 / 0.35); }
+.guide .piece.tile.c-pink { font-size: 0.8rem; }
+.guide .piece.tile.txt { width: auto; padding: 0 8px; height: 34px; font-size: 1rem; }
+.guide .piece.card { min-width: 36px; height: 50px; padding: 2px 5px; font-size: 1.05rem; border-width: 3px; border-radius: 5px; box-shadow: 0 2px 5px rgb(0 0 0 / 0.4); }
+.guide .piece.die { width: 34px; height: 34px; border-radius: 7px; box-shadow: 0 2px 0 #c9c9c2, 0 4px 6px rgb(0 0 0 / 0.35); }
+.guide .piece.die.txt { width: auto; padding: 0 7px; font-size: 0.95rem; }
+.guide .piece.token { min-width: 32px; min-height: 32px; padding: 3px 9px; font-size: 0.95rem; box-shadow: 0 2px 4px rgb(0 0 0 / 0.4); }
+.guide .piece.cube { width: 17px; height: 17px; border-radius: 3px; }
+.guide .piece.pawn { width: 24px; height: 26px; }
+.guide .piece.label { font-size: 0.9rem; padding: 3px 7px; }
+.guide .piece.hl { animation: none; outline-offset: 2px; }
+/* 젝스님트의 줄은 왼쪽 끝을 맞춰야 줄로 보인다. 판 그림의 카드 자리와 어긋나므로 단색 판을 쓴다 */
+[data-theme='six-nimmt'] .guide .board { background: #5a1022; }
+[data-theme='six-nimmt'] .examples .board { align-items: flex-start; padding-left: 20px; }
+/* 티켓 투 라이드의 기차는 네모 말이 아니라 길쭉한 객차 모양으로 */
+[data-theme='ticket-to-ride'] .guide .piece.cube { width: 30px; height: 13px; border-radius: 3px 5px 2px 2px; border-bottom: 3px solid #1d2422; }
+
+.examples { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 12px; margin: 0 0 16px; }
+.examples figure { margin: 0; display: flex; flex-direction: column; }
+/* 홀수 번째로 혼자 남는 예시도 폭을 다 쓴다 */
+.examples .wide, .examples figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.examples figcaption { margin-top: 10px; font-size: 0.95rem; line-height: 1.5; color: var(--ink); }
+/* 되는 예·안 되는 예 */
+.mark {
+  position: absolute; right: -5px; top: -9px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  background: #fff; font: 400 1.25rem/1 var(--display); box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+}
+.mark.ok { color: #17713d; } .mark.no { color: #c42b22; }
+/* 낙타처럼 위로 쌓는 말: 줄 하나가 기둥 하나 */
+.board.stack { flex-direction: row; align-items: flex-end; gap: 14px; }
+.board.stack .pieces { flex-direction: column-reverse; flex-wrap: nowrap; gap: 2px; }
+
+/* 하나를 고르는 행동 */
+.choices { list-style: none; margin: 0 0 16px; padding: 0; }
+.choices li { display: grid; grid-template-columns: 62px 1fr; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
+.choices li:last-child { border-bottom: 1px solid var(--line); }
+.choices strong { display: block; font: 400 1.15rem/1.3 var(--display); margin-bottom: 2px; }
+.board.chip { min-height: 62px; height: 62px; padding: 0; overflow: hidden; }
+
+/* 순서대로 하는 일 */
+.turns { list-style: none; counter-reset: turn; margin: 0 0 16px; padding: 0; }
+.turns li { counter-increment: turn; display: grid; grid-template-columns: 26px 1fr; gap: 12px; padding: 7px 0; }
+.turns li::before { content: counter(turn); font: 400 1.6rem/1.05 var(--display); color: var(--felt); text-align: center; }
+
+.notes { margin: 0; padding: 0 0 0 18px; }
+.notes li { padding: 4px 0 4px 2px; }
+.notes li::marker { content: '■  '; font-size: 0.55em; color: var(--felt); }
+
+/* 점수: 값은 오른쪽에 크게 */
+.scores { list-style: none; margin: 0 0 16px; padding: 0; }
+.scores li { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.scores li:last-child { border-bottom: 1px solid var(--line); }
+.scores strong { display: block; font-weight: 600; }
+.scores small { display: block; color: var(--muted); font-size: 0.88rem; line-height: 1.45; }
+.scores .pieces { display: flex; justify-content: flex-start; margin-bottom: 8px; }
+.scores .value { font: 400 2rem/1 var(--display); color: var(--felt); text-align: right; white-space: nowrap; }
+.scores .value.long { font-size: 1.35rem; }
+.scores .value.minus { color: #b3261e; }
+
+/* 접어 둔 예외 규칙 */
+.fold { padding-block: 0; }
+.fold summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 0; cursor: pointer; list-style: none; }
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary h3 { margin: 0; font-size: 1.2rem; }
+.fold summary::after { content: ''; flex: none; width: 10px; height: 10px; margin-right: 4px; border: solid var(--felt); border-width: 0 3px 3px 0; rotate: 45deg; translate: 0 -3px; }
+.fold[open] summary::after { rotate: 225deg; translate: 0 3px; }
+.fold[open] { padding-bottom: 24px; }
+.guide .print-link { text-align: center; margin: 0; }
+.guide .print-link a { color: var(--muted); }
+
+@media (min-width: 640px) {
+  .guide { margin-inline: 0; border-radius: 3px; }
+  .rule { padding-inline: 32px; }
+  .examples { gap: 24px 20px; }
+}
+@media print {
+  .guide { box-shadow: none; }
+  .guide-tabs { position: static; }
+  .guide-tabs a { display: none; }
+}

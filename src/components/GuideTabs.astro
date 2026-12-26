@@ -1,0 +1,13 @@
+---
+// 룰 시트의 색인 탭. 구역마다 하나씩 두고 화면 위에 붙여(sticky), 지금 읽는 구역의 탭이 저절로 앞에 나온다(JS 없음).
+interface Props {
+  tabs: { id: string; name: string }[];
+  current: string;
+}
+
+const { tabs, current } = Astro.props;
+---
+
+<div class="guide-tabs">
+  {tabs.map((t) => (t.id === current ? <h2>{t.name}</h2> : <a href={`#${t.id}`}>{t.name}</a>))}
+</div>

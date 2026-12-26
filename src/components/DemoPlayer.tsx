@@ -1,29 +1,14 @@
 // 예시 진행 보기(Preact island). 팝업(dialog) 안에 동물 플레이어 4명이 둘러앉은 테이블을 그리고,
 // "다음 턴"을 누를 때마다 src/data/demos/<게임>.json의 단계를 하나씩 보여 준다.
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { SEATS, clampStep, seatIcon, seatTitle, type Demo, type Piece } from '../lib/demo';
+import { SEATS, clampStep, seatIcon, seatTitle, type Demo } from '../lib/demo';
+import PieceView from './PieceView';
 
 interface Props {
   gameName: string;
   /** 게임별 판 그림(없으면 기본 테이블) */
   board?: string;
   demo: Demo;
-}
-
-const DICE = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
-
-function PieceView({ p }: { p: Piece }) {
-  const pip = p.kind === 'die' && p.label && /^[1-6]$/.test(p.label) ? DICE[Number(p.label) - 1] : null;
-  // 주사위 눈이 아닌 글자(예: 씨앗)나 긴 타일 글자는 작은 글씨로 폭을 늘려 그린다
-  const txt = !pip && !!p.label && (p.kind === 'die' || (p.kind === 'tile' && p.label.length > 2));
-  const cls = ['piece', p.kind, p.color ? `c-${p.color}` : '', p.back ? 'back' : '', p.hl ? 'hl' : '', txt ? 'txt' : '']
-    .filter(Boolean)
-    .join(' ');
-  return (
-    <span class={cls} title={p.label}>
-      {p.back ? '' : (pip ?? p.label ?? '')}
-    </span>
-  );
 }
 
 export default function DemoPlayer({ gameName, demo, board }: Props) {

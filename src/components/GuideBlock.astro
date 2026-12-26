@@ -1,0 +1,62 @@
+---
+// 룰 한 묶음. 말 그림은 장식이 아니라 예시지만, 같은 뜻을 캡션 문장으로 쓰므로 스크린리더에서는 그림을 건너뛴다.
+import { isWide, keepHyphens, type GuideBlock } from '../lib/guide';
+import Emphasis from './Emphasis.astro';
+import PieceView from './PieceView';
+
+const { block: b } = Astro.props as { block: GuideBlock };
+const Tag = b.fold ? 'details' : 'div';
+---
+
+<Tag class:list={['rule', b.fold && 'fold']}>
+  {b.fold ? <summary><h3>{b.title}</h3></summary> : <h3>{b.title}</h3>}
+  {b.text && <p><Emphasis text={b.text} /></p>}
+  {
+    b.choices && (
+      <ul class="choices">
+        {b.choices.map((c) => (
+          <li>
+            <span class="board chip" aria-hidden="true"><PieceView p={c.piece} /></span>
+            <span><strong>{c.name}</strong><Emphasis text={c.text} /></span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  {b.steps && <ol class="turns">{b.steps.map((s) => <li><span><Emphasis text={s} /></span></li>)}</ol>}
+  {
+    b.examples && (
+      <div class="examples">
+        {b.examples.map((ex) => (
+          <figure class:list={[isWide(ex) && 'wide']}>
+            <div class:list={['board', ex.stack && 'stack']} aria-hidden="true">
+              {ex.rows.map((row) => <div class="pieces">{row.map((p) => <PieceView p={p} />)}</div>)}
+              {ex.ok !== undefined && <span class={ex.ok ? 'mark ok' : 'mark no'}>{ex.ok ? 'O' : 'X'}</span>}
+            </div>
+            <figcaption>
+              {ex.ok !== undefined && <span class="sr-only">{ex.ok ? '되는 예: ' : '안 되는 예: '}</span>}
+              <Emphasis text={ex.caption} />
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    )
+  }
+  {
+    b.scores && (
+      <ul class="scores">
+        {b.scores.map((s) => (
+          <li>
+            <span>
+              {s.pieces && <span class="pieces" aria-hidden="true">{s.pieces.map((p) => <PieceView p={p} />)}</span>}
+              <strong>{s.label}</strong>
+              {s.note && <small>{keepHyphens(s.note)}</small>}
+            </span>
+            <b class:list={['value', /^[−-]/.test(s.value) && 'minus', s.value.length > 4 && 'long']}>{s.value}</b>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  {b.notes && <ul class="notes">{b.notes.map((s) => <li><Emphasis text={s} /></li>)}</ul>}
+</Tag>
