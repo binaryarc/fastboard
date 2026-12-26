@@ -9,11 +9,11 @@
 export const AFFILIATE_NOTICE =
   '광고 · 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
 
-/** 쿠팡 파트너스가 발급한 상품 상자(iframe) 주소인지. 이 주소가 아니면 빌드를 실패시킨다 */
-export function isWidgetUrl(url: string): boolean {
+/** 쿠팡 파트너스에서 만든 링크인지. 일반 상품 주소(www.coupang.com)는 수수료가 잡히지 않아 빌드를 실패시킨다 */
+export function isPartnerUrl(url: string): boolean {
   try {
     const u = new URL(url);
-    return u.protocol === 'https:' && u.hostname === 'coupa.ng' && u.pathname.length > 1;
+    return u.protocol === 'https:' && u.hostname === 'link.coupang.com' && u.pathname.length > 1;
   } catch {
     return false;
   }

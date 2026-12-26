@@ -564,11 +564,8 @@ dialog.demo .demo-nav { position: static; }
 
 /* 제휴 광고 표시(ADR-013). 글 첫머리에서 바로 읽히도록 흐리게 처리하지 않는다 */
 .ad-notice { margin: 8px 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font-size: 0.88rem; }
-.ad-badge { padding: 2px 8px; border-radius: 6px; background: rgb(0 0 0 / 0.72); color: #fff; font-size: 0.75rem; line-height: 1.5; text-shadow: none; }
-/* 쿠팡 상품 상자(120×240 고정). 작은 상자가 떠 보이지 않게 흰 판 가운데에 둔다.
-   바로 위 버튼을 누르려다 광고를 누르지 않도록 위쪽을 넉넉히 띄운다 */
-.buy-widget { display: grid; justify-items: center; gap: 8px; margin: 24px 0; padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
-.buy-widget iframe { display: block; }
+.ad-badge { padding: 1px 7px; border: 1px solid currentColor; border-radius: 6px; font-size: 0.75rem; font-weight: 600; line-height: 1.5; }
+.buy-button { margin-top: 16px; gap: 8px; align-items: center; justify-content: center; }
 
 @page { size: A4 portrait; margin: 10mm; }
 @page landscape-sheet { size: A4 landscape; margin: 8mm; }

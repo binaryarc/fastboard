@@ -40,8 +40,8 @@ describe('개인정보처리방침', () => {
     expect(text).toMatch(/점수 입력 화면에는 .*넣지 않습니다/);
   });
 
-  it('광고를 누르지 않아도 페이지를 열면 쿠팡에 전달되는 정보를 밝힌다', () => {
+  it('버튼을 눌러야 쿠팡으로 이동하고, 점수 기록은 전달되지 않는다고 밝힌다', () => {
     const text = PRIVACY_POLICY.sections.find((x) => x.heading === '제휴 광고')?.paragraphs.join(' ') ?? '';
-    for (const kw of ['누르지 않아도', '접속 IP', '페이지 주소', '쿠키']) expect(text).toContain(kw);
+    for (const kw of ['버튼을 누르면', '점수 기록은 쿠팡에 전달되지 않습니다']) expect(text).toContain(kw);
   });
 });

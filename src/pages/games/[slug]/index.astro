@@ -1,7 +1,6 @@
 ---
 // 게임 가이드: 세팅 → 진행 → 점수 계산 순서. 검색 키워드 "<게임명> 세팅/룰/점수 계산"을 겨냥한다.
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
-import BuyWidget from '../../../components/BuyWidget.astro';
 import DemoPlayer from '../../../components/DemoPlayer';
 import Base from '../../../layouts/Base.astro';
 import { AFFILIATE_NOTICE } from '../../../lib/affiliate';
@@ -45,7 +44,7 @@ const jsonLd = {
     {g.icon && <img class="game-icon lg" src={g.icon} alt="" width="72" height="72" />}
     <h1>{g.name} <small class="muted">{g.nameEn}</small></h1>
   </div>
-  {g.buyWidget && <p class="ad-notice">{AFFILIATE_NOTICE}</p>}
+  {g.buyUrl && <p class="ad-notice">{AFFILIATE_NOTICE}</p>}
   <p class="meta">
     {g.players.min}~{g.players.max}명 · 약 {g.playMinutes}분 · 난이도 {DIFFICULTY_LABEL[g.difficulty]} · {g.age}세 이상
   </p>
@@ -54,7 +53,11 @@ const jsonLd = {
   {demo && (
     <DemoPlayer client:visible gameName={g.name} demo={demo.data} board={`/images/games/${game.id}/demo-board.webp`} />
   )}
-  {g.buyWidget && <BuyWidget name={g.name} src={g.buyWidget} />}
+  {g.buyUrl && (
+    <a class="button block buy-button no-print" href={g.buyUrl} rel="sponsored nofollow noopener" target="_blank">
+      쿠팡에서 구매하기 <span class="ad-badge">광고</span>
+    </a>
+  )}
 
   {
     !g.reviewed && (

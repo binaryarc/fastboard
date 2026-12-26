@@ -2,7 +2,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { isWidgetUrl } from './lib/affiliate';
+import { isPartnerUrl } from './lib/affiliate';
 import { PIECE_COLORS, PIECE_KINDS } from './lib/demo';
 
 const category = z.object({
@@ -76,10 +76,10 @@ const games = defineCollection({
         template: z.enum(['decrypto', 'skull-king']),
       }),
     ]),
-    // 쿠팡 파트너스 상품 상자 주소(ADR-013). 넣으면 가이드 첫머리에 광고 표시, 예시 진행 버튼 아래에 상품 상자가 나온다
-    buyWidget: z
+    // 쿠팡 파트너스 링크(ADR-013). 넣으면 가이드 첫머리에 광고 표시, 예시 진행 버튼 아래에 구매 버튼이 나온다
+    buyUrl: z
       .string()
-      .refine(isWidgetUrl, '쿠팡 파트너스가 발급한 iframe의 https://coupa.ng/ 주소만 쓸 수 있습니다')
+      .refine(isPartnerUrl, '쿠팡 파트너스에서 만든 https://link.coupang.com/ 주소만 쓸 수 있습니다')
       .optional(),
     reviewed: z.boolean(),
     updated: z.string(),

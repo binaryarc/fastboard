@@ -1,30 +1,29 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { AFFILIATE_NOTICE, isWidgetUrl } from './affiliate';
+import { AFFILIATE_NOTICE, isPartnerUrl } from './affiliate';
 
-describe('isWidgetUrl', () => {
-  it('쿠팡 파트너스가 발급한 상품 상자 주소만 받는다', () => {
-    expect(isWidgetUrl('https://coupa.ng/abc123')).toBe(true);
+describe('isPartnerUrl', () => {
+  it('쿠팡 파트너스에서 만든 짧은 주소만 받는다', () => {
+    expect(isPartnerUrl('https://link.coupang.com/a/abc123')).toBe(true);
   });
 
-  it('다른 주소·http·비슷한 도메인·빈 경로는 거부한다', () => {
-    expect(isWidgetUrl('https://www.coupang.com/vp/products/1')).toBe(false);
-    expect(isWidgetUrl('https://link.coupang.com/a/abc123')).toBe(false);
-    expect(isWidgetUrl('http://coupa.ng/abc123')).toBe(false);
-    expect(isWidgetUrl('https://coupa.ng.evil.example/abc123')).toBe(false);
-    expect(isWidgetUrl('https://coupa.ng/')).toBe(false);
-    expect(isWidgetUrl('javascript:alert(1)')).toBe(false);
-    expect(isWidgetUrl('')).toBe(false);
+  it('일반 상품 주소·http·비슷한 도메인·빈 경로는 거부한다', () => {
+    expect(isPartnerUrl('https://www.coupang.com/vp/products/1')).toBe(false);
+    expect(isPartnerUrl('https://coupa.ng/abc123')).toBe(false);
+    expect(isPartnerUrl('http://link.coupang.com/a/abc123')).toBe(false);
+    expect(isPartnerUrl('https://link.coupang.com.evil.example/a/abc123')).toBe(false);
+    expect(isPartnerUrl('https://link.coupang.com/')).toBe(false);
+    expect(isPartnerUrl('javascript:alert(1)')).toBe(false);
+    expect(isPartnerUrl('')).toBe(false);
   });
 });
 
 describe('Nginx CSP 템플릿', () => {
-  it('상품 상자 프레임만 허용하고 외부 스크립트는 열지 않는다', () => {
+  it('구매 버튼은 일반 링크라 외부 프레임·스크립트를 열지 않는다', () => {
     const conf = readFileSync('deploy/nginx/fastboard.conf.template', 'utf-8');
     const csp = conf.match(/Content-Security-Policy "([^"]+)"/)?.[1] ?? '';
-    const directive = (name: string) => csp.split('; ').find((d) => d.startsWith(`${name} `));
-    expect(directive('frame-src')).toBe('frame-src https://coupa.ng https://partners.coupangcdn.com https://ads-partners.coupang.com');
-    expect(directive('script-src')).toBe("script-src 'self' 'unsafe-inline'");
+    expect(csp).toContain("default-src 'self'");
+    expect(csp).not.toMatch(/coupa/);
   });
 });
 
