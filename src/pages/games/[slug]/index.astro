@@ -54,6 +54,7 @@ const jsonLd = {
   {demo && (
     <DemoPlayer client:visible gameName={g.name} demo={demo.data} board={`/images/games/${game.id}/demo-board.webp`} />
   )}
+  {g.buyWidget && <BuyWidget name={g.name} src={g.buyWidget} />}
 
   {
     !g.reviewed && (
@@ -87,15 +88,6 @@ const jsonLd = {
         <ul>{g.scoringNotes.map((s) => <li>{s}</li>)}</ul>
         <a class="button block" href={`/games/${game.id}/score/`}>{sheetName}로 바로 기록하기</a>
         <p class="muted print-link"><a href={`/games/${game.id}/print/`}>종이에 인쇄할 빈 {sheetName} (PDF 저장)</a></p>
-      </section>
-    )
-  }
-
-  {
-    g.buyWidget && (
-      <section class="no-print">
-        <h2>게임 구매</h2>
-        <BuyWidget name={g.name} src={g.buyWidget} />
       </section>
     )
   }

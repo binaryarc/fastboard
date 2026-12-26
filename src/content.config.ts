@@ -76,7 +76,7 @@ const games = defineCollection({
         template: z.enum(['decrypto', 'skull-king']),
       }),
     ]),
-    // 쿠팡 파트너스 상품 상자 주소(ADR-013). 넣으면 가이드 첫머리에 광고 표시, 끝에 상품 상자가 나온다
+    // 쿠팡 파트너스 상품 상자 주소(ADR-013). 넣으면 가이드 첫머리에 광고 표시, 예시 진행 버튼 아래에 상품 상자가 나온다
     buyWidget: z
       .string()
       .refine(isWidgetUrl, '쿠팡 파트너스가 발급한 iframe의 https://coupa.ng/ 주소만 쓸 수 있습니다')

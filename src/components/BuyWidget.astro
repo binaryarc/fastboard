@@ -8,7 +8,7 @@ interface Props {
 const { name, src } = Astro.props;
 ---
 
-<div class="buy-widget" role="group" aria-label={`쿠팡 ${name} 광고`}>
+<div class="buy-widget no-print" role="group" aria-label={`쿠팡 ${name} 광고`}>
   <span class="ad-badge">광고</span>
   <iframe src={src} width="120" height="240" frameborder="0" scrolling="no" referrerpolicy="unsafe-url"></iframe>
 </div>
