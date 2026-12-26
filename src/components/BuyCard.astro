@@ -7,20 +7,23 @@ interface Props {
   icon?: string;
   name: string;
   link: BuyLink;
-  /** 미리보기 페이지 전용: 링크 없이 모양만 그린다 */
-  preview?: boolean;
 }
 
-const { gameId, icon, name, link, preview = false } = Astro.props;
-const Tag = preview ? 'div' : 'a';
-const attrs = preview ? {} : { href: link.href, rel: link.rel, target: '_blank', 'aria-label': `${link.label} (${link.badge})` };
+const { gameId, icon, name, link } = Astro.props;
 ---
 
-<Tag class="buy-card" data-theme={gameId} {...attrs}>
+<a
+  class="buy-card"
+  data-theme={gameId}
+  href={link.href}
+  rel={link.rel}
+  target="_blank"
+  aria-label={`${link.label} (${link.badge})`}
+>
   <span class="buy-art"><span class="ad-badge">{link.badge}</span></span>
   <span class="buy-bar">
     {icon && <img class="game-icon lg" src={icon} alt="" width="72" height="72" loading="lazy" />}
     <strong>{name}</strong>
     <span class="buy-go">쿠팡에서 보기 ›</span>
   </span>
-</Tag>
+</a>

@@ -40,17 +40,17 @@ describe('buyLinkOf', () => {
 });
 
 describe('AFFILIATE_NOTICE', () => {
-  it('광고임과 수수료를 받는다는 사실을 단정해서 밝힌다', () => {
-    expect(AFFILIATE_NOTICE).toContain('광고');
-    expect(AFFILIATE_NOTICE).toContain('쿠팡');
-    expect(AFFILIATE_NOTICE).toMatch(/수수료를 받습니다/);
+  it('쿠팡 파트너스가 지정한 문구를 글자 그대로 담는다', () => {
+    expect(AFFILIATE_NOTICE).toContain(
+      '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
+    );
   });
 
-  it('휴대폰에서 한 줄로 읽히도록 짧게 쓴다', () => {
-    expect(AFFILIATE_NOTICE.length).toBeLessThanOrEqual(30);
+  it('광고임을 맨 앞에서 밝힌다', () => {
+    expect(AFFILIATE_NOTICE.startsWith('광고')).toBe(true);
   });
 
   it('공정위 지침이 금지한 조건부 표현을 쓰지 않는다', () => {
-    expect(AFFILIATE_NOTICE).not.toMatch(/수 있|수도 있|소정의|일정액/);
+    expect(AFFILIATE_NOTICE).not.toMatch(/수 있|수도 있/);
   });
 });

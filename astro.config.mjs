@@ -9,5 +9,5 @@ const site = process.env.SITE_URL || 'http://localhost:4321';
 export default defineConfig({
   site,
   trailingSlash: 'always',
-  integrations: [preact(), sitemap({ filter: (page) => !page.includes('/preview/') })],
+  integrations: [preact(), sitemap()],
 });
