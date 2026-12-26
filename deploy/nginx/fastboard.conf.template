@@ -38,9 +38,9 @@ server {
     add_header X-Content-Type-Options "nosniff" always;
     add_header Referrer-Policy "strict-origin-when-cross-origin" always;
     add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
-    # frame-src는 쿠팡 파트너스 상품 상자용이다(ADR-013)
+    # frame-src는 쿠팡 파트너스 상품 상자용이다. coupa.ng가 partners.coupangcdn.com으로 이동한다(ADR-013)
     # 광고(AdSense) 도입 시 script-src·frame-src·img-src·connect-src에 광고 도메인 추가 필요(docs/MONETIZATION.md)
-    add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src https://coupa.ng https://*.coupang.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'" always;
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src https://coupa.ng https://partners.coupangcdn.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'" always;
 
     location = /manifest.webmanifest {
         default_type application/manifest+json;

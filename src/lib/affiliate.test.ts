@@ -23,7 +23,7 @@ describe('Nginx CSP 템플릿', () => {
     const conf = readFileSync('deploy/nginx/fastboard.conf.template', 'utf-8');
     const csp = conf.match(/Content-Security-Policy "([^"]+)"/)?.[1] ?? '';
     const directive = (name: string) => csp.split('; ').find((d) => d.startsWith(`${name} `));
-    expect(directive('frame-src')).toBe('frame-src https://coupa.ng https://*.coupang.com');
+    expect(directive('frame-src')).toBe('frame-src https://coupa.ng https://partners.coupangcdn.com');
     expect(directive('script-src')).toBe("script-src 'self' 'unsafe-inline'");
   });
 });

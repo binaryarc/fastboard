@@ -130,7 +130,7 @@ tags: [adr, architecture, decisions]
 - 게임 JSON의 `buyWidget`에 주소를 넣은 게임만 표시한다. 값이 없으면 광고 문구와 상품 상자를 모두 그리지 않는다.
 - 광고 표시 문구는 가이드 첫머리에 두고, 쿠팡 파트너스가 지정한 문장("이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.")을 글자 그대로 쓴다. 공정거래위원회 「추천·보증 등에 관한 표시·광고 심사지침」(2024-12-01 시행)이 글의 제목이나 첫 부분에 표시하도록 하기 때문이다.
 - iframe 속성은 발급받은 코드 그대로 둔다. 쿠팡 로고·상품 사진을 저장소에 복사하지 않는다.
-- CSP는 `frame-src https://coupa.ng https://*.coupang.com`만 연다. 외부 스크립트는 허용하지 않는다(`deploy/nginx/fastboard.conf.template`).
+- CSP는 `frame-src https://coupa.ng https://partners.coupangcdn.com`만 연다. `coupa.ng`가 `partners.coupangcdn.com`으로 이동하므로 둘 다 필요하다(2026-12-26 실제 화면에서 확인). 외부 스크립트는 허용하지 않는다(`deploy/nginx/fastboard.conf.template`).
 - 상품 상자는 페이지를 열 때 쿠팡 서버에서 불러온다. 이때 전달되는 정보를 개인정보처리방침 "제휴 광고"에 밝힌다.
 - 검토한 대안: 자체 제작 그림 카드는 실제 상품을 보여 주지 못해 쓰지 않는다. 다이나믹·카테고리 배너는 보고 있는 게임과 다른 상품이 나올 수 있어 쓰지 않는다.
 - `buyWidget`은 `https://coupa.ng/` 주소만 받는다. 다른 주소를 넣으면 빌드가 실패한다(`src/lib/affiliate.ts`).
