@@ -85,6 +85,32 @@ describe('SkullKingSheet', () => {
     expect(document.querySelector('.history li')?.textContent).toContain('A 20 · B 0');
   });
 
+  it('라운드를 옮기면 라운드 제목이 보이게 한다', () => {
+    const scroll = vi.spyOn(Element.prototype, 'scrollIntoView').mockImplementation(() => {});
+    render(<SkullKingSheet gameName="스컬킹" />);
+    start(['A', 'B']);
+    expect(scroll).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByText('다음 라운드'));
+    expect((scroll.mock.contexts[0] as Element).className).toBe('sk-round-head');
+    // 라운드별 점수표의 번호로 옮길 때도 같다
+    fireEvent.click(screen.getByRole('button', { name: '1라운드로 이동' }));
+    expect(scroll).toHaveBeenCalledTimes(2);
+    scroll.mockRestore();
+  });
+
+  it('모두 같은 라운드까지 적어야 합계에 순위가 나온다', () => {
+    render(<SkullKingSheet gameName="스컬킹" />);
+    start(['A', 'B']);
+    const foot = () => document.querySelector('.sk-table tfoot')!;
+    expect(foot().textContent).not.toContain('위');
+    type('A 예측', '0');
+    type('A 획득', '0');
+    expect(foot().querySelector('.winner')).toBeNull();
+    type('B 예측', '1');
+    type('B 획득', '1');
+    expect(foot().querySelector('.winner')?.textContent).toContain('201위');
+  });
+
   it('최근 기록에 저장하지 못하면 지우기 전에 묻는다', () => {
     const m = new Map<string, string>();
     vi.stubGlobal('localStorage', {

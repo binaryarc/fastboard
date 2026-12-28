@@ -108,6 +108,11 @@ export function runningTotals(notes: SkullKingNotes): number[][] {
   );
 }
 
+/** 사람마다 예측과 획득을 다 적은 라운드 수 */
+export function finishedRounds(notes: SkullKingNotes): number[] {
+  return notes.players.map((_, p) => notes.entries.filter((row) => row[p].bid !== null && row[p].tricks !== null).length);
+}
+
 export function totals(notes: SkullKingNotes): number[] {
   return runningTotals(notes)[ROUNDS - 1];
 }

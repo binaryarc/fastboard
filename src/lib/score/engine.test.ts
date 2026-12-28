@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import {
   addRound,
   breakTie,
+  canRank,
   createSheet,
+  filledCounts,
   normalizePlayers,
   parseScore,
   rankPlayers,
@@ -150,5 +152,22 @@ describe('동점 규칙', () => {
 
   it('동점인 사람 중 한 명이라도 비워 두면 그 기준부터는 쓰지 않는다', () => {
     expect(breakTie([1, 1], [{ values: [3, null] }, { values: [10, 0] }])).toEqual([1, 1]);
+  });
+});
+
+describe('순위를 보여 줄 때', () => {
+  it('사람마다 적은 칸 수를 센다(0점도 적은 칸이다)', () => {
+    let s = createSheet('7w', categories, ['A', 'B'], NOW);
+    s = setValue(s, 'military', 0, 0);
+    s = setValue(s, 'coins', 0, 4);
+    s = setValue(s, 'coins', 1, 2);
+    expect(filledCounts(s)).toEqual([2, 1]);
+  });
+
+  it('모두 같은 수만큼, 한 칸이라도 적었을 때만 순위를 낸다', () => {
+    expect(canRank([0, 0])).toBe(false);
+    expect(canRank([2, 1])).toBe(false);
+    expect(canRank([2, 2])).toBe(true);
+    expect(canRank([])).toBe(false);
   });
 });

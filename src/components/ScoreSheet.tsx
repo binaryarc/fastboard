@@ -4,7 +4,9 @@ import {
   MAX_PLAYERS,
   addRound,
   breakTie,
+  canRank,
   createSheet,
+  filledCounts,
   parseScore,
   rankPlayers,
   removeLastRound,
@@ -108,6 +110,7 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
     () => (sheet ? rankPlayers(totalScores, sheet.lowerIsBetter) : []),
     [sheet, totalScores],
   );
+  const showRanks = sheet !== null && canRank(filledCounts(sheet));
   const tieBreaks = (scoring.type === 'categories' && scoring.tieBreaks) || [];
   const tied = tiedLeaders(ranks);
   // 행 id → 색 띠. 시트에는 저장하지 않고 게임 정의에서 매번 읽는다(저장 형식 v1 유지)
@@ -135,6 +138,14 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
     setDone(null);
     setTieValues(null);
     change(createSheet(gameId, scoring, names, new Date().toISOString()), null);
+  };
+
+  /** 마지막 라운드 지우기. 점수가 적혀 있으면 묻는다 */
+  const dropRound = () => {
+    if (!sheet) return;
+    const last = sheet.rows[sheet.rows.length - 1];
+    const empty = sheet.values[last.id].every((v) => v === null);
+    if (empty || confirm(`${last.label}에 적은 점수를 지울까요?`)) change(removeLastRound(sheet), sheet);
   };
 
   const finish = () => {
@@ -339,9 +350,9 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
             <tr>
               <th scope="row">합계</th>
               {totalScores.map((t, i) => (
-                <td key={i} class={ranks[i] === 1 ? 'winner' : ''}>
+                <td key={i} class={showRanks && ranks[i] === 1 ? 'winner' : ''}>
                   <strong class="total">{t}</strong>
-                  <small>{ranks[i]}위</small>
+                  <small>{showRanks ? `${ranks[i]}위` : '–'}</small>
                 </td>
               ))}
             </tr>
@@ -362,7 +373,7 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
             <button onClick={() => change(addRound(sheet), sheet)}>+ 라운드</button>
             <button
               disabled={sheet.rows.length <= 1}
-              onClick={() => change(removeLastRound(sheet), sheet)}
+              onClick={dropRound}
             >
               − 라운드
             </button>

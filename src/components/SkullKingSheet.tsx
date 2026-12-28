@@ -1,12 +1,13 @@
 // 스컬킹 점수표(Preact island). 계산은 lib/notes/skull-king, 저장은 lib/score/storage에만 위임한다.
 // 한 사람이 휴대폰 1대로 모두의 예측(비딩)·획득 트릭·보너스를 적으면 라운드 점수와 누계가 바로 나온다.
-import { useMemo, useState } from 'preact/hooks';
-import { parseScore, rankPlayers } from '../lib/score/engine';
+import { useMemo, useRef, useState } from 'preact/hooks';
+import { canRank, parseScore, rankPlayers } from '../lib/score/engine';
 import {
   MAX_PLAYERS,
   MIN_PLAYERS,
   ROUNDS,
   createSkullKingNotes,
+  finishedRounds,
   isSkullKingNotes,
   roundScore,
   runningTotals,
@@ -44,6 +45,7 @@ export default function SkullKingSheet({ gameName }: Props) {
   });
   const [names, setNames] = useState<string[]>(() => Array(4).fill(''));
   const [finished, setFinished] = useState(false);
+  const roundHead = useRef<HTMLDivElement>(null);
 
   useWakeLock(notes !== null && !finished);
 
@@ -158,8 +160,12 @@ export default function SkullKingSheet({ gameName }: Props) {
 
   const r = notes.round;
   const dealt = notes.dealt[r - 1];
-  const goRound = (next: number) =>
+  const showRanks = canRank(finishedRounds(notes));
+  const goRound = (next: number) => {
     persist({ ...notes, round: Math.min(ROUNDS, Math.max(1, next)) });
+    // 아래쪽 버튼으로 옮기면 첫 사람부터 바로 적을 수 있게 라운드 제목까지 올린다. 이미 보이면 그대로 둔다
+    roundHead.current?.scrollIntoView({ block: 'nearest' });
+  };
 
   const countInput = (p: number, field: 'bid' | 'tricks', label: string) => {
     const e = notes.entries[r - 1][p];
@@ -187,7 +193,7 @@ export default function SkullKingSheet({ gameName }: Props) {
           이 브라우저에서는 자동 저장이 되지 않습니다. 페이지를 닫으면 점수가 사라집니다.
         </p>
       )}
-      <div class="sk-round-head">
+      <div class="sk-round-head" ref={roundHead}>
         <button aria-label="이전 라운드" disabled={r <= 1} onClick={() => goRound(r - 1)}>
           ‹
         </button>
@@ -277,7 +283,7 @@ export default function SkullKingSheet({ gameName }: Props) {
               {notes.entries.map((row, ri) => (
                 <tr key={ri} class={ri + 1 === r ? 'current' : undefined}>
                   <th scope="row">
-                    <button class="link" onClick={() => goRound(ri + 1)}>
+                    <button class="link" aria-label={`${ri + 1}라운드로 이동`} onClick={() => goRound(ri + 1)}>
                       {ri + 1}
                     </button>
                   </th>
@@ -297,9 +303,9 @@ export default function SkullKingSheet({ gameName }: Props) {
               <tr>
                 <th scope="row">합계</th>
                 {totals.map((t, i) => (
-                  <td key={i} class={ranks[i] === 1 ? 'winner' : ''}>
+                  <td key={i} class={showRanks && ranks[i] === 1 ? 'winner' : ''}>
                     <strong class="total">{t}</strong>
-                    <small>{ranks[i]}위</small>
+                    <small>{showRanks ? `${ranks[i]}위` : '–'}</small>
                   </td>
                 ))}
               </tr>

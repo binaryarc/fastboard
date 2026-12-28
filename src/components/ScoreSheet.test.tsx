@@ -46,6 +46,7 @@ describe('ScoreSheet', () => {
 
     typeScore('진 항목A', '5');
     typeScore('진 항목B', '-2');
+    typeScore('플레이어 2 항목B', '0');
     typeScore('플레이어 2 항목A', '4');
 
     const foot = document.querySelector('tfoot')!;
@@ -255,6 +256,37 @@ describe('ScoreSheet', () => {
       playTo('6', '5');
       expect(names()).toEqual(['1위플레이어 16점', '2위플레이어 25점']);
     });
+  });
+
+  it('모두 같은 수만큼 적기 전에는 순위와 1위 표시를 숨긴다', () => {
+    render(<ScoreSheet {...props} />);
+    fireEvent.click(screen.getByText('시작'));
+    const foot = () => document.querySelector('tfoot')!;
+    expect(foot().textContent).not.toContain('위');
+    typeScore('플레이어 1 항목A', '5');
+    expect(foot().textContent).not.toContain('위');
+    expect(foot().querySelector('.winner')).toBeNull();
+    typeScore('플레이어 2 항목A', '3');
+    expect(foot().textContent).toContain('1위');
+    expect(foot().querySelector('.winner')?.textContent).toContain('5');
+  });
+
+  it('점수가 있는 라운드는 묻고 지우고, 빈 라운드는 바로 지운다', () => {
+    const ask = vi.fn(() => false);
+    vi.stubGlobal('confirm', ask);
+    render(<ScoreSheet {...props} scoring={{ type: 'rounds', defaultRounds: 3 }} />);
+    fireEvent.click(screen.getByText('시작'));
+    fireEvent.click(screen.getByText('− 라운드'));
+    expect(ask).not.toHaveBeenCalled();
+    expect(screen.queryByText('3라운드')).toBeNull();
+
+    typeScore('플레이어 1 2라운드', '0');
+    fireEvent.click(screen.getByText('− 라운드'));
+    expect(ask).toHaveBeenCalledWith('2라운드에 적은 점수를 지울까요?');
+    expect(screen.getByText('2라운드')).toBeTruthy();
+    ask.mockReturnValue(true);
+    fireEvent.click(screen.getByText('− 라운드'));
+    expect(screen.queryByText('2라운드')).toBeNull();
   });
 
   it('라운드형은 라운드를 추가할 수 있다', () => {

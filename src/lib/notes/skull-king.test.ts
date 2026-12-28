@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   ROUNDS,
   createSkullKingNotes,
+  finishedRounds,
   setDealt,
   isSkullKingNotes,
   roundScore,
@@ -83,6 +84,13 @@ describe('skull king notes', () => {
     const m = setEntry(n, 3, 0, { bid: 9, tricks: -1 });
     expect(m.entries[2][0]).toEqual({ bid: 3, tricks: 0, bonus: 0 });
     expect(n.entries[2][0].bid).toBeNull();
+  });
+
+  it('사람마다 예측과 획득을 다 적은 라운드 수를 센다', () => {
+    let n = createSkullKingNotes(['A', 'B'], now);
+    n = setEntry(n, 1, 0, { bid: 0, tricks: 0 });
+    n = setEntry(n, 1, 1, { bid: 1 });
+    expect(finishedRounds(n)).toEqual([1, 0]);
   });
 
   it('라운드별 누계와 합계를 계산한다(빈 라운드는 0점)', () => {

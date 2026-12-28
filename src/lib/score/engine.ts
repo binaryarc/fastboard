@@ -121,6 +121,14 @@ export function rankPlayers(scores: number[], lowerIsBetter = false): number[] {
   );
 }
 
+/** 사람마다 적은 칸 수. 0점도 적은 칸이다 */
+export function filledCounts(sheet: Sheet): number[] {
+  return sheet.players.map((_, p) => sheet.rows.filter((r) => (sheet.values[r.id]?.[p] ?? null) !== null).length);
+}
+
+/** 진행 중에 순위를 보여 줄지. 적은 칸 수가 서로 다르면 덜 적은 사람이 앞서 보일 수 있어 숨긴다 */
+export const canRank = (counts: number[]): boolean => counts[0] > 0 && counts.every((c) => c === counts[0]);
+
 /** 공동 1위인 사람들의 번호. 1위가 한 명이면 빈 배열 */
 export function tiedLeaders(ranks: number[]): number[] {
   const leaders = ranks.flatMap((r, i) => (r === 1 ? [i] : []));
