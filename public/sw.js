@@ -39,7 +39,9 @@ self.addEventListener('message', (event) => {
   const save = async (url) => {
     const cache = await caches.open(CACHE);
     if (new URL(url).origin !== self.location.origin || (await cache.match(url))) return;
-    await cache.add(url).catch(() => {}); // 하나를 못 받아도 나머지는 저장한다
+    // force-cache: 페이지가 방금 받아 둔 것을 그대로 쓴다. 서버에 다시 물으면 첫 방문의 요청이 두 배가 된다
+    const res = await fetch(url, { cache: 'force-cache' }).catch(() => null); // 하나를 못 받아도 나머지는 저장한다
+    if (res?.ok) await cache.put(url, res);
   };
   event.waitUntil(Promise.all(event.data.urls.map(save)));
 });
