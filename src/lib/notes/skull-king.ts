@@ -63,11 +63,18 @@ export function createSkullKingNotes(names: string[], now: string): SkullKingNot
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, Math.trunc(v)));
 
-/** 라운드의 받은 카드 수를 1~라운드 번호 안에서 바꾼다 */
+/** 라운드의 받은 카드 수를 1~라운드 번호 안에서 바꾼다. 그 수보다 큰 예측·획득은 있을 수 없으므로 비운다 */
 export function setDealt(notes: SkullKingNotes, round: number, cards: number): SkullKingNotes {
   if (round < 1 || round > ROUNDS) throw new RangeError(`없는 라운드: ${round}`);
-  const dealt = notes.dealt.map((d, i) => (i === round - 1 ? clamp(cards, 1, round) : d));
-  return { ...notes, dealt };
+  const count = clamp(cards, 1, round);
+  const keep = (v: number | null) => (v !== null && v > count ? null : v);
+  return {
+    ...notes,
+    dealt: notes.dealt.map((d, i) => (i === round - 1 ? count : d)),
+    entries: notes.entries.map((row, i) =>
+      i === round - 1 ? row.map((e) => ({ ...e, bid: keep(e.bid), tricks: keep(e.tricks) })) : row,
+    ),
+  };
 }
 
 /** 칸 하나를 고친 새 노트를 돌려준다. 예측·획득은 0~받은 카드 수, 보너스는 ±9999 안으로 자른다 */

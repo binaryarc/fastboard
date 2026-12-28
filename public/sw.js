@@ -33,6 +33,17 @@ async function cacheFirst(request) {
   return res;
 }
 
+// 첫 방문에서 워커보다 먼저 받아진 파일을 저장한다. 페이지가 목록을 알려 준다(src/lib/page.ts setupOffline)
+self.addEventListener('message', (event) => {
+  if (event.data?.type !== 'cache') return;
+  const save = async (url) => {
+    const cache = await caches.open(CACHE);
+    if (new URL(url).origin !== self.location.origin || (await cache.match(url))) return;
+    await cache.add(url).catch(() => {}); // 하나를 못 받아도 나머지는 저장한다
+  };
+  event.waitUntil(Promise.all(event.data.urls.map(save)));
+});
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);

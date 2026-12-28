@@ -35,6 +35,8 @@ export type Outcome =
   | { status: 'keywords' };
 
 export const MAX_ROUNDS = 8;
+/** 가로채기든 오해든 2개를 모으면 승패가 갈린다 */
+export const MAX_TOKENS = 2;
 export const CLUES_PER_ROUND = 3;
 const TEAM_NAME_MAX = 16;
 const CLUE_MAX = 40;
@@ -103,7 +105,7 @@ export function adjustToken(
   kind: TokenKind,
   delta: number,
 ): DecryptoNotes {
-  const value = Math.max(0, notes.tokens[team][kind] + delta);
+  const value = Math.min(MAX_TOKENS, Math.max(0, notes.tokens[team][kind] + delta));
   return {
     ...notes,
     tokens: { ...notes.tokens, [team]: { ...notes.tokens[team], [kind]: value } },

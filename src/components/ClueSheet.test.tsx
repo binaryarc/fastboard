@@ -79,6 +79,19 @@ describe('ClueSheet', () => {
     expect(cell('온실', '곰').dataset.mark).toBe('');
   });
 
+  it('자동으로 붙은 ? 칸도 눌러서 고칠 수 있다', () => {
+    start(['그린']);
+    pick('물어본 사람', '여우');
+    pick('용의자', '플럼');
+    pick('도구', '렌치');
+    pick('방', '온실');
+    pick('카드를 보여 준 사람', '곰');
+    fireEvent.click(screen.getByText('추리 기록'));
+    expect([cell('플럼', '곰').dataset.mark, cell('플럼', '곰').dataset.auto]).toEqual(['maybe', 'true']);
+    fireEvent.click(cell('플럼', '곰'));
+    expect(cell('플럼', '곰').dataset.mark).toBe('no');
+  });
+
   it('아무도 못 보여 주고 내 카드도 아니면 봉투 속 답이 나온다', () => {
     start(['그린']);
     pick('용의자', '플럼');

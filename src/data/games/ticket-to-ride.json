@@ -454,6 +454,10 @@
         "hint": "가장 긴 노선이면 10, 동점이면 모두 10",
         "color": "#2f6fb0"
       }
+    ],
+    "tieBreaks": [
+      { "id": "ticketCount", "label": "완성한 목적지 카드 수" },
+      { "id": "longest", "label": "가장 긴 노선" }
     ]
   },
   "buyUrl": "https://link.coupang.com/a/jNknljplGD",

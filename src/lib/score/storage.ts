@@ -98,6 +98,30 @@ export function clearNotes(kv: KV, gameId: string): void {
   }
 }
 
+/**
+ * 다른 탭이 같은 게임의 기록을 바꾸거나 지웠는지 지켜본다(탭끼리 서로 덮어쓰지 않게). 해제 함수를 돌려준다.
+ * 멈춰 있던 탭은 알림을 놓칠 수 있어, 화면에 다시 보일 때도 onChange를 부른다.
+ */
+export function watchStored(gameId: string, onChange: () => void, onClear: () => void): () => void {
+  const keys = [sessionKey(gameId), notesKey(gameId)];
+  const onStorage = (e: StorageEvent) => {
+    if (e.key !== null && !keys.includes(e.key)) return;
+    if (e.newValue === null) onClear();
+    else onChange();
+  };
+  const onVisible = () => {
+    if (document.visibilityState === 'visible') onChange();
+  };
+  window.addEventListener('storage', onStorage);
+  window.addEventListener('pageshow', onVisible);
+  document.addEventListener('visibilitychange', onVisible);
+  return () => {
+    window.removeEventListener('storage', onStorage);
+    window.removeEventListener('pageshow', onVisible);
+    document.removeEventListener('visibilitychange', onVisible);
+  };
+}
+
 /** 브라우저 저장소. SSR·사생활 모드 등에서 접근 불가하면 null */
 export function browserKV(): KV | null {
   try {

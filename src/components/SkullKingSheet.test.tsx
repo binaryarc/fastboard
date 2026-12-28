@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, render, screen } from '@testing-library/preact';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import SkullKingSheet from './SkullKingSheet';
 
@@ -79,5 +79,42 @@ describe('SkullKingSheet', () => {
     const result = document.querySelector('ol.result')!;
     expect(result.querySelector('li.winner')?.textContent).toContain('A');
     expect(result.textContent).toContain('20점');
+
+    // 새 게임을 눌러도 결과는 최근 기록에 남는다
+    fireEvent.click(screen.getByText('새 게임'));
+    expect(document.querySelector('.history li')?.textContent).toContain('A 20 · B 0');
+  });
+
+  it('최근 기록에 저장하지 못하면 지우기 전에 묻는다', () => {
+    const m = new Map<string, string>();
+    vi.stubGlobal('localStorage', {
+      getItem: (k: string) => m.get(k) ?? null,
+      removeItem: (k: string) => void m.delete(k),
+      setItem: (k: string, v: string) => {
+        if (k.endsWith(':history')) throw new Error('quota');
+        m.set(k, v);
+      },
+    });
+    render(<SkullKingSheet gameName="스컬킹" />);
+    start(['A', 'B']);
+    for (let r = 1; r < 10; r++) fireEvent.click(screen.getByText('다음 라운드'));
+    fireEvent.click(screen.getByText('게임 종료'));
+    vi.stubGlobal('confirm', vi.fn(() => false));
+    fireEvent.click(screen.getByText('새 게임'));
+    expect(m.has('fastboard:v1:notes:skull-king')).toBe(true);
+  });
+
+  it('칸을 떠나지 않아도 저장하고, 다른 탭에서 적은 값을 받아 온다', () => {
+    render(<SkullKingSheet gameName="스컬킹" />);
+    start(['A', 'B']);
+    const key = 'fastboard:v1:notes:skull-king';
+    fireEvent.input(screen.getByLabelText('A 예측'), { target: { value: '1' } });
+    const saved = JSON.parse(localStorage.getItem(key)!);
+    expect(saved.entries[0][0].bid).toBe(1);
+
+    saved.entries[0][1].bid = 0;
+    localStorage.setItem(key, JSON.stringify(saved));
+    act(() => void window.dispatchEvent(new StorageEvent('storage', { key, newValue: 'x' })));
+    expect((screen.getByLabelText('B 예측') as HTMLInputElement).value).toBe('0');
   });
 });

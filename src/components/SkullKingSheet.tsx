@@ -1,7 +1,7 @@
 // 스컬킹 점수표(Preact island). 계산은 lib/notes/skull-king, 저장은 lib/score/storage에만 위임한다.
 // 한 사람이 휴대폰 1대로 모두의 예측(비딩)·획득 트릭·보너스를 적으면 라운드 점수와 누계가 바로 나온다.
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { rankPlayers } from '../lib/score/engine';
+import { useMemo, useState } from 'preact/hooks';
+import { parseScore, rankPlayers } from '../lib/score/engine';
 import {
   MAX_PLAYERS,
   MIN_PLAYERS,
@@ -15,8 +15,11 @@ import {
   type SkullKingEntry,
   type SkullKingNotes,
 } from '../lib/notes/skull-king';
-import { browserKV, clearNotes, loadNotes, saveNotes } from '../lib/score/storage';
+import { clearNotes, loadNotes, saveNotes } from '../lib/score/storage';
+import NumberInput from './NumberInput';
+import RecentGames, { keepResult } from './RecentGames';
 import { useWakeLock } from './ScoreSheet';
+import { useStored } from './useStored';
 
 const GAME_ID = 'skull-king';
 
@@ -34,42 +37,37 @@ const parseCount = (v: string): number | null | 'invalid' => {
 };
 
 export default function SkullKingSheet({ gameName }: Props) {
-  const [notes, setNotes] = useState<SkullKingNotes | null>(null);
+  const { value: notes, latest, saveFailed, persist, clear } = useStored<SkullKingNotes>(GAME_ID, {
+    load: (kv) => loadNotes(kv, GAME_ID, isSkullKingNotes),
+    save: (kv, next) => saveNotes(kv, GAME_ID, next),
+    clear: (kv) => clearNotes(kv, GAME_ID),
+  });
   const [names, setNames] = useState<string[]>(() => Array(4).fill(''));
   const [finished, setFinished] = useState(false);
-  const [saveFailed, setSaveFailed] = useState(false);
-  // 같은 렌더 안에서 입력 이벤트가 연달아 와도 앞 입력을 덮어쓰지 않도록 최신 노트를 따로 든다
-  const latestRef = useRef<SkullKingNotes | null>(null);
-
-  // 하이드레이션 후 진행 중이던 점수표 복원
-  useEffect(() => {
-    const kv = browserKV();
-    const saved = kv && loadNotes(kv, GAME_ID, isSkullKingNotes);
-    if (saved) {
-      latestRef.current = saved;
-      setNotes(saved);
-    }
-  }, []);
 
   useWakeLock(notes !== null && !finished);
-
-  const persist = (next: SkullKingNotes) => {
-    latestRef.current = next;
-    setNotes(next);
-    const kv = browserKV();
-    setSaveFailed(kv ? !saveNotes(kv, GAME_ID, next) : true);
-  };
 
   const running = useMemo(() => (notes ? runningTotals(notes) : []), [notes]);
   const totals = running[ROUNDS - 1] ?? [];
   const ranks = useMemo(() => rankPlayers(totals), [totals]);
 
   const reset = () => {
-    if (notes && !finished && !confirm('점수표를 모두 지울까요?')) return;
-    const kv = browserKV();
-    if (kv) clearNotes(kv, GAME_ID);
-    latestRef.current = null;
-    setNotes(null);
+    if (confirm('점수표를 모두 지울까요?')) clear();
+  };
+
+  /** 끝난 판을 최근 기록에 남기고 새 판을 준비한다 */
+  const newGame = (saved: SkullKingNotes) => {
+    const kept = keepResult({
+      gameId: GAME_ID,
+      gameName,
+      players: saved.players,
+      totals,
+      ranks,
+      // 끝난 시각은 따로 적지 않는다. 며칠 뒤에 새 게임을 눌러도 날짜가 맞도록 시작한 날을 쓴다
+      endedAt: saved.startedAt,
+    });
+    if (!kept && !confirm('결과를 최근 기록에 저장하지 못했습니다. 그래도 지울까요?')) return;
+    clear();
     setFinished(false);
   };
 
@@ -120,11 +118,15 @@ export default function SkullKingSheet({ gameName }: Props) {
           </button>
           <button
             class="primary"
-            onClick={() => persist(createSkullKingNotes(names, new Date().toISOString()))}
+            onClick={() => {
+              setFinished(false);
+              persist(createSkullKingNotes(names, new Date().toISOString()));
+            }}
           >
             시작
           </button>
         </div>
+        <RecentGames gameId={GAME_ID} />
       </section>
     );
   }
@@ -145,7 +147,7 @@ export default function SkullKingSheet({ gameName }: Props) {
           ))}
         </ol>
         <div class="actions">
-          <button class="primary" onClick={reset}>
+          <button class="primary" onClick={() => newGame(notes)}>
             새 게임
           </button>
           <button onClick={() => setFinished(false)}>점수표 다시 보기</button>
@@ -164,23 +166,14 @@ export default function SkullKingSheet({ gameName }: Props) {
     return (
       <label class="sk-field">
         <span>{label}</span>
-        <input
-          type="number"
+        <NumberInput
           inputMode="numeric"
           min={0}
           max={dealt}
-          value={e[field] ?? ''}
+          value={e[field]}
+          parse={parseCount}
           aria-label={`${notes.players[p]} ${label}`}
-          onChange={(ev) => {
-            const v = parseCount(ev.currentTarget.value);
-            if (v === 'invalid') {
-              ev.currentTarget.value = String(e[field] ?? '');
-              return;
-            }
-            const next = setEntry(latestRef.current ?? notes, r, p, { [field]: v } as Partial<SkullKingEntry>);
-            ev.currentTarget.value = String(next.entries[r - 1][p][field] ?? '');
-            persist(next);
-          }}
+          onValue={(v) => persist(setEntry(latest.current ?? notes, r, p, { [field]: v } as Partial<SkullKingEntry>))}
         />
       </label>
     );
@@ -231,21 +224,14 @@ export default function SkullKingSheet({ gameName }: Props) {
                 {countInput(p, 'tricks', '획득')}
                 <label class="sk-field">
                   <span>보너스</span>
-                  <input
-                    type="number"
+                  <NumberInput
                     inputMode="numeric"
                     step={10}
-                    value={e.bonus || ''}
+                    value={e.bonus || null}
+                    parse={parseScore}
                     placeholder="0"
                     aria-label={`${name} 보너스`}
-                    onChange={(ev) => {
-                      const t = ev.currentTarget.value.trim();
-                      if (t !== '' && !/^-?\d+$/.test(t)) {
-                        ev.currentTarget.value = e.bonus ? String(e.bonus) : '';
-                        return;
-                      }
-                      persist(setEntry(latestRef.current ?? notes, r, p, { bonus: t === '' ? 0 : Number(t) }));
-                    }}
+                    onValue={(v) => persist(setEntry(latest.current ?? notes, r, p, { bonus: v ?? 0 }))}
                   />
                 </label>
               </div>

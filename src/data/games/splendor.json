@@ -462,6 +462,9 @@
         "hint": "1장당 3점",
         "color": "#7b4fa0"
       }
+    ],
+    "tieBreaks": [
+      { "id": "cardCount", "label": "산 개발 카드 수", "lowerIsBetter": true }
     ]
   },
   "reviewed": true,

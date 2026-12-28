@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   MAX_ROUNDS,
+  MAX_TOKENS,
   adjustToken,
   createDecryptoNotes,
   keywordClues,
@@ -72,6 +73,15 @@ describe('adjustToken', () => {
     const n = adjustToken(notes(), 'black', 'interception', -1);
     expect(n.tokens.black.interception).toBe(0);
     expect(adjustToken(n, 'black', 'interception', 1).tokens.black.interception).toBe(1);
+  });
+});
+
+describe('토큰 상한', () => {
+  it('2개면 승패가 갈리므로 그보다 많이 놓지 않는다', () => {
+    let n = notes();
+    for (let i = 0; i < 3; i++) n = adjustToken(n, 'white', 'interception', 1);
+    expect(n.tokens.white.interception).toBe(MAX_TOKENS);
+    expect(MAX_TOKENS).toBe(2);
   });
 });
 

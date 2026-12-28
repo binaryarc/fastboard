@@ -32,6 +32,8 @@ export interface TichuNotes {
   rounds: TichuRound[];
   /** 지금 적고 있는 라운드 */
   draft: TichuRound;
+  /** 지난 라운드를 고치는 동안 미뤄 둔 라운드. 앞쪽부터 차례로 다시 적는다 */
+  pending?: TichuRound[];
   startedAt: string;
 }
 
@@ -73,13 +75,20 @@ export const roundProblem = (r: TichuRound): string | null =>
 export function addRound(notes: TichuNotes): TichuNotes {
   const problem = roundProblem(notes.draft);
   if (problem) throw new RangeError(problem);
-  return { ...notes, rounds: [...notes.rounds, notes.draft], draft: emptyRound() };
+  const [next = emptyRound(), ...pending] = notes.pending ?? [];
+  return { ...notes, rounds: [...notes.rounds, notes.draft], draft: next, pending };
 }
 
-/** 마지막 라운드를 지우고 그 내용을 입력 칸으로 되돌린다 */
+const isBlank = (r: TichuRound) => JSON.stringify(r) === JSON.stringify(emptyRound());
+
+/** 마지막 라운드를 지우고 그 내용을 입력 칸으로 되돌린다. 적던 라운드는 미뤄 두었다가 다시 꺼낸다 */
 export function removeLastRound(notes: TichuNotes): TichuNotes {
   const last = notes.rounds.at(-1);
-  return last ? { ...notes, rounds: notes.rounds.slice(0, -1), draft: last } : notes;
+  if (!last) return notes;
+  const waiting = notes.pending ?? [];
+  // 뒤에 미뤄 둔 라운드가 있으면 빈 라운드도 자리를 지켜야 순서가 맞는다
+  const pending = isBlank(notes.draft) && waiting.length === 0 ? waiting : [notes.draft, ...waiting];
+  return { ...notes, rounds: notes.rounds.slice(0, -1), draft: last, pending };
 }
 
 /** 라운드마다 그 라운드까지의 누계 [0번 팀, 1번 팀] */
@@ -123,6 +132,7 @@ export function isTichuNotes(x: unknown): x is TichuNotes {
     n.players.length === PLAYERS &&
     Array.isArray(n.rounds) &&
     n.rounds.every(isRound) &&
-    isRound(n.draft)
+    isRound(n.draft) &&
+    (n.pending === undefined || (Array.isArray(n.pending) && n.pending.every(isRound)))
   );
 }

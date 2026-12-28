@@ -95,6 +95,23 @@ describe('라운드 기록과 승패', () => {
     expect(removeLastRound(make()).rounds).toHaveLength(0);
   });
 
+  it('지난 라운드를 고치는 동안 적던 라운드를 간직했다가 다시 꺼낸다', () => {
+    const typing = setCall(emptyRound(), 1);
+    let n = removeLastRound({ ...play([{ points: 65 }, { points: 30 }]), draft: typing });
+    expect(n.draft.points).toBe(30);
+    // 두 번 연달아 되돌려도 앞서 꺼낸 라운드가 남는다
+    n = removeLastRound(n);
+    expect(n.draft.points).toBe(65);
+    n = addRound(n);
+    expect(n.draft.points).toBe(30);
+    n = addRound(n);
+    expect(n.rounds).toHaveLength(2);
+    expect(n.draft).toEqual(typing);
+    expect(isTichuNotes(JSON.parse(JSON.stringify(removeLastRound(n))))).toBe(true);
+    // 적던 것이 없으면 빈 라운드를 쌓지 않는다
+    expect(addRound(removeLastRound(play([{ points: 65 }]))).draft).toEqual(emptyRound());
+  });
+
   it('1000점에 닿은 팀이 이기고, 둘 다 닿으면 높은 팀, 같으면 무승부', () => {
     const win = (first: number) => ({ first, double: true, calls: [0, 0, 0, 0].map((_, i) => (i === first ? 200 : 0)) as TichuRound['calls'] });
     expect(matchResult(play([win(0), win(0)]))).toEqual({ status: 'ongoing' });
@@ -117,6 +134,7 @@ describe('isTichuNotes', () => {
     expect(isTichuNotes(JSON.parse(JSON.stringify(n)))).toBe(true);
     expect(isTichuNotes({ ...n, players: ['a'] })).toBe(false);
     expect(isTichuNotes({ ...n, rounds: [{}] })).toBe(false);
+    expect(isTichuNotes({ ...n, pending: [{}] })).toBe(false);
     expect(isTichuNotes(null)).toBe(false);
   });
 });

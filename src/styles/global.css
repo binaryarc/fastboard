@@ -123,6 +123,9 @@ figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 6px; line-heigh
 .pad-date { font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .pad-sub { font-size: 0.95rem; margin: 6px 0 8px; color: var(--muted); font-weight: 700; }
 
+/* 지금 적는 칸 강조. 칸 종류별 배경 규칙보다 우선해야 한다(막대 입력은 제 초점 표시를 쓴다) */
+.sheet input:not([type='range']):focus { outline: none; background: #fff7c7; }
+
 /* 이름 적는 줄(밑줄만 있는 입력칸) */
 .sheet input[type='text'] {
   width: 100%; min-height: var(--tap); padding: 8px 4px; font: inherit; font-size: 1.1rem;
@@ -130,7 +133,6 @@ figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 6px; line-heigh
   background: transparent; color: var(--sheet-ink);
 }
 .sheet input[type='text']::placeholder { color: #b4b0a5; }
-.sheet input:focus { outline: none; background: #fff7c7; }
 .players { padding-left: 1.8rem; display: grid; gap: 2px; margin: 0; }
 .players li::marker { color: var(--muted); font-weight: 700; }
 
@@ -169,6 +171,11 @@ figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 6px; line-heigh
 }
 .pad tfoot td.winner .total { border: 2.5px solid var(--sheet-red); transform: rotate(-4deg); }
 .pad tfoot td small { display: block; color: var(--muted); font-size: 0.75rem; line-height: 1.2; }
+
+.tie { border: 0; padding: 0; margin: 12px 0; }
+.tie legend { padding: 0; font-weight: 700; }
+.tie legend small { color: var(--muted); font-weight: 400; }
+.tie label { display: grid; grid-template-columns: 1fr 6em; align-items: center; gap: 12px; border-bottom: 1.5px solid var(--sheet-rule); }
 
 .result { list-style: none; padding: 0; margin: 0; }
 .result li {
@@ -215,7 +222,6 @@ figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 6px; line-heigh
   width: 100%; min-height: 44px; border: 0; padding: 0; background: transparent; text-align: center;
   font: inherit; font-size: 1.3rem; font-weight: 700; color: var(--sheet-ink);
 }
-.sheet input.digit:focus, .sheet input.clue:focus { outline: none; background: #fff7c7; }
 
 .keyword-grid { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--sheet-rule); }
 .keyword-grid > div { border-left: 1px solid var(--sheet-rule); min-height: 7em; padding: 0 0 6px; }
@@ -253,6 +259,8 @@ figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 6px; line-heigh
 }
 .game-menu summary::-webkit-details-marker { display: none; }
 .game-menu summary::after { content: '▾'; font-size: 0.8em; }
+/* 열려 있는 동안 화면 전체를 덮어, 바깥을 누르면 뒤의 카드 대신 메뉴 버튼이 눌려 닫힌다 */
+.game-menu[open] summary::before { content: ''; position: fixed; inset: 0; cursor: default; }
 .game-menu summary:hover { background: rgb(255 255 255 / 0.12); }
 .game-menu[open] summary { background: var(--bar-ink); color: var(--bar); border-color: var(--bar-ink); }
 .game-menu ul { color: var(--ink); }
@@ -602,6 +610,9 @@ dialog.demo {
   box-shadow: 0 20px 60px rgb(0 0 0 / 0.5);
 }
 dialog.demo::backdrop { background: rgb(10 12 14 / 0.7); }
+/* 단계마다 높이가 달라져도 '다음 턴' 버튼이 같은 자리에 있게 아래쪽을 고정하고 위로 늘어나게 한다 */
+dialog.demo { margin: auto auto max(8px, env(safe-area-inset-bottom)); }
+@media (min-width: 700px) { dialog.demo { margin-bottom: max(8px, calc((100dvh - 620px) / 2)); } }
 .demo-head { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid #e3ddd0; }
 .demo-head strong { flex: 1; min-width: 0; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .demo-count { font-variant-numeric: tabular-nums; color: #646a66; font-size: 0.9rem; }

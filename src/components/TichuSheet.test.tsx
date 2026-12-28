@@ -72,4 +72,24 @@ describe('TichuSheet', () => {
     render(<TichuSheet gameName="티츄" />);
     expect(total(0)).toBe('1200');
   });
+
+  it('끝난 판에서 새 게임을 누르면 두 팀 점수를 최근 기록에 남긴다', () => {
+    start();
+    for (let i = 0; i < 5; i++) {
+      click('1등 곰');
+      click(/원투/);
+      click('라운드 기록');
+    }
+    click('새 게임');
+    expect(screen.getByText('최근 기록 1판')).toBeTruthy();
+    expect(document.querySelector('.history li')?.textContent).toContain('나·곰 1000 · 여우·고양이 0');
+  });
+
+  it('진행 중에 초기화한 판은 최근 기록에 남기지 않는다', () => {
+    start();
+    click('1등 곰');
+    click('라운드 기록');
+    click('초기화');
+    expect(screen.queryByText(/최근 기록/)).toBeNull();
+  });
 });

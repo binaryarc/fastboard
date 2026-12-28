@@ -1,6 +1,7 @@
 // 티츄 점수표(Preact island). 계산은 lib/notes/tichu, 저장은 lib/score/storage에만 위임한다.
 // 두 팀 카드 점수의 합이 늘 100점이라 막대 하나로 나눠 적는다.
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useMemo, useState } from 'preact/hooks';
+import { rankPlayers } from '../lib/score/engine';
 import {
   MAX_POINTS,
   MIN_POINTS,
@@ -21,8 +22,10 @@ import {
   type TichuNotes,
   type TichuRound,
 } from '../lib/notes/tichu';
-import { browserKV, clearNotes, loadNotes, saveNotes } from '../lib/score/storage';
+import { clearNotes, loadNotes, saveNotes } from '../lib/score/storage';
+import RecentGames, { keepResult } from './RecentGames';
 import { useWakeLock } from './ScoreSheet';
+import { useStored } from './useStored';
 
 const GAME_ID = 'tichu';
 const DEFAULT_NAMES = ['나', '왼쪽', '짝', '오른쪽'];
@@ -35,33 +38,34 @@ interface Props {
 const signed = (n: number) => (n > 0 ? `+${n}` : String(n));
 
 export default function TichuSheet({ gameName }: Props) {
-  const [notes, setNotes] = useState<TichuNotes | null>(null);
+  const { value: notes, saveFailed, persist, clear } = useStored<TichuNotes>(GAME_ID, {
+    load: (kv) => loadNotes(kv, GAME_ID, isTichuNotes),
+    save: (kv, next) => saveNotes(kv, GAME_ID, next),
+    clear: (kv) => clearNotes(kv, GAME_ID),
+  });
   const [names, setNames] = useState<string[]>(() => Array(4).fill(''));
-  const [saveFailed, setSaveFailed] = useState(false);
-
-  // 하이드레이션 후 진행 중이던 점수표 복원
-  useEffect(() => {
-    const kv = browserKV();
-    const saved = kv && loadNotes(kv, GAME_ID, isTichuNotes);
-    if (saved) setNotes(saved);
-  }, []);
 
   const totals = useMemo(() => (notes ? runningTotals(notes) : []), [notes]);
   const result = useMemo(() => (notes ? matchResult(notes) : null), [notes]);
   const over = result !== null && result.status !== 'ongoing';
   useWakeLock(notes !== null && !over);
 
-  const persist = (next: TichuNotes) => {
-    setNotes(next);
-    const kv = browserKV();
-    setSaveFailed(kv ? !saveNotes(kv, GAME_ID, next) : true);
+  const reset = () => {
+    if (confirm('점수표를 모두 지울까요?')) clear();
   };
 
-  const reset = () => {
-    if (!over && !confirm('점수표를 모두 지울까요?')) return;
-    const kv = browserKV();
-    if (kv) clearNotes(kv, GAME_ID);
-    setNotes(null);
+  /** 끝난 판을 최근 기록에 남기고 새 판을 준비한다 */
+  const newGame = (saved: TichuNotes, teams: string[], final: [number, number]) => {
+    const kept = keepResult({
+      gameId: GAME_ID,
+      gameName,
+      players: teams,
+      totals: final,
+      ranks: rankPlayers(final),
+      // 끝난 시각은 따로 적지 않는다. 며칠 뒤에 새 게임을 눌러도 날짜가 맞도록 시작한 날을 쓴다
+      endedAt: saved.startedAt,
+    });
+    if (kept || confirm('결과를 최근 기록에 저장하지 못했습니다. 그래도 지울까요?')) clear();
   };
 
   const padHead = (date?: string) => (
@@ -102,6 +106,7 @@ export default function TichuSheet({ gameName }: Props) {
         >
           시작
         </button>
+        <RecentGames gameId={GAME_ID} />
       </section>
     );
   }
@@ -109,7 +114,7 @@ export default function TichuSheet({ gameName }: Props) {
   const draft = notes.draft;
   const edit = (next: TichuRound) => persist({ ...notes, draft: next });
   const teamNames = [0, 1].map((t) => `${notes.players[t]}·${notes.players[t + 2]}`);
-  const last = totals.at(-1) ?? [0, 0];
+  const last: [number, number] = totals.at(-1) ?? [0, 0];
   const preview = roundScore(draft);
   const problem = roundProblem(draft);
 
@@ -244,7 +249,7 @@ export default function TichuSheet({ gameName }: Props) {
       )}
       <div class="actions">
         {over && (
-          <button class="primary" onClick={reset}>
+          <button class="primary" onClick={() => newGame(notes, teamNames, last)}>
             새 게임
           </button>
         )}

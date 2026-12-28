@@ -1,26 +1,23 @@
 // 점수표 UI(Preact island). 계산은 lib/score/engine, 저장은 lib/score/storage에만 위임한다.
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import {
   MAX_PLAYERS,
   addRound,
+  breakTie,
   createSheet,
   parseScore,
   rankPlayers,
   removeLastRound,
   setValue,
+  tiedLeaders,
   totals,
   type ScoringDef,
   type Sheet,
 } from '../lib/score/engine';
-import {
-  archiveGame,
-  browserKV,
-  clearSession,
-  loadHistory,
-  loadSession,
-  saveSession,
-  type HistoryEntry,
-} from '../lib/score/storage';
+import { clearSession, loadSession, saveSession, type HistoryEntry, type Session } from '../lib/score/storage';
+import NumberInput from './NumberInput';
+import RecentGames, { keepResult } from './RecentGames';
+import { useStored } from './useStored';
 
 interface Props {
   gameId: string;
@@ -30,7 +27,12 @@ interface Props {
   maxPlayers: number;
 }
 
-type Phase = { kind: 'setup' } | { kind: 'play' } | { kind: 'done'; entry: HistoryEntry };
+/** 끝낸 뒤 화면. archived가 false면 최근 기록에 저장하지 못해 점수표를 남겨 둔 상태 */
+interface Done {
+  entry: HistoryEntry;
+  archived: boolean;
+  tieBroken: boolean;
+}
 
 /** 플레이 중 화면 꺼짐 방지. 미지원 브라우저는 조용히 무시 */
 export function useWakeLock(active: boolean) {
@@ -54,34 +56,51 @@ export function useWakeLock(active: boolean) {
 
 export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxPlayers }: Props) {
   const max = Math.min(maxPlayers, MAX_PLAYERS);
-  const [phase, setPhase] = useState<Phase>({ kind: 'setup' });
-  const [names, setNames] = useState<string[]>(() => Array(Math.max(minPlayers, 2)).fill(''));
-  const [sheet, setSheet] = useState<Sheet | null>(null);
-  const [previous, setPrevious] = useState<Sheet | null>(null);
-  const [history, setHistory] = useState<HistoryEntry[]>([]);
-  const [saveFailed, setSaveFailed] = useState(false);
+  const blankNames = () => Array<string>(Math.max(minPlayers, 2)).fill('');
+  const [names, setNames] = useState<string[]>(blankNames);
+  const [done, setDone] = useState<Done | null>(null);
+  /** 동점 확인 화면에 적는 값: 기준 id → 플레이어별 값. null이면 그 화면이 아니다 */
+  const [tieValues, setTieValues] = useState<Record<string, (number | null)[]> | null>(null);
+  const [reverted, setReverted] = useState(false);
+  /** 지금 고치는 칸과 고치기 전 판. 글자를 칠 때마다 저장해도 되돌리기는 칸 단위로 하기 위한 것 */
+  const editing = useRef<{ cell: string; from: Session } | null>(null);
 
-  // 하이드레이션 후 진행 중이던 판 복원
-  useEffect(() => {
-    const kv = browserKV();
-    if (!kv) return;
-    setHistory(loadHistory(kv).filter((h) => h.gameId === gameId));
-    const s = loadSession(kv, gameId);
-    if (s) {
-      setSheet(s.current);
-      setPrevious(s.previous);
-      setPhase({ kind: 'play' });
-    }
-  }, [gameId]);
+  const { value: session, latest, saveFailed, persist, clear } = useStored<Session>(
+    gameId,
+    {
+      load: (kv) => loadSession(kv, gameId),
+      save: saveSession,
+      clear: (kv) => clearSession(kv, gameId),
+    },
+    () => {
+      editing.current = null;
+      setDone(null);
+      setTieValues(null);
+    },
+  );
+  const sheet = session?.current ?? null;
+  const previous = session?.previous ?? null;
 
-  useWakeLock(phase.kind === 'play');
+  useWakeLock(sheet !== null && done === null);
 
-  /** 화면 상태와 저장소를 함께 갱신. 저장 실패는 경고로 알린다(데이터 유실 방지) */
-  const persist = (current: Sheet, prev: Sheet | null) => {
-    setSheet(current);
-    setPrevious(prev);
-    const kv = browserKV();
-    setSaveFailed(kv ? !saveSession(kv, { current, previous: prev }) : true);
+  /** 버튼으로 판을 바꾼다(칸 입력은 typeScore) */
+  const change = (current: Sheet, prev: Sheet | null) => {
+    editing.current = null;
+    setReverted(false);
+    persist({ current, previous: prev });
+  };
+
+  const typeScore = (rowId: string, player: number, v: number | null) => {
+    const now = latest.current;
+    if (!now) return;
+    const cell = `${rowId}:${player}`;
+    if (editing.current?.cell !== cell) editing.current = { cell, from: now };
+    const { from } = editing.current;
+    persist(
+      from.current.values[rowId][player] === v
+        ? from
+        : { current: setValue(from.current, rowId, player, v), previous: from.current },
+    );
   };
 
   const totalScores = useMemo(() => (sheet ? totals(sheet) : []), [sheet]);
@@ -89,6 +108,8 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
     () => (sheet ? rankPlayers(totalScores, sheet.lowerIsBetter) : []),
     [sheet, totalScores],
   );
+  const tieBreaks = (scoring.type === 'categories' && scoring.tieBreaks) || [];
+  const tied = tiedLeaders(ranks);
   // 행 id → 색 띠. 시트에는 저장하지 않고 게임 정의에서 매번 읽는다(저장 형식 v1 유지)
   const rowColor = useMemo<Record<string, string>>(
     () =>
@@ -111,41 +132,43 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
   );
 
   const start = () => {
-    persist(createSheet(gameId, scoring, names, new Date().toISOString()), null);
-    setPhase({ kind: 'play' });
+    setDone(null);
+    setTieValues(null);
+    change(createSheet(gameId, scoring, names, new Date().toISOString()), null);
   };
 
   const finish = () => {
     if (!sheet || !confirm('게임을 끝내고 결과를 기록할까요?')) return;
+    if (tied.length > 0 && tieBreaks.length > 0) {
+      setTieValues(Object.fromEntries(tieBreaks.map((b) => [b.id, sheet.players.map(() => null)])));
+    } else record(sheet, ranks);
+  };
+
+  /** 결과를 최근 기록에 남긴다. 저장에 성공했을 때만 진행 중인 판을 지운다 */
+  const record = (final: Sheet, finalRanks: number[]) => {
     const entry: HistoryEntry = {
       gameId,
       gameName,
-      players: sheet.players,
+      players: final.players,
       totals: totalScores,
-      ranks,
+      ranks: finalRanks,
       endedAt: new Date().toISOString(),
     };
-    const kv = browserKV();
-    if (kv) {
-      archiveGame(kv, entry);
-      clearSession(kv, gameId);
-      setHistory(loadHistory(kv).filter((h) => h.gameId === gameId));
-    }
-    setPhase({ kind: 'done', entry });
+    const archived = keepResult(entry);
+    if (archived) clear();
+    setTieValues(null);
+    setDone({ entry, archived, tieBroken: tiedLeaders(finalRanks).length < tied.length });
   };
 
-  const reset = (keepPlayers: boolean) => {
-    if (phase.kind === 'play' && !confirm('진행 중인 점수를 지울까요?')) return;
-    const kv = browserKV();
-    if (kv) clearSession(kv, gameId);
-    if (keepPlayers && sheet) setNames(sheet.players);
-    setSheet(null);
-    setPrevious(null);
-    setPhase({ kind: 'setup' });
+  const reset = (nextNames: string[]) => {
+    clear();
+    setNames(nextNames);
+    setDone(null);
+    setReverted(false);
   };
 
-  if (phase.kind === 'done') {
-    const { entry } = phase;
+  if (done) {
+    const { entry, archived, tieBroken } = done;
     const order = entry.players.map((_, i) => i).sort((a, b) => entry.ranks[a] - entry.ranks[b]);
     return (
       <section class="sheet pad" aria-live="polite">
@@ -160,17 +183,24 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
             </li>
           ))}
         </ol>
+        {tieBroken && <p class="muted">점수가 같아 {tieBreaks.map((b) => b.label).join(', ')} 순으로 비교했습니다.</p>}
+        {!archived && (
+          <p class="warn" role="alert">
+            이 결과를 최근 기록에 저장하지 못했습니다. 점수표는 지우지 않고 남겨 두었습니다.
+          </p>
+        )}
         <div class="actions">
-          <button class="primary" onClick={() => reset(true)}>
+          <button class="primary" onClick={() => reset(entry.players)}>
             같은 멤버로 다시
           </button>
-          <button onClick={() => reset(false)}>새 게임</button>
+          <button onClick={() => reset(blankNames())}>새 게임</button>
+          {!archived && <button onClick={() => setDone(null)}>점수표로 돌아가기</button>}
         </div>
       </section>
     );
   }
 
-  if (phase.kind === 'setup' || !sheet) {
+  if (!sheet) {
     return (
       <section class="sheet pad">
         {padHead()}
@@ -207,19 +237,51 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
             시작
           </button>
         </div>
-        {history.length > 0 && (
-          <details class="history">
-            <summary>최근 기록 {history.length}판</summary>
-            <ul>
-              {history.map((h) => (
-                <li key={h.endedAt}>
-                  <time dateTime={h.endedAt}>{new Date(h.endedAt).toLocaleDateString('ko-KR')}</time>{' '}
-                  {h.players.map((p, i) => `${p} ${h.totals[i]}`).join(' · ')}
-                </li>
-              ))}
-            </ul>
-          </details>
-        )}
+        <RecentGames gameId={gameId} />
+      </section>
+    );
+  }
+
+  if (tieValues) {
+    const asked = tieBreaks.filter((b) => !sheet.values[b.id]);
+    const keys = tieBreaks.map((b) => ({
+      // 점수 항목의 빈칸은 합계와 똑같이 0으로 본다
+      values: sheet.values[b.id]?.map((v) => v ?? 0) ?? tieValues[b.id],
+      lowerIsBetter: b.lowerIsBetter,
+    }));
+    return (
+      <section class="sheet pad">
+        {padHead(sheet.startedAt)}
+        <h2 class="pad-sub">1위가 {tied.length}명입니다</h2>
+        <p class="muted">아래를 모두 적으면 게임 규칙대로 순위를 가립니다. 비워 두면 공동 1위로 기록합니다.</p>
+        {asked.map((b) => (
+          <fieldset key={b.id} class="tie">
+            <legend>
+              {b.label} <small>({b.lowerIsBetter ? '적은' : '많은'} 사람이 이김)</small>
+            </legend>
+            {tied.map((p) => (
+              <label key={p}>
+                <span>{sheet.players[p]}</span>
+                <NumberInput
+                  inputMode="numeric"
+                  min={0}
+                  value={tieValues[b.id][p]}
+                  parse={parseScore}
+                  aria-label={`${sheet.players[p]} ${b.label}`}
+                  onValue={(v) =>
+                    setTieValues((prev) => prev && { ...prev, [b.id]: prev[b.id].map((old, i) => (i === p ? v : old)) })
+                  }
+                />
+              </label>
+            ))}
+          </fieldset>
+        ))}
+        <div class="actions">
+          <button class="primary" onClick={() => record(sheet, breakTie(ranks, keys))}>
+            결과 보기
+          </button>
+          <button onClick={() => setTieValues(null)}>점수표로 돌아가기</button>
+        </div>
       </section>
     );
   }
@@ -257,18 +319,15 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
                 </th>
                 {sheet.players.map((p, i) => (
                   <td key={i}>
-                    <input
-                      type="number"
+                    <NumberInput
                       step={1}
-                      value={sheet.values[row.id][i] ?? ''}
+                      value={sheet.values[row.id][i]}
+                      parse={parseScore}
                       aria-label={`${p} ${row.label}`}
-                      onChange={(e) => {
-                        const v = parseScore(e.currentTarget.value);
-                        if (v === 'invalid') {
-                          e.currentTarget.value = String(sheet.values[row.id][i] ?? '');
-                          return;
-                        }
-                        persist(setValue(sheet, row.id, i, v), sheet);
+                      onValue={(v) => typeScore(row.id, i, v)}
+                      onDone={(bad) => {
+                        editing.current = null;
+                        setReverted(bad);
                       }}
                     />
                   </td>
@@ -289,16 +348,21 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
           </tfoot>
         </table>
       </div>
+      {reverted && (
+        <p class="notice" role="status">
+          정수만 적을 수 있어 적기 전 점수로 되돌렸습니다. 음수는 -30처럼 적습니다.
+        </p>
+      )}
       <div class="actions">
-        <button disabled={!previous} onClick={() => previous && persist(previous, null)}>
+        <button disabled={!previous} onClick={() => previous && change(previous, null)}>
           되돌리기
         </button>
         {sheet.kind === 'rounds' && (
           <>
-            <button onClick={() => persist(addRound(sheet), sheet)}>+ 라운드</button>
+            <button onClick={() => change(addRound(sheet), sheet)}>+ 라운드</button>
             <button
               disabled={sheet.rows.length <= 1}
-              onClick={() => persist(removeLastRound(sheet), sheet)}
+              onClick={() => change(removeLastRound(sheet), sheet)}
             >
               − 라운드
             </button>
@@ -307,7 +371,7 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
         <button class="primary" onClick={finish}>
           게임 종료
         </button>
-        <button class="ghost" onClick={() => reset(false)}>
+        <button class="ghost" onClick={() => confirm('진행 중인 점수를 지울까요?') && reset(names)}>
           초기화
         </button>
       </div>

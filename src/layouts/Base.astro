@@ -110,12 +110,10 @@ const games = (await getCollection('games')).sort((a, b) => a.data.name.localeCo
         <a href="https://github.com/binaryarc/fastboard">GitHub</a>
       </p>
     </footer>
-    {
-      import.meta.env.PROD && (
-        <script is:inline>
-          if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
-        </script>
-      )
-    }
+    <script>
+      import { closeMenuOnEscape, setupOffline } from '../lib/page';
+      closeMenuOnEscape(document.querySelector<HTMLDetailsElement>('.game-menu')!);
+      if (import.meta.env.PROD) setupOffline();
+    </script>
   </body>
 </html>

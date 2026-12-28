@@ -490,6 +490,9 @@
         "hint": "새 아래 카드 1장당 1점",
         "color": "#6b5b95"
       }
+    ],
+    "tieBreaks": [
+      { "id": "unusedFood", "label": "쓰지 않은 먹이 토큰 수" }
     ]
   },
   "buyUrl": "https://link.coupang.com/a/jNkhdZlZLg",

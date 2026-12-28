@@ -304,6 +304,9 @@
         "hint": "길드 카드의 조건 점수",
         "color": "#7b4fa0"
       }
+    ],
+    "tieBreaks": [
+      { "id": "coinCount", "label": "남은 주화 개수" }
     ]
   },
   "buyUrl": "https://link.coupang.com/a/jNjVSQk12i",

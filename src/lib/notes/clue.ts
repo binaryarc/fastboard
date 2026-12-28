@@ -92,7 +92,8 @@ export function createClueNotes(names: string[], edition: Edition, cardNames: st
 }
 
 const NEXT: Record<Mark, Mark> = { '': 'no', no: 'yes', yes: 'maybe', maybe: '' };
-export const nextMark = (m: Mark): Mark => NEXT[m];
+/** 눌렀을 때의 다음 표시. 자동 ?는 지워도 다시 붙으므로 빈칸에서 누른 것으로 본다 */
+export const nextMark = (m: Mark, auto = false): Mark => NEXT[auto && m === 'maybe' ? '' : m];
 
 export function setMark(notes: ClueNotes, card: number, column: number, mark: Mark): ClueNotes {
   if (notes.marks[card]?.[column] === undefined) throw new RangeError(`없는 칸: ${card}, ${column}`);

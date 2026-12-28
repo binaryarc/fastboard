@@ -7,8 +7,16 @@ export type ScoringDef =
       /** color: 기록지 행 색 띠(CSS 색). 화면 표시용이며 계산에는 쓰지 않는다 */
       categories: { id: string; label: string; hint?: string; color?: string }[];
       lowerIsBetter?: boolean;
+      tieBreaks?: TieBreak[];
     }
   | { type: 'rounds'; defaultRounds: number; lowerIsBetter?: boolean };
+
+/** 1위가 여럿일 때 순서대로 비교할 값. id가 점수 항목과 같으면 그 항목의 점수를 쓰고, 다르면 끝날 때 묻는다 */
+export interface TieBreak {
+  id: string;
+  label: string;
+  lowerIsBetter?: boolean;
+}
 
 export interface Row {
   id: string;
@@ -111,6 +119,29 @@ export function rankPlayers(scores: number[], lowerIsBetter = false): number[] {
   return scores.map(
     (s) => scores.filter((o) => (lowerIsBetter ? o < s : o > s)).length + 1,
   );
+}
+
+/** 공동 1위인 사람들의 번호. 1위가 한 명이면 빈 배열 */
+export function tiedLeaders(ranks: number[]): number[] {
+  const leaders = ranks.flatMap((r, i) => (r === 1 ? [i] : []));
+  return leaders.length > 1 ? leaders : [];
+}
+
+/** 공동 1위를 기준 순서대로 가려 순위를 다시 매긴다. 한 명이라도 값이 비면 그 기준부터는 쓰지 않는다 */
+export function breakTie(
+  ranks: number[],
+  keys: { values: (number | null)[]; lowerIsBetter?: boolean }[],
+): number[] {
+  const tied = tiedLeaders(ranks);
+  const blank = keys.findIndex((k) => tied.some((p) => k.values[p] === null));
+  const usable = blank < 0 ? keys : keys.slice(0, blank);
+  const beats = (a: number, b: number) => {
+    const key = usable.find((k) => k.values[a] !== k.values[b]);
+    if (!key) return false;
+    const diff = (key.values[a] ?? 0) - (key.values[b] ?? 0);
+    return key.lowerIsBetter ? diff < 0 : diff > 0;
+  };
+  return ranks.map((r, i) => (tied.includes(i) ? 1 + tied.filter((o) => beats(o, i)).length : r));
 }
 
 /** 입력 문자열 → 숫자. 빈 칸은 null, 정수가 아니거나 범위 밖이면 'invalid' */

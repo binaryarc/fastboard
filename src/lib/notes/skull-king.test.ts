@@ -65,6 +65,19 @@ describe('skull king notes', () => {
     expect(runningTotals(n)[9][0]).toBe(80);
   });
 
+  it('받은 카드를 줄이면 그 수보다 큰 예측·획득은 비워 다시 적게 한다', () => {
+    let n = createSkullKingNotes(['A', 'B'], now);
+    n = setEntry(n, 3, 0, { bid: 3, tricks: 3 });
+    n = setEntry(n, 3, 1, { bid: 2, tricks: 0, bonus: 20 });
+    n = setEntry(n, 4, 0, { bid: 4, tricks: 4 });
+    n = setDealt(n, 3, 2);
+    expect(n.entries[2]).toEqual([
+      { bid: null, tricks: null, bonus: 0 },
+      { bid: 2, tricks: 0, bonus: 20 },
+    ]);
+    expect(n.entries[3][0].bid).toBe(4);
+  });
+
   it('예측·획득은 0~받은 카드 수 안으로 자르고, 원본은 바꾸지 않는다', () => {
     const n = createSkullKingNotes(['A', 'B'], now);
     const m = setEntry(n, 3, 0, { bid: 9, tricks: -1 });

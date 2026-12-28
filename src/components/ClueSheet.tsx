@@ -1,6 +1,6 @@
 // 클루 추리 노트(Preact island). 추론은 lib/notes/clue, 저장은 lib/score/storage에만 위임한다.
 // 한 사람이 자기 휴대폰을 추리 노트 한 장처럼 쓴다. 흐린 표시는 자동으로 채운 것이다.
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useMemo, useState } from 'preact/hooks';
 import {
   CLUE_EDITIONS,
   GROUPS,
@@ -19,8 +19,9 @@ import {
   type Edition,
   type Mark,
 } from '../lib/notes/clue';
-import { browserKV, clearNotes, loadNotes, saveNotes } from '../lib/score/storage';
+import { clearNotes, loadNotes, saveNotes } from '../lib/score/storage';
 import { useWakeLock } from './ScoreSheet';
+import { useStored } from './useStored';
 
 const GAME_ID = 'clue';
 const SYMBOL: Record<Mark, string> = { yes: 'O', no: '×', maybe: '?', '': '' };
@@ -37,32 +38,22 @@ const defaultName = (i: number) => (i === 0 ? '나' : `${i + 1}번`);
 const cardsOf = (g: (typeof GROUPS)[number]) => Array.from({ length: g.count }, (_, i) => g.start + i);
 
 export default function ClueSheet({ gameName }: Props) {
-  const [notes, setNotes] = useState<ClueNotes | null>(null);
+  const { value: notes, saveFailed, persist, clear } = useStored<ClueNotes>(GAME_ID, {
+    load: (kv) => loadNotes(kv, GAME_ID, isClueNotes),
+    save: (kv, next) => saveNotes(kv, GAME_ID, next),
+    clear: (kv) => clearNotes(kv, GAME_ID),
+  });
   const [picking, setPicking] = useState(false);
   const [edition, setEdition] = useState<Edition>('new');
   const [names, setNames] = useState<string[]>(() => Array(4).fill(''));
   const [cardNames, setCardNames] = useState<string[]>(() => Array(CLUE_EDITIONS.new.names.length).fill(''));
-  const [saveFailed, setSaveFailed] = useState(false);
   // 적는 중인 추리. 값은 select의 value(빈 문자열 = 아직 고르지 않음)
   const [asker, setAsker] = useState(0);
   const [cards, setCards] = useState(['', '', '']);
   const [shower, setShower] = useState('');
   const [seen, setSeen] = useState('');
 
-  // 하이드레이션 후 적던 노트 복원
-  useEffect(() => {
-    const kv = browserKV();
-    const saved = kv && loadNotes(kv, GAME_ID, isClueNotes);
-    if (saved) setNotes(saved);
-  }, []);
-
   useWakeLock(notes !== null);
-
-  const persist = (next: ClueNotes) => {
-    setNotes(next);
-    const kv = browserKV();
-    setSaveFailed(kv ? !saveNotes(kv, GAME_ID, next) : true);
-  };
 
   const d = useMemo(() => (notes ? deduce(notes) : null), [notes]);
 
@@ -74,9 +65,7 @@ export default function ClueSheet({ gameName }: Props) {
 
   const reset = () => {
     if (!confirm('추리 노트를 모두 지울까요?')) return;
-    const kv = browserKV();
-    if (kv) clearNotes(kv, GAME_ID);
-    setNotes(null);
+    clear();
     setPicking(false);
     setAsker(0);
     clearDraft();
@@ -208,7 +197,8 @@ export default function ClueSheet({ gameName }: Props) {
   const tap = (card: number, col: number) => {
     if (col === 0) return persist(toggleHand(notes, card));
     if (col === seats) return persist(setMark(notes, card, col, notes.marks[card][col] === 'yes' ? '' : 'yes'));
-    persist(setMark(notes, card, col, nextMark(d.cells[card][col])));
+    const mark = d.cells[card][col];
+    persist(setMark(notes, card, col, nextMark(mark, notes.marks[card][col] === '')));
   };
 
   const showerSeat = shower === '' || shower === NOBODY ? null : Number(shower);

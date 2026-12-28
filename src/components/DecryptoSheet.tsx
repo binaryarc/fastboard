@@ -1,9 +1,10 @@
 // 디크립토 노트 시트(Preact island). 규칙·계산은 lib/notes/decrypto, 저장은 lib/score/storage에만 위임한다.
 // 한 팀이 휴대폰 1대로 노트 시트 1장을 함께 본다는 전제(종이 노트 시트와 같은 쓰임).
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useMemo, useState } from 'preact/hooks';
 import {
   CLUES_PER_ROUND,
   MAX_ROUNDS,
+  MAX_TOKENS,
   adjustToken,
   createDecryptoNotes,
   isDecryptoNotes,
@@ -18,8 +19,10 @@ import {
   type TeamColor,
   type TokenKind,
 } from '../lib/notes/decrypto';
-import { browserKV, clearNotes, loadNotes, saveNotes } from '../lib/score/storage';
+import { clearNotes, loadNotes, saveNotes } from '../lib/score/storage';
+import NumberInput from './NumberInput';
 import { useWakeLock } from './ScoreSheet';
+import { useStored } from './useStored';
 
 const GAME_ID = 'decrypto';
 const COLOR_NAME: Record<TeamColor, string> = { white: '흰', black: '검은' };
@@ -30,38 +33,25 @@ interface Props {
 }
 
 export default function DecryptoSheet({ gameName }: Props) {
-  const [notes, setNotes] = useState<DecryptoNotes | null>(null);
+  const { value: notes, saveFailed, persist, clear } = useStored<DecryptoNotes>(GAME_ID, {
+    load: (kv) => loadNotes(kv, GAME_ID, isDecryptoNotes),
+    save: (kv, next) => saveNotes(kv, GAME_ID, next),
+    clear: (kv) => clearNotes(kv, GAME_ID),
+  });
   const [teamName, setTeamName] = useState('');
   const [color, setColor] = useState<TeamColor>('white');
-  const [side, setSide] = useState<TeamColor>('white');
+  /** 고른 면. 고르기 전에는 우리 팀 면을 보여 준다 */
+  const [picked, setPicked] = useState<TeamColor | null>(null);
+  const side = picked ?? notes?.ourColor ?? 'white';
   const [result, setResult] = useState<Outcome | null>(null);
-  const [saveFailed, setSaveFailed] = useState(false);
-
-  // 하이드레이션 후 진행 중이던 노트 복원
-  useEffect(() => {
-    const kv = browserKV();
-    const saved = kv && loadNotes(kv, GAME_ID, isDecryptoNotes);
-    if (saved) {
-      setNotes(saved);
-      setSide(saved.ourColor);
-    }
-  }, []);
 
   useWakeLock(notes !== null && result === null);
-
-  const persist = (next: DecryptoNotes) => {
-    setNotes(next);
-    const kv = browserKV();
-    setSaveFailed(kv ? !saveNotes(kv, GAME_ID, next) : true);
-  };
 
   const columns = useMemo(() => (notes ? keywordClues(notes, side) : []), [notes, side]);
 
   const reset = () => {
     if (notes && result === null && !confirm('노트를 모두 지울까요?')) return;
-    const kv = browserKV();
-    if (kv) clearNotes(kv, GAME_ID);
-    setNotes(null);
+    clear();
     setResult(null);
   };
 
@@ -103,8 +93,9 @@ export default function DecryptoSheet({ gameName }: Props) {
         <button
           class="primary block"
           onClick={() => {
+            setPicked(null);
+            setResult(null);
             persist(createDecryptoNotes(teamName, color, new Date().toISOString()));
-            setSide(color);
           }}
         >
           시작
@@ -146,21 +137,15 @@ export default function DecryptoSheet({ gameName }: Props) {
   };
 
   const digitInput = (r: number, i: number, line: ClueLine, field: 'guess' | 'answer') => (
-    <input
+    <NumberInput
       type="text"
       inputMode="numeric"
       maxLength={1}
       class="digit"
-      value={line[field] ?? ''}
+      value={line[field]}
+      parse={parseDigit}
       aria-label={`${r + 1}라운드 단서 ${i + 1} ${field === 'guess' ? '추측' : '정답'}`}
-      onChange={(e) => {
-        const v = parseDigit(e.currentTarget.value);
-        if (v === 'invalid') {
-          e.currentTarget.value = String(line[field] ?? '');
-          return;
-        }
-        persist(setLine(notes, side, r, i, { [field]: v }));
-      }}
+      onValue={(v) => persist(setLine(notes, side, r, i, { [field]: v }))}
     />
   );
 
@@ -178,7 +163,7 @@ export default function DecryptoSheet({ gameName }: Props) {
 
       <div class="side-tabs" role="group" aria-label="노트 면 선택">
         {([notes.ourColor, otherColor(notes.ourColor)] as const).map((c) => (
-          <button key={c} class={`side-tab ${c}`} aria-pressed={side === c} onClick={() => setSide(c)}>
+          <button key={c} class={`side-tab ${c}`} aria-pressed={side === c} onClick={() => setPicked(c)}>
             {c === notes.ourColor ? '우리 팀 단서' : '상대 팀 단서'}
           </button>
         ))}
@@ -206,7 +191,7 @@ export default function DecryptoSheet({ gameName }: Props) {
                         maxLength={40}
                         value={line.clue}
                         aria-label={`${r + 1}라운드 단서 ${i + 1}`}
-                        onChange={(e) => persist(setLine(notes, side, r, i, { clue: e.currentTarget.value }))}
+                        onInput={(e) => persist(setLine(notes, side, r, i, { clue: e.currentTarget.value }))}
                       />
                     </td>
                     <td>{digitInput(r, i, line, 'guess')}</td>
@@ -255,6 +240,7 @@ export default function DecryptoSheet({ gameName }: Props) {
                 </button>
                 <button
                   aria-label={`${teamLabel(c)} ${TOKEN_NAME[kind]} +1`}
+                  disabled={notes.tokens[c][kind] >= MAX_TOKENS}
                   onClick={() => persist(adjustToken(notes, c, kind, 1))}
                 >
                   +

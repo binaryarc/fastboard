@@ -184,6 +184,11 @@ describe('nextMark·setMark', () => {
   it('누를 때마다 X → O → ? → 빈칸으로 돈다', () => {
     expect([nextMark(''), nextMark('no'), nextMark('yes'), nextMark('maybe')]).toEqual(['no', 'yes', 'maybe', '']);
   });
+  it('자동으로 붙은 ?는 빈칸처럼 다뤄, 누르면 X로 바뀐다', () => {
+    expect(nextMark('maybe', true)).toBe('no');
+    // 자동 X·O는 보이는 표시에서 다음으로 넘어간다
+    expect(nextMark('no', true)).toBe('yes');
+  });
   it('직접 적은 표시가 자동 표시보다 우선한다', () => {
     let n = make();
     n = setMark(n, 0, 1, 'yes');

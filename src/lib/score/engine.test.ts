@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import {
   addRound,
+  breakTie,
   createSheet,
   normalizePlayers,
   parseScore,
   rankPlayers,
   removeLastRound,
   setValue,
+  tiedLeaders,
   totals,
   type ScoringDef,
 } from './engine';
@@ -125,5 +127,28 @@ describe('parseScore', () => {
     expect(parseScore('abc')).toBe('invalid');
     expect(parseScore('1e3')).toBe('invalid');
     expect(parseScore('1000000')).toBe('invalid');
+  });
+});
+
+describe('동점 규칙', () => {
+  it('1위가 둘 이상일 때만 그 사람들을 알려 준다', () => {
+    expect(tiedLeaders([1, 1, 3])).toEqual([0, 1]);
+    expect(tiedLeaders([1, 2, 2])).toEqual([]);
+    expect(tiedLeaders([])).toEqual([]);
+  });
+
+  it('많은 쪽 또는 적은 쪽이 이기고, 나머지 순위는 그대로 둔다', () => {
+    expect(breakTie([1, 1, 3], [{ values: [2, 5, null] }])).toEqual([2, 1, 3]);
+    expect(breakTie([1, 1, 3], [{ values: [11, 13, null], lowerIsBetter: true }])).toEqual([1, 2, 3]);
+  });
+
+  it('첫 기준도 같으면 다음 기준으로 가리고, 끝까지 같으면 공동 1위', () => {
+    expect(breakTie([1, 1], [{ values: [3, 3] }, { values: [0, 10] }])).toEqual([2, 1]);
+    expect(breakTie([1, 1], [{ values: [3, 3] }, { values: [10, 10] }])).toEqual([1, 1]);
+    expect(breakTie([1, 1, 1], [{ values: [4, 4, 2] }])).toEqual([1, 1, 3]);
+  });
+
+  it('동점인 사람 중 한 명이라도 비워 두면 그 기준부터는 쓰지 않는다', () => {
+    expect(breakTie([1, 1], [{ values: [3, null] }, { values: [10, 0] }])).toEqual([1, 1]);
   });
 });

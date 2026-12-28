@@ -103,6 +103,11 @@ const games = defineCollection({
         type: z.literal('categories'),
         categories: z.array(category).min(1),
         lowerIsBetter: z.boolean().optional(),
+        // 1위가 여럿일 때 순서대로 비교할 값. id가 항목(categories)과 같으면 그 점수를 쓰고, 다르면 끝날 때 묻는다
+        tieBreaks: z
+          .array(z.object({ id: z.string(), label: z.string().max(20), lowerIsBetter: z.boolean().optional() }))
+          .min(1)
+          .optional(),
       }),
       z.object({
         type: z.literal('rounds'),
