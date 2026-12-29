@@ -26,6 +26,7 @@ import NumberInput from './NumberInput';
 import PlayerEditor from './PlayerEditor';
 import PlayerNames, { rememberNames } from './PlayerNames';
 import RecentGames, { keepResult } from './RecentGames';
+import ScienceHelper from './ScienceHelper';
 import ShareResult from './ShareResult';
 import { useStored } from './useStored';
 
@@ -73,6 +74,8 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
   const [tieValues, setTieValues] = useState<Record<string, (number | null)[]> | null>(null);
   const [reverted, setReverted] = useState(false);
   const [editingPlayers, setEditingPlayers] = useState(false);
+  /** 점수 계산 화면을 연 항목의 id */
+  const [helping, setHelping] = useState<string | null>(null);
   /** 지금 적는 칸. 휴대폰 키보드가 이름 줄을 가려도 누구의 무슨 점수인지 보이게 한다 */
   const [typing, setTyping] = useState<{ rowId: string; player: number } | null>(null);
   /** 지금 고치는 칸과 고치기 전 판. 글자를 칠 때마다 저장해도 되돌리기는 칸 단위로 하기 위한 것 */
@@ -94,6 +97,7 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
       setDone(null);
       setTieValues(null);
       setEditingPlayers(false);
+      setHelping(null);
     },
   );
   const sheet = session?.current ?? null;
@@ -132,6 +136,10 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
       scoring.type === 'categories'
         ? Object.fromEntries(scoring.categories.flatMap((c) => (c.bonus ? [[c.id, c.bonus]] : [])))
         : {},
+    [scoring],
+  );
+  const helpers = useMemo(
+    () => (scoring.type === 'categories' ? scoring.categories.filter((c) => c.helper).map((c) => c.id) : []),
     [scoring],
   );
   const showRanks = sheet !== null && canRank(filledCounts(sheet, Object.keys(bonuses)));
@@ -298,6 +306,23 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
     );
   }
 
+  if (helping) {
+    return (
+      <section class="sheet pad">
+        {padHead(sheet.startedAt)}
+        <ScienceHelper
+          players={sheet.players}
+          scores={sheet.values[helping]}
+          onSave={(scores) => {
+            change(scores.reduce((s, v, p) => setValue(s, helping, p, v), sheet), sheet);
+            setHelping(null);
+          }}
+          onCancel={() => setHelping(null)}
+        />
+      </section>
+    );
+  }
+
   if (tieValues) {
     const asked = tieBreaks.filter((b) => !sheet.values[b.id]);
     const keys = tieBreaks.map((b) => ({
@@ -377,6 +402,11 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
                 <th scope="row" class={typing?.rowId === row.id ? 'on' : undefined}>
                   {row.label}
                   {row.hint && <small>{row.hint}</small>}
+                  {helpers.includes(row.id) && (
+                    <button class="help" onClick={() => setHelping(row.id)}>
+                      기호로 계산
+                    </button>
+                  )}
                 </th>
                 {sheet.players.map((p, i) =>
                   bonuses[row.id] ? (

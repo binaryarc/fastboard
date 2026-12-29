@@ -53,6 +53,7 @@ const jsonLd = {
     {g.icon && <img class="game-icon lg" src={g.icon} alt="" width="72" height="72" />}
     <h1>{g.name} <small class="muted">{g.nameEn}</small></h1>
   </div>
+  {g.aliases.length > 0 && <p class="meta">다른 이름: {g.aliases.join(', ')}</p>}
   {g.buyUrl && <p class="ad-notice">{AFFILIATE_NOTICE}</p>}
   <dl class="facts">
     <div><dt>인원</dt><dd>{playersText(g.players)}명</dd></div>

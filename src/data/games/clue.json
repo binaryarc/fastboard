@@ -2,9 +2,11 @@
   "name": "클루",
   "nameEn": "Clue",
   "aliases": [
-    "클루 보드게임",
     "클루도",
-    "Cluedo",
+    "Cluedo"
+  ],
+  "keywords": [
+    "클루 보드게임",
     "클루 추리게임"
   ],
   "players": {

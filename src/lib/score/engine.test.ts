@@ -12,6 +12,7 @@ import {
   parseScore,
   rankPlayers,
   removeLastRound,
+  scienceScore,
   setValue,
   tiedLeaders,
   totals,
@@ -254,5 +255,22 @@ describe('합이 0이어야 하는 라운드의 승자 점수', () => {
     expect(winnerFix([10, 20, -5])).toBeNull();
     expect(winnerFix([null, 0])).toBeNull();
     expect(winnerFix([null])).toBeNull();
+  });
+});
+
+// 근거: 세븐 원더스 공식 룰북(Repos Production 2020, 영문) 8쪽 "Green Cards"
+describe('scienceScore', () => {
+  it('같은 기호는 개수의 제곱, 서로 다른 3종 한 세트는 7점(룰북 예시: 3·2·1개 = 21점)', () => {
+    expect(scienceScore([3, 2, 1])).toBe(21);
+    expect(scienceScore([0, 0, 0])).toBe(0);
+    expect([1, 2, 3, 4, 5, 6].map((n) => scienceScore([n, 0, 0]))).toEqual([1, 4, 9, 16, 25, 36]);
+    expect(scienceScore([2, 2, 2])).toBe(26);
+  });
+
+  it('고르는 기호는 점수가 가장 높은 쪽으로 정한다', () => {
+    expect(scienceScore([3, 0, 0], 1)).toBe(16); // 4개째
+    expect(scienceScore([1, 1, 0], 1)).toBe(10); // 세트 완성
+    expect(scienceScore([3, 3, 2], 1)).toBe(48); // 9+9+9+21
+    expect(scienceScore([1, 0, 0], 2)).toBe(10); // 1·1·1 세트가 같은 기호 3개(9)보다 높다
   });
 });

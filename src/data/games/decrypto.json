@@ -2,7 +2,9 @@
   "name": "디크립토",
   "nameEn": "Decrypto",
   "aliases": [
-    "데크립토",
+    "데크립토"
+  ],
+  "keywords": [
     "디크립토 보드게임"
   ],
   "players": {

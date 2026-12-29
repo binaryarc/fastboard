@@ -2,7 +2,9 @@
   "name": "카멜 업",
   "nameEn": "Camel Up",
   "aliases": [
-    "카멜업",
+    "카멜업"
+  ],
+  "keywords": [
     "낙타 경주 보드게임"
   ],
   "players": {

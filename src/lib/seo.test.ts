@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { readdirSync, readFileSync } from 'node:fs';
 import { guideIntro, guideMeta, printMeta, searchNames, sheetMeta } from './seo';
 
 const yacht = {
@@ -97,5 +98,22 @@ describe('본문 문구', () => {
   it('가이드 첫 문단에 룰, 하는 법, 세팅을 넣고, 점수를 내지 않는 게임은 점수 계산이라 하지 않는다', () => {
     expect(guideIntro(yacht)).toBe('요트 다이스 룰과 하는 법, 세팅, 점수 계산을 순서대로 정리했습니다.');
     expect(guideIntro(clue)).toContain('승패 확인');
+  });
+});
+
+describe('다른 이름(aliases)', () => {
+  const games = readdirSync('src/data/games').map((f) => JSON.parse(readFileSync(`src/data/games/${f}`, 'utf-8')));
+
+  it('가이드에 그대로 보이므로 이름만 담는다. "보드게임" 같은 설명을 붙인 말은 keywords에 둔다', () => {
+    for (const g of games) {
+      for (const a of g.aliases ?? []) expect(a, g.name).not.toMatch(/보드게임|카드게임|추리게임|계산기|엔진빌딩|트릭테이킹/);
+    }
+  });
+
+  it('이름과 겹치는 말을 다시 적지 않는다', () => {
+    for (const g of games) {
+      const all = [g.name, g.nameEn, ...(g.aliases ?? []), ...(g.keywords ?? [])];
+      expect(new Set(all.map((s: string) => s.toLowerCase())).size, g.name).toBe(all.length);
+    }
   });
 });

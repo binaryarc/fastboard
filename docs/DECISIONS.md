@@ -55,6 +55,7 @@ tags: [adr, architecture, decisions]
 - 추가(2026-12-29): 자동 계산도 JSON 선언과 `engine.ts` 순수 함수로만 한다.
   - `categories[].bonus`(`of`, `min`, `score`): 사람이 적지 않는 보너스 칸(요트 다이스). `fillBonus`가 채우고, 순위 표시용 칸 수(`filledCounts`)에서는 뺀다. 이전에 시작한 판도 불러올 때 다시 계산한다.
   - `rounds`의 `zeroSum`: 한 라운드의 합이 0인 게임(루미큐브). 승자 점수를 저절로 넣지 않고, `winnerFix`가 계산한 값을 버튼으로 권한다. 집 규칙이나 적는 중인 점수를 덮어쓰지 않기 위해서다.
+  - `categories[].helper`(`science`): 항목 이름 아래에 계산 화면을 여는 버튼을 붙인다(세븐 원더스 과학). 기호 개수로 `scienceScore`가 계산하고, "점수표에 넣기"를 눌러야 반영된다. 기호 개수는 저장하지 않는다. 근거 규칙: 공식 룰북(Repos Production 2020, 영문) 8쪽.
 
 ## ADR-005 로컬 저장 · 1단계 되돌리기
 

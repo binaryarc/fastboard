@@ -185,6 +185,16 @@ figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 6px; line-heigh
 /* 저절로 채워지는 보너스 칸 */
 .pad td.auto { font-size: 1.35rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .pad td.auto small { display: block; color: var(--muted); font-size: 0.75rem; line-height: 1.2; }
+/* 항목 이름 아래의 계산 버튼과 과학 기호 표 */
+.pad th .help { display: block; min-height: 36px; margin: 4px 0; padding: 0 10px; font-size: 0.8rem; border-color: var(--felt); color: var(--felt); }
+/* 좁은 휴대폰에서도 점수 칸까지 한눈에 보이게 폭을 나눠 고정한다 */
+.pad .science table { width: 100%; table-layout: fixed; }
+.pad .science td { min-width: 0; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.pad .science td:last-child { font-weight: 700; background: var(--surface); }
+.pad .science th { min-width: 0; padding: 6px 4px; }
+.pad .science thead th { padding: 6px 1px; font-size: 0.72rem; letter-spacing: -0.03em; white-space: normal; word-break: break-all; }
+.pad .science thead th:first-child { width: 21%; }
+.pad .science tbody th { white-space: normal; overflow-wrap: anywhere; }
 .fixes { display: grid; gap: 8px; margin-top: 12px; }
 .fixes button { min-height: var(--tap); padding: 8px 14px; font-size: 0.95rem; text-align: left; justify-content: flex-start; border-color: var(--felt); color: var(--felt); }
 

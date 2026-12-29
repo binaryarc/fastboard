@@ -1,7 +1,8 @@
 {
   "name": "우노",
   "nameEn": "UNO",
-  "aliases": [
+  "aliases": [],
+  "keywords": [
     "우노 카드게임",
     "우노 보드게임"
   ],

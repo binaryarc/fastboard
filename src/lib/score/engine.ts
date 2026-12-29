@@ -5,7 +5,7 @@ export type ScoringDef =
   | {
       type: 'categories';
       /** color: 기록지 행 색 띠(CSS 색). 화면 표시용이며 계산에는 쓰지 않는다 */
-      categories: { id: string; label: string; hint?: string; color?: string; bonus?: Bonus }[];
+      categories: Category[];
       lowerIsBetter?: boolean;
       tieBreaks?: TieBreak[];
     }
@@ -16,6 +16,16 @@ export type ScoringDef =
       /** 한 라운드의 합이 늘 0인 게임(루미큐브). 승자 점수를 나머지 사람 점수로 계산해 준다 */
       zeroSum?: boolean;
     };
+
+export interface Category {
+  id: string;
+  label: string;
+  hint?: string;
+  color?: string;
+  bonus?: Bonus;
+  /** 점수를 대신 계산해 주는 화면. science = 세븐 원더스 과학 기호(scienceScore) */
+  helper?: 'science';
+}
 
 /** 자동으로 채우는 보너스 칸: of 항목의 합이 min 이상이면 score점(요트 다이스 1~6 보너스) */
 export interface Bonus {
@@ -198,6 +208,22 @@ export function rankPlayers(scores: number[], lowerIsBetter = false): number[] {
   return scores.map(
     (s) => scores.filter((o) => (lowerIsBetter ? o < s : o > s)).length + 1,
   );
+}
+
+/**
+ * 세븐 원더스 과학 점수: 같은 기호는 개수의 제곱, 서로 다른 3종 한 세트마다 7점.
+ * wild는 세 기호 중 하나로 골라 쓰는 기호 수이고, 점수가 가장 높은 쪽으로 정한다.
+ */
+export function scienceScore(counts: [number, number, number], wild = 0): number {
+  const [a, b, c] = counts;
+  if (wild > 0) {
+    return Math.max(
+      scienceScore([a + 1, b, c], wild - 1),
+      scienceScore([a, b + 1, c], wild - 1),
+      scienceScore([a, b, c + 1], wild - 1),
+    );
+  }
+  return a * a + b * b + c * c + 7 * Math.min(a, b, c);
 }
 
 /** 사람마다 적은 칸 수. 0점도 적은 칸이다. 저절로 채워지는 칸(auto)은 세지 않는다 */

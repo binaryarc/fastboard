@@ -18,6 +18,8 @@ const category = z.object({
     .regex(/^#[0-9a-fA-F]{6}$/)
     .optional(),
   bonus: bonus.optional(),
+  // 점수를 대신 계산해 주는 화면(ScienceHelper.tsx). 계산은 engine.ts의 scienceScore
+  helper: z.literal('science').optional(),
 });
 
 // 세팅 이미지 위 동그라미 표시. 좌표·반지름은 원본 이미지 픽셀 기준(width·height와 같은 좌표계)
@@ -74,7 +76,10 @@ const games = defineCollection({
   schema: z.object({
     name: z.string(),
     nameEn: z.string(),
+    // 가이드에 "다른 이름"으로 보인다. 이름이 아닌 찾는 말은 keywords에 둔다
     aliases: z.array(z.string()).default([]),
+    // 게임 이름 찾기(GameSearch.astro)에만 쓰는 말. 화면에는 보이지 않는다
+    keywords: z.array(z.string()).default([]),
     players: z.object({ min: z.number().int().min(1), max: z.number().int().max(12) }),
     playMinutes: z.number().int().positive(),
     age: z.number().int().positive(),

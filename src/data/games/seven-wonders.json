@@ -102,7 +102,7 @@
   "scoringNotes": [
     {
       "title": "헷갈리는 점수만 짚으면",
-      "text": "나머지는 점수표의 칸마다 적힌 설명을 보고 입력하면 됩니다.",
+      "text": "나머지는 점수표의 칸마다 적힌 설명을 보고 입력하면 됩니다. 과학은 점수표에서 기호 개수만 적어도 계산됩니다.",
       "scores": [
         {
           "label": "주화 3개마다",
@@ -291,7 +291,8 @@
         "id": "science",
         "label": "과학 (초록)",
         "hint": "기호별 개수² + 3종 세트×7",
-        "color": "#2e8b57"
+        "color": "#2e8b57",
+        "helper": "science"
       },
       {
         "id": "commercial",
@@ -311,5 +312,5 @@
   },
   "buyUrl": "https://link.coupang.com/a/jNjVSQk12i",
   "reviewed": true,
-  "updated": "2026-12-26"
+  "updated": "2026-12-29"
 }

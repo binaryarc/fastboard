@@ -17,7 +17,7 @@ const games = (await getCollection('games')).sort((a, b) => a.data.name.localeCo
   <ul class="cards">
     {
       games.map((g) => (
-        <li data-names={[g.data.name, g.data.nameEn, ...g.data.aliases].join(' ')}>
+        <li data-names={[g.data.name, g.data.nameEn, ...g.data.aliases, ...g.data.keywords].join(' ')}>
           <a href={`/games/${g.id}/`} class:list={[{ 'has-icon': g.data.icon }]}>
             {g.data.icon && <img class="game-icon" src={g.data.icon} alt="" width="56" height="56" />}
             <strong>{g.data.name}</strong>

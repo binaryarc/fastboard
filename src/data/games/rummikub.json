@@ -3,12 +3,13 @@
   "nameEn": "Rummikub",
   "aliases": [
     "루미 큐브",
+    "러미큐브"
+  ],
+  "keywords": [
     "루미큐브 클래식",
     "루미큐브 오리지널",
-    "러미큐브",
     "Rummikub Classic",
-    "Rummikub Original",
-    "rummikub"
+    "Rummikub Original"
   ],
   "players": {
     "min": 2,

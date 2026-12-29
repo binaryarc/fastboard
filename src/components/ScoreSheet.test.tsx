@@ -456,3 +456,53 @@ describe('ScoreSheet', () => {
     expect(won()).toBe('20');
   });
 });
+
+describe('과학 점수 계산(세븐 원더스)', () => {
+  const science = {
+    ...props,
+    scoring: {
+      type: 'categories' as const,
+      categories: [
+        { id: 'blue', label: '공공' },
+        { id: 'science', label: '과학', helper: 'science' as const },
+      ],
+    },
+  };
+  const cell = (label: string) => (screen.getByLabelText(label) as HTMLInputElement).value;
+  const count = (label: string, value: string) => fireEvent.input(screen.getByLabelText(label), { target: { value } });
+  const open = () => {
+    render(<ScoreSheet {...science} />);
+    fireEvent.click(screen.getByText('시작'));
+    typeScore('플레이어 2 과학', '5');
+    fireEvent.click(screen.getByText('기호로 계산'));
+  };
+  const scoreOf = (i: number) => document.querySelectorAll('.science tbody tr')[i].querySelector('td:last-child')!.textContent;
+
+  it('기호 개수를 적으면 점수를 보여 주고, 넣기를 누르면 적은 사람의 칸만 바꾼다', () => {
+    open();
+    count('플레이어 1 톱니바퀴', '1');
+    count('플레이어 1 컴퍼스', '3');
+    count('플레이어 1 석판', '2');
+    expect(scoreOf(0)).toBe('21');
+    expect(scoreOf(1)).toBe('5'); // 아무것도 적지 않으면 점수표의 점수를 그대로 둔다
+    fireEvent.click(screen.getByText('점수표에 넣기'));
+    expect([cell('플레이어 1 과학'), cell('플레이어 2 과학')]).toEqual(['21', '5']);
+    fireEvent.click(screen.getByText('되돌리기'));
+    expect([cell('플레이어 1 과학'), cell('플레이어 2 과학')]).toEqual(['', '5']);
+  });
+
+  it('고르는 기호를 더해 계산하고, 취소하면 점수표는 그대로다', () => {
+    open();
+    count('플레이어 1 톱니바퀴', '3');
+    count('플레이어 1 고르기', '1');
+    expect(scoreOf(0)).toBe('16');
+    fireEvent.click(screen.getByText('취소'));
+    expect(cell('플레이어 1 과학')).toBe('');
+  });
+
+  it('도우미가 없는 게임에는 버튼이 없다', () => {
+    render(<ScoreSheet {...props} />);
+    fireEvent.click(screen.getByText('시작'));
+    expect(screen.queryByText('기호로 계산')).toBeNull();
+  });
+});
