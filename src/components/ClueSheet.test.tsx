@@ -120,4 +120,14 @@ describe('ClueSheet', () => {
     fireEvent.click(screen.getByText('시작'));
     expect(screen.getByRole('button', { name: '해리' })).toBeTruthy();
   });
+
+  it('진행 중에 이름을 고칠 수 있다', () => {
+    render(<ClueSheet gameName="클루" />);
+    fireEvent.click(screen.getByText('시작'));
+    fireEvent.click(screen.getByText('노트 열기'));
+    fireEvent.click(screen.getByText('이름 고치기'));
+    fireEvent.input(screen.getByLabelText('3번 이름'), { target: { value: '여우' } });
+    fireEvent.click(screen.getByText('저장'));
+    expect(document.querySelector('.cl-grid thead')!.textContent).toContain('여우');
+  });
 });

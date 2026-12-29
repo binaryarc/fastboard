@@ -1,0 +1,14 @@
+---
+// 게임 이름 찾기 칸. 같은 화면의 .cards 목록에서 data-names가 맞는 게임만 남긴다(동작: lib/page.ts setupGameSearch)
+---
+
+<div class="game-search">
+  <input type="search" placeholder="게임 이름 찾기" aria-label="게임 이름 찾기" autocomplete="off" />
+  <p class="notice" role="status" hidden>
+    찾는 게임이 없습니다. <a href="/score/">범용 점수표</a>는 어떤 게임에도 쓸 수 있습니다.
+  </p>
+</div>
+<script>
+  import { setupGameSearch } from '../lib/page';
+  setupGameSearch(document);
+</script>

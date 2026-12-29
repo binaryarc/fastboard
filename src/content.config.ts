@@ -5,6 +5,9 @@ import { z } from 'astro/zod';
 import { isPartnerUrl } from './lib/affiliate';
 import { PIECE_COLORS, PIECE_KINDS } from './lib/demo';
 
+// 저절로 채우는 보너스 칸(요트 다이스). of 항목의 합이 min 이상이면 score점. 계산은 engine.ts의 fillBonus
+const bonus = z.object({ of: z.array(z.string()).min(1), min: z.number().int().positive(), score: z.number().int() });
+
 const category = z.object({
   id: z.string(),
   label: z.string(),
@@ -14,6 +17,7 @@ const category = z.object({
     .string()
     .regex(/^#[0-9a-fA-F]{6}$/)
     .optional(),
+  bonus: bonus.optional(),
 });
 
 // 세팅 이미지 위 동그라미 표시. 좌표·반지름은 원본 이미지 픽셀 기준(width·height와 같은 좌표계)
@@ -113,6 +117,8 @@ const games = defineCollection({
         type: z.literal('rounds'),
         defaultRounds: z.number().int().min(1),
         lowerIsBetter: z.boolean().optional(),
+        // 한 라운드의 합이 늘 0인 게임(루미큐브). 승자 점수를 계산해 넣는 버튼이 나온다
+        zeroSum: z.boolean().optional(),
       }),
       // 점수 합산이 아닌 게임 전용 기록지(ADR-011). template마다 전용 컴포넌트가 있다
       z.object({

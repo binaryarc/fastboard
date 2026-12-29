@@ -1,7 +1,7 @@
 // 게임 페이지의 <title>·description 문구. 실제 검색어 패턴(네이버·구글 자동완성, 2026-12-21 확인)에 맞춘다.
 // 많이 쓰는 표현: "{게임} 보드게임", "{게임} 룰/하는 법", "{게임} 점수판/점수표/점수계산(기)", "{게임} 종이"
 import { playersText } from './recommend';
-import type { ScoringKind } from './sheet';
+import { scoreTabName, type ScoringKind } from './sheet';
 
 export interface GameSeoInput {
   name: string;
@@ -27,6 +27,10 @@ export const guideMeta = (g: GameSeoInput): PageMeta => ({
   title: `${g.name} 보드게임 룰·하는 법·세팅 정리`,
   description: `${namesText(g)} ${playersText(g.players)}인 보드게임 룰과 하는 법, 세팅 방법, 점수 계산을 한 화면에. ${g.summary}`,
 });
+
+/** 가이드 첫 문단에 덧붙이는 문장. 제목의 검색어(룰·하는 법·세팅)를 본문에도 담는다 */
+export const guideIntro = (g: Pick<GameSeoInput, 'name' | 'scoring'>): string =>
+  `${g.name} 룰과 하는 법, 세팅, ${scoreTabName(g.scoring)}을 순서대로 정리했습니다.`;
 
 /** 점수 없이 기록만 하는 전용 기록지의 문구. 게임마다 찾는 말이 달라 따로 적는다 */
 const NOTE_META: Record<string, (names: string, name: string) => { sheet: PageMeta; print: PageMeta }> = {

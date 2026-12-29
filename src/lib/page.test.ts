@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { closeMenuOnEscape, sameOriginUrls } from './page';
+import { closeMenuOnEscape, matchesGame, sameOriginUrls, setupGameSearch } from './page';
 
 describe('게임 목록 메뉴', () => {
   let menu: HTMLDetailsElement;
@@ -75,5 +75,32 @@ describe('첫 방문 오프라인', () => {
     await w.send({ type: 'other' });
     await w.send(null);
     expect(w.store.size).toBe(1);
+  });
+});
+
+describe('게임 이름 찾기', () => {
+  it('띄어쓰기와 대소문자를 가리지 않고, 다른 이름과 영문 이름으로도 찾는다', () => {
+    const names = '세븐 원더스 7 Wonders 7원더스';
+    for (const q of ['세븐원', ' 7 원더스', 'WONDERS', '']) expect(matchesGame(names, q)).toBe(true);
+    expect(matchesGame(names, '루미')).toBe(false);
+  });
+
+  it('맞는 게임만 남기고, 없으면 안내를 보인다', () => {
+    document.body.innerHTML = `
+      <div class="game-search"><input type="search" /><p hidden>없음</p></div>
+      <ul class="cards"><li data-names="루미큐브 Rummikub"></li><li data-names="우노 UNO"></li></ul>`;
+    setupGameSearch(document);
+    const input = document.querySelector('input')!;
+    const find = (q: string) => {
+      input.value = q;
+      input.dispatchEvent(new Event('input'));
+      return [...document.querySelectorAll('li')].map((li) => li.hidden);
+    };
+    const none = document.querySelector('p')!;
+    expect(find('uno')).toEqual([true, false]);
+    expect(none.hidden).toBe(true);
+    expect(find('체스')).toEqual([true, true]);
+    expect(none.hidden).toBe(false);
+    expect(find('')).toEqual([false, false]);
   });
 });

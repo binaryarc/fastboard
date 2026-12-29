@@ -67,4 +67,7 @@ const jsonLd = {
     <a href={`/games/${game.id}/`}>{g.name} 세팅·진행 방법 보기</a> ·
     <a href={`/games/${game.id}/print/`}>종이 인쇄용 빈 {sheetName}</a>
   </p>
+  {/* 점수표를 밀어내지 않게 맨 아래에 둔다 */}
+  <h2>{g.name} {sheetName === '점수표' ? '점수 계산기' : sheetName}</h2>
+  <p class="muted">{meta.description}</p>
 </Base>

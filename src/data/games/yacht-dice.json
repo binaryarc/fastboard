@@ -487,7 +487,12 @@
         "id": "bonus",
         "label": "보너스",
         "hint": "1~6 합 63 이상이면 35",
-        "color": "#f59e0b"
+        "color": "#f59e0b",
+        "bonus": {
+          "of": ["ones", "twos", "threes", "fours", "fives", "sixes"],
+          "min": 63,
+          "score": 35
+        }
       },
       {
         "id": "choice",

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   ROUNDS,
   createSkullKingNotes,
+  editSkullKingPlayers,
   finishedRounds,
   setDealt,
   isSkullKingNotes,
@@ -106,4 +107,14 @@ describe('skull king notes', () => {
     ]);
     expect(totals(n)).toEqual([40, 60]);
   });
+});
+
+it('진행 중에 사람을 빼거나 더해도 남은 사람의 예측·획득은 그대로다', () => {
+  let n = createSkullKingNotes(['A', 'B'], '2026-12-29T00:00:00.000Z');
+  n = setEntry(n, 1, 1, { bid: 1, tricks: 1 });
+  const next = editSkullKingPlayers(n, [{ from: 1, name: '비' }, { from: null, name: '' }, { from: null, name: 'D' }]);
+  expect(next.players).toEqual(['비', '플레이어 2', 'D']);
+  expect(totals(next)).toEqual([20, 0, 0]);
+  expect(isSkullKingNotes(next)).toBe(true);
+  expect(() => editSkullKingPlayers(n, [{ from: 0, name: 'A' }])).toThrow(RangeError);
 });

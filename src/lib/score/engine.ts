@@ -5,11 +5,24 @@ export type ScoringDef =
   | {
       type: 'categories';
       /** color: 기록지 행 색 띠(CSS 색). 화면 표시용이며 계산에는 쓰지 않는다 */
-      categories: { id: string; label: string; hint?: string; color?: string }[];
+      categories: { id: string; label: string; hint?: string; color?: string; bonus?: Bonus }[];
       lowerIsBetter?: boolean;
       tieBreaks?: TieBreak[];
     }
-  | { type: 'rounds'; defaultRounds: number; lowerIsBetter?: boolean };
+  | {
+      type: 'rounds';
+      defaultRounds: number;
+      lowerIsBetter?: boolean;
+      /** 한 라운드의 합이 늘 0인 게임(루미큐브). 승자 점수를 나머지 사람 점수로 계산해 준다 */
+      zeroSum?: boolean;
+    };
+
+/** 자동으로 채우는 보너스 칸: of 항목의 합이 min 이상이면 score점(요트 다이스 1~6 보너스) */
+export interface Bonus {
+  of: string[];
+  min: number;
+  score: number;
+}
 
 /** 1위가 여럿일 때 순서대로 비교할 값. id가 점수 항목과 같으면 그 항목의 점수를 쓰고, 다르면 끝날 때 묻는다 */
 export interface TieBreak {
@@ -91,6 +104,41 @@ export function setValue(
   return { ...sheet, values: { ...sheet.values, [rowId]: nextRow } };
 }
 
+/** 사람 고치기의 한 줄. from은 지금 시트에서의 번호이고, 새로 넣은 사람은 null */
+export interface PlayerEdit {
+  from: number | null;
+  name: string;
+}
+
+/** 고친 뒤의 이름들. 비우면 원래 이름을 쓰고, 새 사람은 다른 사람과 겹치지 않는 기본 이름을 쓴다 */
+export function editNames(players: string[], edits: PlayerEdit[]): string[] {
+  const names = edits.map((e) => e.name.trim().slice(0, NAME_MAX) || (e.from === null ? '' : players[e.from]));
+  names.forEach((name, i) => {
+    let n = i + 1;
+    while (!name && names.includes(`플레이어 ${n}`)) n++;
+    if (!name) names[i] = `플레이어 ${n}`;
+  });
+  return names;
+}
+
+/** 사람별 값 한 줄을 고친 순서대로 다시 늘어놓는다. 새 사람은 blank로 채운다 */
+export const movePlayers = <T>(row: T[], edits: PlayerEdit[], blank: () => T): T[] =>
+  edits.map((e) => (e.from === null ? blank() : row[e.from]));
+
+/** 진행 중에 이름을 바꾸고 사람을 더하거나 뺀다. 적은 점수는 그 사람을 따라간다 */
+export function editPlayers(sheet: Sheet, edits: PlayerEdit[]): Sheet {
+  if (edits.length < 1 || edits.length > MAX_PLAYERS) {
+    throw new RangeError(`플레이어 수는 1~${MAX_PLAYERS}명이어야 합니다`);
+  }
+  return {
+    ...sheet,
+    players: editNames(sheet.players, edits),
+    values: Object.fromEntries(
+      Object.entries(sheet.values).map(([id, row]) => [id, movePlayers<number | null>(row, edits, () => null)]),
+    ),
+  };
+}
+
 export function addRound(sheet: Sheet): Sheet {
   if (sheet.kind !== 'rounds') throw new Error('라운드형 점수표만 라운드를 추가할 수 있습니다');
   const row = roundRow(sheet.rows.length + 1);
@@ -114,6 +162,37 @@ export function totals(sheet: Sheet): number[] {
   );
 }
 
+/** 자동 보너스 칸을 뺀, 사람이 적는 항목의 소계 */
+export const bonusSum = (sheet: Sheet, bonus: Bonus, player: number): number =>
+  bonus.of.reduce((sum, id) => sum + (sheet.values[id]?.[player] ?? 0), 0);
+
+/** 자동 보너스 칸을 다시 채운다. 기준에 닿으면 보너스 점수, 다 적고도 못 닿으면 0, 그 전에는 빈칸 */
+export function fillBonus(sheet: Sheet, scoring: ScoringDef): Sheet {
+  if (scoring.type !== 'categories') return sheet;
+  return scoring.categories.reduce((s, { id, bonus }) => {
+    if (!bonus || !s.values[id]) return s;
+    const row = s.players.map((_, p) => {
+      if (bonusSum(s, bonus, p) >= bonus.min) return bonus.score;
+      return bonus.of.every((o) => (s.values[o]?.[p] ?? null) !== null) ? 0 : null;
+    });
+    return { ...s, values: { ...s.values, [id]: row } };
+  }, sheet);
+}
+
+/**
+ * 합이 0이어야 하는 라운드에서 승자 칸에 적을 점수. 권할 것이 없으면 null.
+ * 한 명만 비고 나머지가 모두 0 이하이면 그 사람이, 다 적었으면 점수를 얻은 한 사람이 승자다.
+ */
+export function winnerFix(values: (number | null)[]): { player: number; score: number } | null {
+  const at = (test: (v: number | null) => boolean) => values.flatMap((v, i) => (test(v) ? [i] : []));
+  const open = at((v) => v === null);
+  const won = at((v) => (v ?? 0) > 0);
+  const [player] = open.length > 0 ? open : won;
+  if (open.length + won.length !== 1) return null;
+  const score = values.reduce<number>((sum, v, i) => (i === player ? sum : sum - (v ?? 0)), 0);
+  return score > 0 && score !== values[player] ? { player, score } : null;
+}
+
 /** 경쟁 순위(1,1,3). 동점은 같은 순위 */
 export function rankPlayers(scores: number[], lowerIsBetter = false): number[] {
   return scores.map(
@@ -121,9 +200,10 @@ export function rankPlayers(scores: number[], lowerIsBetter = false): number[] {
   );
 }
 
-/** 사람마다 적은 칸 수. 0점도 적은 칸이다 */
-export function filledCounts(sheet: Sheet): number[] {
-  return sheet.players.map((_, p) => sheet.rows.filter((r) => (sheet.values[r.id]?.[p] ?? null) !== null).length);
+/** 사람마다 적은 칸 수. 0점도 적은 칸이다. 저절로 채워지는 칸(auto)은 세지 않는다 */
+export function filledCounts(sheet: Sheet, auto: string[] = []): number[] {
+  const rows = sheet.rows.filter((r) => !auto.includes(r.id));
+  return sheet.players.map((_, p) => rows.filter((r) => (sheet.values[r.id]?.[p] ?? null) !== null).length);
 }
 
 /** 진행 중에 순위를 보여 줄지. 적은 칸 수가 서로 다르면 덜 적은 사람이 앞서 보일 수 있어 숨긴다 */

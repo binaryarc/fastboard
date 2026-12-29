@@ -484,7 +484,8 @@
   ],
   "scoring": {
     "type": "rounds",
-    "defaultRounds": 4
+    "defaultRounds": 4,
+    "zeroSum": true
   },
   "buyUrl": "https://link.coupang.com/a/jNfM6VTiRU",
   "reviewed": true,

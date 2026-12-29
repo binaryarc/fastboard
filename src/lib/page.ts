@@ -9,6 +9,25 @@ export function closeMenuOnEscape(menu: HTMLDetailsElement) {
   });
 }
 
+const plain = (s: string) => s.toLowerCase().replace(/\s+/g, '');
+
+/** 게임의 이름들(공식·영문·다른 이름을 이어 붙인 글)에 찾는 말이 들어 있는지 */
+export const matchesGame = (names: string, query: string): boolean => plain(names).includes(plain(query));
+
+/** 게임 이름 찾기 칸(GameSearch.astro)을 같은 화면의 게임 목록과 잇는다 */
+export function setupGameSearch(doc: Document) {
+  const input = doc.querySelector<HTMLInputElement>('.game-search input');
+  const none = doc.querySelector<HTMLElement>('.game-search p');
+  const items = [...doc.querySelectorAll<HTMLElement>('.cards [data-names]')];
+  if (!input) return;
+  const filter = () => {
+    for (const li of items) li.hidden = !matchesGame(li.dataset.names ?? '', input.value);
+    if (none) none.hidden = items.some((li) => !li.hidden);
+  };
+  input.addEventListener('input', filter);
+  filter(); // 새로고침하면 브라우저가 적던 말을 되살려 두기도 한다
+}
+
 /** 지금 페이지와 받은 파일 가운데 이 사이트 것만 고른다 */
 export function sameOriginUrls(page: string, resources: string[]): string[] {
   const { origin, pathname, search } = new URL(page);

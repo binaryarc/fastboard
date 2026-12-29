@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { guideMeta, printMeta, searchNames, sheetMeta } from './seo';
+import { guideIntro, guideMeta, printMeta, searchNames, sheetMeta } from './seo';
 
 const yacht = {
   name: '요트 다이스',
@@ -90,5 +90,12 @@ describe('클루·티츄 검색 문구', () => {
   it('티츄는 점수표이며 티츄 선언을 언급한다', () => {
     expect(sheetMeta(tichu).title).toContain('점수 계산기');
     expect(sheetMeta(tichu).description).toMatch(/티츄 선언/);
+  });
+});
+
+describe('본문 문구', () => {
+  it('가이드 첫 문단에 룰, 하는 법, 세팅을 넣고, 점수를 내지 않는 게임은 점수 계산이라 하지 않는다', () => {
+    expect(guideIntro(yacht)).toBe('요트 다이스 룰과 하는 법, 세팅, 점수 계산을 순서대로 정리했습니다.');
+    expect(guideIntro(clue)).toContain('승패 확인');
   });
 });

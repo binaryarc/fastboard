@@ -295,4 +295,164 @@ describe('ScoreSheet', () => {
     fireEvent.click(screen.getByText('+ 라운드'));
     expect(screen.getByText('2라운드')).toBeTruthy();
   });
+
+  it('공식 인원보다 적으면 알려 주되 시작은 막지 않는다', () => {
+    render(<ScoreSheet {...props} />);
+    expect(screen.queryByText(/공식 인원/)).toBeNull();
+    fireEvent.click(screen.getByText('− 인원'));
+    expect(screen.getByText(/공식 인원은 2~4명/)).toBeTruthy();
+    fireEvent.click(screen.getByText('시작'));
+    expect(screen.getByLabelText('플레이어 1 항목A')).toBeTruthy();
+  });
+
+  describe('진행 중에 사람 고치기', () => {
+    const open = () => {
+      render(<ScoreSheet {...props} />);
+      fireEvent.input(screen.getByLabelText('플레이어 1 이름'), { target: { value: '진' } });
+      fireEvent.click(screen.getByText('시작'));
+      typeScore('진 항목A', '5');
+      typeScore('플레이어 2 항목A', '8');
+      fireEvent.click(screen.getByText('이름·인원'));
+    };
+
+    it('이름을 바꾸고 사람을 더해도 점수가 남고, 한 번에 되돌린다', () => {
+      open();
+      fireEvent.input(screen.getByLabelText('플레이어 2 이름'), { target: { value: '곰' } });
+      fireEvent.click(screen.getByText('+ 인원'));
+      fireEvent.input(screen.getByLabelText('새 사람 이름'), { target: { value: '여우' } });
+      fireEvent.click(screen.getByText('저장'));
+      expect((screen.getByLabelText('진 항목A') as HTMLInputElement).value).toBe('5');
+      expect((screen.getByLabelText('곰 항목A') as HTMLInputElement).value).toBe('8');
+      expect((screen.getByLabelText('여우 항목A') as HTMLInputElement).value).toBe('');
+      fireEvent.click(screen.getByText('되돌리기'));
+      expect(screen.queryByLabelText('여우 항목A')).toBeNull();
+      expect((screen.getByLabelText('플레이어 2 항목A') as HTMLInputElement).value).toBe('8');
+    });
+
+    it('아래쪽 버튼으로 열어도 첫 이름부터 보이게 올린다', () => {
+      const scroll = vi.spyOn(Element.prototype, 'scrollIntoView').mockImplementation(() => {});
+      open();
+      expect((scroll.mock.contexts[0] as Element).textContent).toBe('이름·인원 고치기');
+      scroll.mockRestore();
+    });
+
+    it('점수가 있는 사람을 뺄 때는 묻고, 취소를 누르면 아무것도 바뀌지 않는다', () => {
+      const ask = vi.fn(() => false);
+      open();
+      vi.stubGlobal('confirm', ask);
+      fireEvent.click(screen.getByLabelText('진 빼기'));
+      expect(ask).toHaveBeenCalledWith('진에게 적은 점수도 함께 지워집니다. 뺄까요?');
+      expect(screen.getByLabelText('진 이름')).toBeTruthy();
+      ask.mockReturnValue(true);
+      fireEvent.click(screen.getByLabelText('진 빼기'));
+      expect(screen.queryByLabelText('진 이름')).toBeNull();
+      expect(screen.getByLabelText('플레이어 2 빼기').hasAttribute('disabled')).toBe(true);
+      fireEvent.click(screen.getByText('취소'));
+      expect((screen.getByLabelText('진 항목A') as HTMLInputElement).value).toBe('5');
+    });
+  });
+
+  it('다른 게임에서 쓴 이름을 한 번에 불러온다', () => {
+    const first = render(<ScoreSheet {...props} />);
+    expect(screen.queryByText(/지난번 이름/)).toBeNull();
+    fireEvent.input(screen.getByLabelText('플레이어 1 이름'), { target: { value: '진' } });
+    fireEvent.click(screen.getByText('+ 인원'));
+    fireEvent.input(screen.getByLabelText('플레이어 3 이름'), { target: { value: '곰' } });
+    fireEvent.click(screen.getByText('시작'));
+    first.unmount();
+
+    render(<ScoreSheet {...props} gameId="other" />);
+    fireEvent.click(screen.getByText('지난번 이름 쓰기 · 진, 곰'));
+    const names = () => (screen.getAllByRole('textbox') as HTMLInputElement[]).map((e) => e.value);
+    expect(names()).toEqual(['진', '', '곰']);
+    // 한 글자라도 적혀 있으면 권하지 않는다
+    expect(screen.queryByText(/지난번 이름/)).toBeNull();
+  });
+
+  it('지난 판을 펼치면 항목별 점수가 나온다', () => {
+    render(<ScoreSheet {...props} />);
+    fireEvent.click(screen.getByText('시작'));
+    typeScore('플레이어 1 항목A', '5');
+    typeScore('플레이어 2 항목A', '3');
+    typeScore('플레이어 2 항목B', '4');
+    fireEvent.click(screen.getByText('게임 종료'));
+    fireEvent.click(screen.getByText('새 게임'));
+    const past = document.querySelector('.history li')!;
+    expect(past.querySelector('summary')!.textContent).toContain('1위 플레이어 2 7');
+    expect([...past.querySelectorAll('tbody tr')].map((r) => r.textContent)).toEqual(['항목A53', '항목B4']);
+    expect(past.querySelector('tfoot')!.textContent).toBe('합계57');
+  });
+
+  it('결과를 공유하고, 공유할 수 없는 브라우저에서는 복사한다', async () => {
+    render(<ScoreSheet {...props} />);
+    fireEvent.click(screen.getByText('시작'));
+    typeScore('플레이어 1 항목A', '5');
+    fireEvent.click(screen.getByText('게임 종료'));
+    const share = vi.fn(async (_: ShareData) => {});
+    const writeText = vi.fn(async (_: string) => {});
+    vi.stubGlobal('navigator', { share, clipboard: { writeText } });
+    await act(async () => void fireEvent.click(screen.getByText('결과 공유')));
+    expect(share.mock.calls[0][0].text).toContain('1위 플레이어 1 5점');
+    expect(writeText).not.toHaveBeenCalled();
+
+    vi.stubGlobal('navigator', { clipboard: { writeText } });
+    await act(async () => void fireEvent.click(screen.getByText('결과 공유')));
+    expect(writeText.mock.calls[0][0]).toContain('테스트 게임 결과');
+    expect(screen.getByRole('status').textContent).toContain('복사했습니다');
+
+    writeText.mockRejectedValue(new Error('막힘'));
+    await act(async () => void fireEvent.click(screen.getByText('결과 공유')));
+    expect(screen.getByRole('status').textContent).toContain('공유할 수 없습니다');
+  });
+
+  it('적는 동안 누구의 무슨 점수인지 보여 준다', () => {
+    render(<ScoreSheet {...props} />);
+    fireEvent.click(screen.getByText('시작'));
+    expect(document.querySelector('.typing')).toBeNull();
+    const cell = screen.getByLabelText('플레이어 2 항목B');
+    fireEvent.focusIn(cell);
+    expect(document.querySelector('.typing')!.textContent).toBe('플레이어 2 · 항목B');
+    expect([...document.querySelectorAll('th.on')].map((e) => e.textContent)).toEqual(['플레이어 2', '항목B']);
+    fireEvent.focusOut(cell);
+    expect(document.querySelector('.typing')).toBeNull();
+  });
+
+  it('요트 보너스는 저절로 채워지고, 몇 점 모았는지 보여 준다', () => {
+    const scoring = {
+      type: 'categories' as const,
+      categories: [
+        { id: 'fives', label: '5' },
+        { id: 'sixes', label: '6' },
+        { id: 'bonus', label: '보너스', bonus: { of: ['fives', 'sixes'], min: 40, score: 35 } },
+      ],
+    };
+    render(<ScoreSheet {...props} scoring={scoring} />);
+    fireEvent.click(screen.getByText('시작'));
+    typeScore('플레이어 1 5', '20');
+    typeScore('플레이어 2 5', '10');
+    const cells = () => [...document.querySelectorAll('.auto')].map((e) => e.textContent);
+    expect(cells()).toEqual(['20/40', '10/40']);
+    expect(screen.queryByLabelText('플레이어 1 보너스')).toBeNull();
+    expect(document.querySelector('tfoot .winner')?.textContent).toContain('20'); // 자동 칸은 적은 칸으로 세지 않는다
+    typeScore('플레이어 1 6', '24');
+    expect(cells()).toEqual(['3544/40', '10/40']);
+    expect(document.querySelector('tfoot')!.textContent).toContain('79');
+    fireEvent.click(screen.getByText('되돌리기'));
+    expect(cells()).toEqual(['20/40', '10/40']);
+  });
+
+  it('합이 0인 게임은 승자 점수를 계산해 넣어 준다', () => {
+    render(<ScoreSheet {...props} minPlayers={3} scoring={{ type: 'rounds', defaultRounds: 2, zeroSum: true }} />);
+    fireEvent.click(screen.getByText('시작'));
+    typeScore('플레이어 1 1라운드', '-11');
+    expect(document.querySelector('.fixes')).toBeNull();
+    typeScore('플레이어 3 1라운드', '-5');
+    fireEvent.click(screen.getByText('1라운드 승자 플레이어 2에게 +16점 넣기'));
+    const won = () => (screen.getByLabelText('플레이어 2 1라운드') as HTMLInputElement).value;
+    expect(won()).toBe('16');
+    expect(document.querySelector('.fixes')).toBeNull();
+    typeScore('플레이어 3 1라운드', '-9');
+    fireEvent.click(screen.getByText('1라운드 합이 0이 아님: 플레이어 2 점수를 +20점으로 고치기'));
+    expect(won()).toBe('20');
+  });
 });

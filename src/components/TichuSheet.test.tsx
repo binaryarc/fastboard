@@ -82,7 +82,7 @@ describe('TichuSheet', () => {
     }
     click('새 게임');
     expect(screen.getByText('최근 기록 1판')).toBeTruthy();
-    expect(document.querySelector('.history li')?.textContent).toContain('나·곰 1000 · 여우·고양이 0');
+    expect(document.querySelector('.history li')?.textContent).toContain('1위 나·곰 1000 · 2위 여우·고양이 0');
   });
 
   it('진행 중에 초기화한 판은 최근 기록에 남기지 않는다', () => {
@@ -91,5 +91,15 @@ describe('TichuSheet', () => {
     click('라운드 기록');
     click('초기화');
     expect(screen.queryByText(/최근 기록/)).toBeNull();
+  });
+
+  it('진행 중에 이름만 고칠 수 있다', () => {
+    render(<TichuSheet gameName="티츄" />);
+    fireEvent.click(screen.getByText('시작'));
+    fireEvent.click(screen.getByText('이름 고치기'));
+    expect(screen.queryByText('+ 인원')).toBeNull();
+    fireEvent.input(screen.getByLabelText('짝 이름'), { target: { value: '곰' } });
+    fireEvent.click(screen.getByText('저장'));
+    expect(document.querySelector('.tc-team')!.textContent).toBe('나·곰');
   });
 });

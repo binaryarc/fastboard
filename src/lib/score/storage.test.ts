@@ -2,10 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { createSheet, setValue } from './engine';
 import {
   HISTORY_LIMIT,
+  activeGames,
   archiveGame,
   clearSession,
   loadHistory,
+  loadNames,
   loadSession,
+  saveNames,
+  saveNotes,
   saveSession,
   type KV,
 } from './storage';
@@ -100,5 +104,38 @@ describe('notes (전용 기록지)', () => {
 
     clearNotes(kv, 'decrypto');
     expect(kv.raw.has('fastboard:v1:notes:decrypto')).toBe(false);
+  });
+});
+
+describe('이어하기 목록', () => {
+  it('점수표와 전용 기록지에서 진행 중인 판을 최근에 시작한 순서로 모은다', () => {
+    const kv = memoryKV();
+    saveSession(kv, { current: sheet(), previous: null });
+    saveNotes(kv, 'tichu', { players: ['나', '왼쪽'], startedAt: '2026-12-21T00:00:00.000Z' });
+    saveNotes(kv, 'decrypto', { teamName: '우리 팀', startedAt: '2026-12-19T00:00:00.000Z' });
+    kv.setItem('fastboard:v1:notes:clue', '"깨짐"');
+    expect(activeGames(kv, ['7w', 'tichu', 'clue', 'decrypto', 'uno'])).toEqual([
+      { gameId: 'tichu', players: ['나', '왼쪽'], startedAt: '2026-12-21T00:00:00.000Z' },
+      { gameId: '7w', players: ['A', 'B'], startedAt: NOW },
+      { gameId: 'decrypto', players: [], startedAt: '2026-12-19T00:00:00.000Z' },
+    ]);
+  });
+});
+
+describe('지난번 이름', () => {
+  it('직접 적은 이름만 남기고, 기본 이름은 빈칸으로 둔다', () => {
+    const kv = memoryKV();
+    saveNames(kv, [' 진 ', '플레이어 2', '']);
+    expect(loadNames(kv)).toEqual(['진', '', '']);
+  });
+
+  it('적은 이름이 하나도 없으면 앞서 저장한 이름을 지우지 않는다', () => {
+    const kv = memoryKV();
+    expect(loadNames(kv)).toBeNull();
+    saveNames(kv, ['진', '곰']);
+    saveNames(kv, ['', '플레이어 2']);
+    expect(loadNames(kv)).toEqual(['진', '곰']);
+    kv.setItem('fastboard:v1:names', '{"a":1}');
+    expect(loadNames(kv)).toBeNull();
   });
 });

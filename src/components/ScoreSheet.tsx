@@ -3,9 +3,12 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import {
   MAX_PLAYERS,
   addRound,
+  bonusSum,
   breakTie,
   canRank,
   createSheet,
+  editPlayers,
+  fillBonus,
   filledCounts,
   parseScore,
   rankPlayers,
@@ -13,12 +16,17 @@ import {
   setValue,
   tiedLeaders,
   totals,
+  winnerFix,
+  type Bonus,
   type ScoringDef,
   type Sheet,
 } from '../lib/score/engine';
 import { clearSession, loadSession, saveSession, type HistoryEntry, type Session } from '../lib/score/storage';
 import NumberInput from './NumberInput';
+import PlayerEditor from './PlayerEditor';
+import PlayerNames, { rememberNames } from './PlayerNames';
 import RecentGames, { keepResult } from './RecentGames';
+import ShareResult from './ShareResult';
 import { useStored } from './useStored';
 
 interface Props {
@@ -64,13 +72,20 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
   /** 동점 확인 화면에 적는 값: 기준 id → 플레이어별 값. null이면 그 화면이 아니다 */
   const [tieValues, setTieValues] = useState<Record<string, (number | null)[]> | null>(null);
   const [reverted, setReverted] = useState(false);
+  const [editingPlayers, setEditingPlayers] = useState(false);
+  /** 지금 적는 칸. 휴대폰 키보드가 이름 줄을 가려도 누구의 무슨 점수인지 보이게 한다 */
+  const [typing, setTyping] = useState<{ rowId: string; player: number } | null>(null);
   /** 지금 고치는 칸과 고치기 전 판. 글자를 칠 때마다 저장해도 되돌리기는 칸 단위로 하기 위한 것 */
   const editing = useRef<{ cell: string; from: Session } | null>(null);
 
   const { value: session, latest, saveFailed, persist, clear } = useStored<Session>(
     gameId,
     {
-      load: (kv) => loadSession(kv, gameId),
+      // 보너스 자동 계산이 생기기 전에 시작한 판도 이어서 쓸 수 있게 불러올 때 다시 채운다
+      load: (kv) => {
+        const s = loadSession(kv, gameId);
+        return s && { current: fillBonus(s.current, scoring), previous: s.previous && fillBonus(s.previous, scoring) };
+      },
       save: saveSession,
       clear: (kv) => clearSession(kv, gameId),
     },
@@ -78,6 +93,7 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
       editing.current = null;
       setDone(null);
       setTieValues(null);
+      setEditingPlayers(false);
     },
   );
   const sheet = session?.current ?? null;
@@ -101,7 +117,7 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
     persist(
       from.current.values[rowId][player] === v
         ? from
-        : { current: setValue(from.current, rowId, player, v), previous: from.current },
+        : { current: fillBonus(setValue(from.current, rowId, player, v), scoring), previous: from.current },
     );
   };
 
@@ -110,7 +126,23 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
     () => (sheet ? rankPlayers(totalScores, sheet.lowerIsBetter) : []),
     [sheet, totalScores],
   );
-  const showRanks = sheet !== null && canRank(filledCounts(sheet));
+  // 저절로 채우는 보너스 칸(요트 다이스): 행 id → 조건
+  const bonuses = useMemo<Record<string, Bonus>>(
+    () =>
+      scoring.type === 'categories'
+        ? Object.fromEntries(scoring.categories.flatMap((c) => (c.bonus ? [[c.id, c.bonus]] : [])))
+        : {},
+    [scoring],
+  );
+  const showRanks = sheet !== null && canRank(filledCounts(sheet, Object.keys(bonuses)));
+  // 합이 0이어야 하는 게임(루미큐브): 승자 칸에 넣을 점수가 있는 라운드
+  const fixes =
+    sheet && scoring.type === 'rounds' && scoring.zeroSum
+      ? sheet.rows.flatMap((row) => {
+          const fix = winnerFix(sheet.values[row.id]);
+          return fix ? [{ row, ...fix, wrong: sheet.values[row.id][fix.player] !== null }] : [];
+        })
+      : [];
   const tieBreaks = (scoring.type === 'categories' && scoring.tieBreaks) || [];
   const tied = tiedLeaders(ranks);
   // 행 id → 색 띠. 시트에는 저장하지 않고 게임 정의에서 매번 읽는다(저장 형식 v1 유지)
@@ -137,6 +169,7 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
   const start = () => {
     setDone(null);
     setTieValues(null);
+    rememberNames(names);
     change(createSheet(gameId, scoring, names, new Date().toISOString()), null);
   };
 
@@ -164,6 +197,7 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
       totals: totalScores,
       ranks: finalRanks,
       endedAt: new Date().toISOString(),
+      rows: final.rows.map((r) => ({ label: r.label, values: final.values[r.id] })),
     };
     const archived = keepResult(entry);
     if (archived) clear();
@@ -206,6 +240,7 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
           </button>
           <button onClick={() => reset(blankNames())}>새 게임</button>
           {!archived && <button onClick={() => setDone(null)}>점수표로 돌아가기</button>}
+          <ShareResult entry={entry} />
         </div>
       </section>
     );
@@ -220,23 +255,12 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
           {minPlayers === max ? `${max}명` : `${minPlayers}~${max}명`} · 한 사람이 모두의 점수를
           입력합니다
         </p>
-        <ol class="players">
-          {names.map((n, i) => (
-            <li key={i}>
-              <input
-                type="text"
-                value={n}
-                maxLength={12}
-                placeholder={`플레이어 ${i + 1}`}
-                aria-label={`플레이어 ${i + 1} 이름`}
-                onInput={(e) => {
-                  const v = e.currentTarget.value;
-                  setNames((prev) => prev.map((old, j) => (j === i ? v : old)));
-                }}
-              />
-            </li>
-          ))}
-        </ol>
+        <PlayerNames names={names} onNames={setNames} min={Math.max(minPlayers, 2)} max={max} />
+        {names.length < minPlayers && (
+          <p class="notice">
+            이 게임의 공식 인원은 {minPlayers}~{max}명입니다. 그대로 시작해도 됩니다.
+          </p>
+        )}
         <div class="actions">
           <button disabled={names.length <= 1} onClick={() => setNames(names.slice(0, -1))}>
             − 인원
@@ -249,6 +273,27 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
           </button>
         </div>
         <RecentGames gameId={gameId} />
+      </section>
+    );
+  }
+
+  if (editingPlayers) {
+    return (
+      <section class="sheet pad">
+        {padHead(sheet.startedAt)}
+        <PlayerEditor
+          players={sheet.players}
+          min={1}
+          max={max}
+          hasScore={(p) => sheet.rows.some((r) => sheet.values[r.id][p] !== null)}
+          onSave={(edits) => {
+            const next = editPlayers(sheet, edits);
+            rememberNames(next.players);
+            change(next, sheet);
+            setEditingPlayers(false);
+          }}
+          onCancel={() => setEditingPlayers(false)}
+        />
       </section>
     );
   }
@@ -305,13 +350,18 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
           이 브라우저에서는 자동 저장이 되지 않습니다. 페이지를 닫으면 점수가 사라집니다.
         </p>
       )}
+      {typing && (
+        <p class="typing" aria-hidden="true">
+          {sheet.players[typing.player]} · {sheet.rows.find((r) => r.id === typing.rowId)?.label}
+        </p>
+      )}
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th scope="col">항목</th>
               {sheet.players.map((p, i) => (
-                <th key={i} scope="col">
+                <th key={i} scope="col" class={typing?.player === i ? 'on' : undefined}>
                   {p}
                 </th>
               ))}
@@ -324,25 +374,38 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
                 style={rowColor[row.id] ? `--row-color: ${rowColor[row.id]}` : undefined}
                 class={rowColor[row.id] ? 'tinted' : undefined}
               >
-                <th scope="row">
+                <th scope="row" class={typing?.rowId === row.id ? 'on' : undefined}>
                   {row.label}
                   {row.hint && <small>{row.hint}</small>}
                 </th>
-                {sheet.players.map((p, i) => (
-                  <td key={i}>
-                    <NumberInput
-                      step={1}
-                      value={sheet.values[row.id][i]}
-                      parse={parseScore}
-                      aria-label={`${p} ${row.label}`}
-                      onValue={(v) => typeScore(row.id, i, v)}
-                      onDone={(bad) => {
-                        editing.current = null;
-                        setReverted(bad);
-                      }}
-                    />
-                  </td>
-                ))}
+                {sheet.players.map((p, i) =>
+                  bonuses[row.id] ? (
+                    <td key={i} class="auto">
+                      {sheet.values[row.id][i]}
+                      <small>
+                        {bonusSum(sheet, bonuses[row.id], i)}/{bonuses[row.id].min}
+                      </small>
+                    </td>
+                  ) : (
+                    <td
+                      key={i}
+                      onFocusIn={() => setTyping({ rowId: row.id, player: i })}
+                      onFocusOut={() => setTyping(null)}
+                    >
+                      <NumberInput
+                        step={1}
+                        value={sheet.values[row.id][i]}
+                        parse={parseScore}
+                        aria-label={`${p} ${row.label}`}
+                        onValue={(v) => typeScore(row.id, i, v)}
+                        onDone={(bad) => {
+                          editing.current = null;
+                          setReverted(bad);
+                        }}
+                      />
+                    </td>
+                  ),
+                )}
               </tr>
             ))}
           </tbody>
@@ -364,6 +427,17 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
           정수만 적을 수 있어 적기 전 점수로 되돌렸습니다. 음수는 -30처럼 적습니다.
         </p>
       )}
+      {fixes.length > 0 && (
+        <div class="fixes">
+          {fixes.map(({ row, player, score, wrong }) => (
+            <button key={row.id} onClick={() => change(setValue(sheet, row.id, player, score), sheet)}>
+              {wrong
+                ? `${row.label} 합이 0이 아님: ${sheet.players[player]} 점수를 +${score}점으로 고치기`
+                : `${row.label} 승자 ${sheet.players[player]}에게 +${score}점 넣기`}
+            </button>
+          ))}
+        </div>
+      )}
       <div class="actions">
         <button disabled={!previous} onClick={() => previous && change(previous, null)}>
           되돌리기
@@ -379,6 +453,7 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
             </button>
           </>
         )}
+        <button onClick={() => setEditingPlayers(true)}>이름·인원</button>
         <button class="primary" onClick={finish}>
           게임 종료
         </button>

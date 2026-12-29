@@ -82,7 +82,8 @@ describe('SkullKingSheet', () => {
 
     // 새 게임을 눌러도 결과는 최근 기록에 남는다
     fireEvent.click(screen.getByText('새 게임'));
-    expect(document.querySelector('.history li')?.textContent).toContain('A 20 · B 0');
+    expect(document.querySelector('.history li summary')?.textContent).toContain('1위 A 20 · 2위 B 0');
+    expect(document.querySelector('.history tbody tr')?.textContent).toBe('1라운드20');
   });
 
   it('라운드를 옮기면 라운드 제목이 보이게 한다', () => {
@@ -142,5 +143,46 @@ describe('SkullKingSheet', () => {
     localStorage.setItem(key, JSON.stringify(saved));
     act(() => void window.dispatchEvent(new StorageEvent('storage', { key, newValue: 'x' })));
     expect((screen.getByLabelText('B 예측') as HTMLInputElement).value).toBe('0');
+  });
+
+  it('결과 화면에서 새로고침해도 결과가 남는다', () => {
+    const first = render(<SkullKingSheet gameName="스컬킹" />);
+    start(['A', 'B']);
+    for (let r = 1; r < 10; r++) fireEvent.click(screen.getByText('다음 라운드'));
+    fireEvent.click(screen.getByText('게임 종료'));
+    first.unmount();
+    render(<SkullKingSheet gameName="스컬킹" />);
+    expect(screen.getByText('최종 결과')).toBeTruthy();
+    fireEvent.click(screen.getByText('점수표 다시 보기'));
+    expect(screen.queryByText('최종 결과')).toBeNull();
+    expect(screen.getByLabelText('A 예측')).toBeTruthy();
+  });
+
+  it('이름을 고치는 동안 다른 탭에서 판이 바뀌면 고치기 화면을 닫는다', () => {
+    render(<SkullKingSheet gameName="스컬킹" />);
+    start(['A', 'B', 'C']);
+    fireEvent.click(screen.getByText('이름·인원'));
+    const key = 'fastboard:v1:notes:skull-king';
+    const other = JSON.parse(localStorage.getItem(key)!);
+    other.players.pop();
+    other.entries.forEach((row: unknown[]) => row.pop());
+    const newValue = JSON.stringify(other);
+    localStorage.setItem(key, newValue);
+    act(() => void window.dispatchEvent(new StorageEvent('storage', { key, newValue })));
+    expect(screen.queryByText('저장')).toBeNull();
+    expect(screen.queryByLabelText('C 예측')).toBeNull();
+  });
+
+  it('진행 중에 이름을 고치고 사람을 더한다', () => {
+    render(<SkullKingSheet gameName="스컬킹" />);
+    start(['A', 'B']);
+    type('B 예측', '1');
+    fireEvent.click(screen.getByText('이름·인원'));
+    expect(screen.getByLabelText('A 빼기').hasAttribute('disabled')).toBe(true);
+    fireEvent.input(screen.getByLabelText('B 이름'), { target: { value: '비' } });
+    fireEvent.click(screen.getByText('+ 인원'));
+    fireEvent.click(screen.getByText('저장'));
+    expect((screen.getByLabelText('비 예측') as HTMLInputElement).value).toBe('1');
+    expect(screen.getByLabelText('플레이어 3 예측')).toBeTruthy();
   });
 });

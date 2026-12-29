@@ -1,7 +1,7 @@
 // 티츄 점수표(Preact island). 계산은 lib/notes/tichu, 저장은 lib/score/storage에만 위임한다.
 // 두 팀 카드 점수의 합이 늘 100점이라 막대 하나로 나눠 적는다.
 import { useMemo, useState } from 'preact/hooks';
-import { rankPlayers } from '../lib/score/engine';
+import { editNames, rankPlayers } from '../lib/score/engine';
 import {
   MAX_POINTS,
   MIN_POINTS,
@@ -22,12 +22,16 @@ import {
   type TichuNotes,
   type TichuRound,
 } from '../lib/notes/tichu';
-import { clearNotes, loadNotes, saveNotes } from '../lib/score/storage';
+import { clearNotes, loadNotes, saveNotes, type HistoryEntry } from '../lib/score/storage';
+import PlayerEditor from './PlayerEditor';
+import PlayerNames, { rememberNames } from './PlayerNames';
 import RecentGames, { keepResult } from './RecentGames';
 import { useWakeLock } from './ScoreSheet';
+import ShareResult from './ShareResult';
 import { useStored } from './useStored';
 
 const GAME_ID = 'tichu';
+const NAME_MAX = 8;
 const DEFAULT_NAMES = ['나', '왼쪽', '짝', '오른쪽'];
 const CALL_NAME: Record<Call, string> = { 0: '없음', 100: '스몰', 200: '라지' };
 
@@ -38,12 +42,17 @@ interface Props {
 const signed = (n: number) => (n > 0 ? `+${n}` : String(n));
 
 export default function TichuSheet({ gameName }: Props) {
-  const { value: notes, saveFailed, persist, clear } = useStored<TichuNotes>(GAME_ID, {
-    load: (kv) => loadNotes(kv, GAME_ID, isTichuNotes),
-    save: (kv, next) => saveNotes(kv, GAME_ID, next),
-    clear: (kv) => clearNotes(kv, GAME_ID),
-  });
+  const { value: notes, saveFailed, persist, clear } = useStored<TichuNotes>(
+    GAME_ID,
+    {
+      load: (kv) => loadNotes(kv, GAME_ID, isTichuNotes),
+      save: (kv, next) => saveNotes(kv, GAME_ID, next),
+      clear: (kv) => clearNotes(kv, GAME_ID),
+    },
+    () => setEditingPlayers(false),
+  );
   const [names, setNames] = useState<string[]>(() => Array(4).fill(''));
+  const [editingPlayers, setEditingPlayers] = useState(false);
 
   const totals = useMemo(() => (notes ? runningTotals(notes) : []), [notes]);
   const result = useMemo(() => (notes ? matchResult(notes) : null), [notes]);
@@ -54,18 +63,20 @@ export default function TichuSheet({ gameName }: Props) {
     if (confirm('점수표를 모두 지울까요?')) clear();
   };
 
+  const resultOf = (n: TichuNotes, teams: string[], final: [number, number]): HistoryEntry => ({
+    gameId: GAME_ID,
+    gameName,
+    players: teams,
+    totals: final,
+    ranks: rankPlayers(final),
+    // 끝난 시각은 따로 적지 않는다. 며칠 뒤에 새 게임을 눌러도 날짜가 맞도록 시작한 날을 쓴다
+    endedAt: n.startedAt,
+    rows: n.rounds.map((r, i) => ({ label: `${i + 1}라운드`, values: roundScore(r) })),
+  });
+
   /** 끝난 판을 최근 기록에 남기고 새 판을 준비한다 */
-  const newGame = (saved: TichuNotes, teams: string[], final: [number, number]) => {
-    const kept = keepResult({
-      gameId: GAME_ID,
-      gameName,
-      players: teams,
-      totals: final,
-      ranks: rankPlayers(final),
-      // 끝난 시각은 따로 적지 않는다. 며칠 뒤에 새 게임을 눌러도 날짜가 맞도록 시작한 날을 쓴다
-      endedAt: saved.startedAt,
-    });
-    if (kept || confirm('결과를 최근 기록에 저장하지 못했습니다. 그래도 지울까요?')) clear();
+  const newGame = (result: HistoryEntry) => {
+    if (keepResult(result) || confirm('결과를 최근 기록에 저장하지 못했습니다. 그래도 지울까요?')) clear();
   };
 
   const padHead = (date?: string) => (
@@ -81,32 +92,44 @@ export default function TichuSheet({ gameName }: Props) {
         {padHead()}
         <h2 class="pad-sub">앉은 순서대로 이름 적기</h2>
         <p class="muted">마주 앉은 1번과 3번, 2번과 4번이 한 팀입니다.</p>
-        <ol class="players tc-names">
-          {names.map((n, i) => (
-            <li key={i} data-side={teamOf(i)}>
-              <input
-                type="text"
-                value={n}
-                maxLength={8}
-                placeholder={DEFAULT_NAMES[i]}
-                aria-label={`플레이어 ${i + 1} 이름`}
-                onInput={(e) => {
-                  const v = e.currentTarget.value;
-                  setNames((prev) => prev.map((old, j) => (j === i ? v : old)));
-                }}
-              />
-            </li>
-          ))}
-        </ol>
+        <PlayerNames
+          names={names}
+          onNames={setNames}
+          min={4}
+          max={4}
+          maxLength={NAME_MAX}
+          placeholder={(i) => DEFAULT_NAMES[i]}
+          side={teamOf}
+        />
         <button
           class="primary block"
-          onClick={() =>
-            persist(createTichuNotes(names.map((n, i) => n.trim() || DEFAULT_NAMES[i]), new Date().toISOString()))
-          }
+          onClick={() => {
+            rememberNames(names);
+            persist(createTichuNotes(names.map((n, i) => n.trim() || DEFAULT_NAMES[i]), new Date().toISOString()));
+          }}
         >
           시작
         </button>
         <RecentGames gameId={GAME_ID} />
+      </section>
+    );
+  }
+
+  if (editingPlayers) {
+    return (
+      <section class="sheet pad">
+        {padHead(notes.startedAt)}
+        <PlayerEditor
+          players={notes.players}
+          min={4}
+          max={4}
+          maxLength={NAME_MAX}
+          onSave={(edits) => {
+            persist({ ...notes, players: editNames(notes.players, edits) });
+            setEditingPlayers(false);
+          }}
+          onCancel={() => setEditingPlayers(false)}
+        />
       </section>
     );
   }
@@ -249,13 +272,15 @@ export default function TichuSheet({ gameName }: Props) {
       )}
       <div class="actions">
         {over && (
-          <button class="primary" onClick={() => newGame(notes, teamNames, last)}>
+          <button class="primary" onClick={() => newGame(resultOf(notes, teamNames, last))}>
             새 게임
           </button>
         )}
         {notes.rounds.length > 0 && (
           <button onClick={() => persist(removeLastRound(notes))}>마지막 라운드 고치기</button>
         )}
+        {over && <ShareResult entry={resultOf(notes, teamNames, last)} />}
+        <button onClick={() => setEditingPlayers(true)}>이름 고치기</button>
         {!over && (
           <button class="ghost" onClick={reset}>
             초기화

@@ -4,6 +4,9 @@ import {
   breakTie,
   canRank,
   createSheet,
+  editNames,
+  editPlayers,
+  fillBonus,
   filledCounts,
   normalizePlayers,
   parseScore,
@@ -12,6 +15,7 @@ import {
   setValue,
   tiedLeaders,
   totals,
+  winnerFix,
   type ScoringDef,
 } from './engine';
 
@@ -169,5 +173,86 @@ describe('순위를 보여 줄 때', () => {
     expect(canRank([2, 1])).toBe(false);
     expect(canRank([2, 2])).toBe(true);
     expect(canRank([])).toBe(false);
+  });
+});
+
+describe('진행 중에 사람 고치기', () => {
+  it('이름을 비우면 원래 이름을, 새 사람은 겹치지 않는 기본 이름을 쓴다', () => {
+    expect(editNames(['진', '플레이어 2', '플레이어 3'], [
+      { from: 1, name: ' ' },
+      { from: 2, name: ' 곰 ' },
+      { from: null, name: '' },
+      { from: null, name: '아주아주아주아주아주긴이름' },
+    ])).toEqual(['플레이어 2', '곰', '플레이어 3', '아주아주아주아주아주긴이']);
+  });
+
+  it('적은 점수는 그 사람을 따라가고, 새 사람은 빈칸으로 시작한다', () => {
+    let s = createSheet('7w', categories, ['A', 'B', 'C'], NOW);
+    s = setValue(s, 'military', 0, 1);
+    s = setValue(s, 'military', 1, 2);
+    s = setValue(s, 'military', 2, 3);
+    const next = editPlayers(s, [{ from: 2, name: 'C' }, { from: 1, name: '비' }, { from: null, name: '새' }]);
+    expect(next.players).toEqual(['C', '비', '새']);
+    expect(next.values.military).toEqual([3, 2, null]);
+    expect(next.values.coins).toEqual([null, null, null]);
+    expect(s.players).toEqual(['A', 'B', 'C']);
+  });
+
+  it('아무도 남지 않거나 너무 많으면 거부한다', () => {
+    const s = createSheet('7w', categories, ['A'], NOW);
+    expect(() => editPlayers(s, [])).toThrow(RangeError);
+    expect(() => editPlayers(s, Array.from({ length: 13 }, () => ({ from: null, name: '' })))).toThrow(RangeError);
+  });
+});
+
+describe('자동 보너스 칸', () => {
+  const upper: ScoringDef = {
+    type: 'categories',
+    categories: [
+      { id: 'ones', label: '1' },
+      { id: 'sixes', label: '6' },
+      { id: 'bonus', label: '보너스', bonus: { of: ['ones', 'sixes'], min: 20, score: 35 } },
+      { id: 'choice', label: '초이스' },
+    ],
+  };
+  const play = (...cells: [string, number, number | null][]) =>
+    fillBonus(cells.reduce((s, [id, p, v]) => setValue(s, id, p, v), createSheet('y', upper, ['A', 'B'], NOW)), upper);
+
+  it('기준에 닿으면 바로, 다 적고도 못 닿으면 0점, 그 전에는 비워 둔다', () => {
+    expect(play(['sixes', 0, 20]).values.bonus).toEqual([35, null]);
+    expect(play(['sixes', 0, 12], ['ones', 0, 3], ['choice', 1, 9]).values.bonus).toEqual([0, null]);
+  });
+
+  it('점수를 고쳐 기준 아래로 내려가면 보너스도 사라진다', () => {
+    const before = play(['sixes', 0, 20]);
+    expect(fillBonus(setValue(before, 'sixes', 0, 12), upper).values.bonus).toEqual([null, null]);
+  });
+
+  it('자동 칸은 적은 칸 수에 넣지 않는다', () => {
+    expect(filledCounts(play(['sixes', 0, 20], ['ones', 1, 3]), ['bonus'])).toEqual([1, 1]);
+  });
+
+  it('자동 칸이 없는 게임은 시트를 그대로 돌려준다', () => {
+    const s = createSheet('7w', categories, ['A'], NOW);
+    expect(fillBonus(s, categories)).toBe(s);
+  });
+});
+
+describe('합이 0이어야 하는 라운드의 승자 점수', () => {
+  it('한 명만 비고 나머지가 모두 잃었으면 그 사람이 승자다', () => {
+    expect(winnerFix([-11, null, -5, -30])).toEqual({ player: 1, score: 46 });
+  });
+
+  it('다 적었는데 합이 0이 아니면 승자 점수를 고쳐 준다', () => {
+    expect(winnerFix([-11, 45, -5, -30])).toEqual({ player: 1, score: 46 });
+    expect(winnerFix([-11, 46, -5, -30])).toBeNull();
+  });
+
+  it('승자를 알 수 없으면 아무것도 권하지 않는다', () => {
+    expect(winnerFix([null, null, -5])).toBeNull();
+    expect(winnerFix([10, null, -5])).toBeNull();
+    expect(winnerFix([10, 20, -5])).toBeNull();
+    expect(winnerFix([null, 0])).toBeNull();
+    expect(winnerFix([null])).toBeNull();
   });
 });

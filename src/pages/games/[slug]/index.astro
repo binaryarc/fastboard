@@ -7,7 +7,7 @@ import GuideBlock from '../../../components/GuideBlock.astro';
 import GuideTabs from '../../../components/GuideTabs.astro';
 import Base from '../../../layouts/Base.astro';
 import { AFFILIATE_NOTICE } from '../../../lib/affiliate';
-import { guideMeta } from '../../../lib/seo';
+import { guideIntro, guideMeta } from '../../../lib/seo';
 import SetupFigure from '../../../components/SetupFigure.astro';
 import { DIFFICULTY_LABEL, playersText } from '../../../lib/recommend';
 import { scoreTabName, sheetNameOf } from '../../../lib/sheet';
@@ -60,7 +60,7 @@ const jsonLd = {
     <div><dt>난이도</dt><dd>{DIFFICULTY_LABEL[g.difficulty]}</dd></div>
     <div><dt>나이</dt><dd>{g.age}세부터</dd></div>
   </dl>
-  <p>{g.summary}</p>
+  <p>{g.summary} {guideIntro(g)}</p>
   <a class="button primary block" href={`/games/${game.id}/score/`}>{g.name} {sheetName} 열기</a>
   {demo && (
     <DemoPlayer client:visible gameName={g.name} demo={demo.data} board={`/images/games/${game.id}/demo-board.webp`} />

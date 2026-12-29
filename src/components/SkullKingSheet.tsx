@@ -7,6 +7,7 @@ import {
   MIN_PLAYERS,
   ROUNDS,
   createSkullKingNotes,
+  editSkullKingPlayers,
   finishedRounds,
   isSkullKingNotes,
   roundScore,
@@ -16,10 +17,13 @@ import {
   type SkullKingEntry,
   type SkullKingNotes,
 } from '../lib/notes/skull-king';
-import { clearNotes, loadNotes, saveNotes } from '../lib/score/storage';
+import { clearNotes, loadNotes, saveNotes, type HistoryEntry } from '../lib/score/storage';
 import NumberInput from './NumberInput';
+import PlayerEditor from './PlayerEditor';
+import PlayerNames, { rememberNames } from './PlayerNames';
 import RecentGames, { keepResult } from './RecentGames';
 import { useWakeLock } from './ScoreSheet';
+import ShareResult from './ShareResult';
 import { useStored } from './useStored';
 
 const GAME_ID = 'skull-king';
@@ -38,13 +42,18 @@ const parseCount = (v: string): number | null | 'invalid' => {
 };
 
 export default function SkullKingSheet({ gameName }: Props) {
-  const { value: notes, latest, saveFailed, persist, clear } = useStored<SkullKingNotes>(GAME_ID, {
-    load: (kv) => loadNotes(kv, GAME_ID, isSkullKingNotes),
-    save: (kv, next) => saveNotes(kv, GAME_ID, next),
-    clear: (kv) => clearNotes(kv, GAME_ID),
-  });
+  const { value: notes, latest, saveFailed, persist, clear } = useStored<SkullKingNotes>(
+    GAME_ID,
+    {
+      load: (kv) => loadNotes(kv, GAME_ID, isSkullKingNotes),
+      save: (kv, next) => saveNotes(kv, GAME_ID, next),
+      clear: (kv) => clearNotes(kv, GAME_ID),
+    },
+    () => setEditingPlayers(false),
+  );
   const [names, setNames] = useState<string[]>(() => Array(4).fill(''));
-  const [finished, setFinished] = useState(false);
+  const [editingPlayers, setEditingPlayers] = useState(false);
+  const finished = notes?.finished ?? false;
   const roundHead = useRef<HTMLDivElement>(null);
 
   useWakeLock(notes !== null && !finished);
@@ -57,20 +66,23 @@ export default function SkullKingSheet({ gameName }: Props) {
     if (confirm('점수표를 모두 지울까요?')) clear();
   };
 
+  const resultOf = (n: SkullKingNotes): HistoryEntry => ({
+    gameId: GAME_ID,
+    gameName,
+    players: n.players,
+    totals,
+    ranks,
+    // 끝난 시각은 따로 적지 않는다. 며칠 뒤에 새 게임을 눌러도 날짜가 맞도록 시작한 날을 쓴다
+    endedAt: n.startedAt,
+    rows: n.entries.map((row, r) => ({
+      label: `${r + 1}라운드`,
+      values: row.map((e) => roundScore(n.dealt[r], e.bid, e.tricks, e.bonus)),
+    })),
+  });
+
   /** 끝난 판을 최근 기록에 남기고 새 판을 준비한다 */
   const newGame = (saved: SkullKingNotes) => {
-    const kept = keepResult({
-      gameId: GAME_ID,
-      gameName,
-      players: saved.players,
-      totals,
-      ranks,
-      // 끝난 시각은 따로 적지 않는다. 며칠 뒤에 새 게임을 눌러도 날짜가 맞도록 시작한 날을 쓴다
-      endedAt: saved.startedAt,
-    });
-    if (!kept && !confirm('결과를 최근 기록에 저장하지 못했습니다. 그래도 지울까요?')) return;
-    clear();
-    setFinished(false);
+    if (keepResult(resultOf(saved)) || confirm('결과를 최근 기록에 저장하지 못했습니다. 그래도 지울까요?')) clear();
   };
 
   const padHead = (date?: string) => (
@@ -88,23 +100,7 @@ export default function SkullKingSheet({ gameName }: Props) {
         <p class="muted">
           {MIN_PLAYERS}~{MAX_PLAYERS}명 · 한 사람이 모두의 예측과 획득 트릭을 입력합니다
         </p>
-        <ol class="players">
-          {names.map((n, i) => (
-            <li key={i}>
-              <input
-                type="text"
-                value={n}
-                maxLength={12}
-                placeholder={`플레이어 ${i + 1}`}
-                aria-label={`플레이어 ${i + 1} 이름`}
-                onInput={(e) => {
-                  const v = e.currentTarget.value;
-                  setNames((prev) => prev.map((old, j) => (j === i ? v : old)));
-                }}
-              />
-            </li>
-          ))}
-        </ol>
+        <PlayerNames names={names} onNames={setNames} min={MIN_PLAYERS} max={MAX_PLAYERS} />
         <div class="actions">
           <button
             disabled={names.length <= MIN_PLAYERS}
@@ -121,7 +117,7 @@ export default function SkullKingSheet({ gameName }: Props) {
           <button
             class="primary"
             onClick={() => {
-              setFinished(false);
+              rememberNames(names);
               persist(createSkullKingNotes(names, new Date().toISOString()));
             }}
           >
@@ -152,8 +148,30 @@ export default function SkullKingSheet({ gameName }: Props) {
           <button class="primary" onClick={() => newGame(notes)}>
             새 게임
           </button>
-          <button onClick={() => setFinished(false)}>점수표 다시 보기</button>
+          <button onClick={() => persist({ ...notes, finished: false })}>점수표 다시 보기</button>
+          <ShareResult entry={resultOf(notes)} />
         </div>
+      </section>
+    );
+  }
+
+  if (editingPlayers) {
+    return (
+      <section class="sheet pad">
+        {padHead(notes.startedAt)}
+        <PlayerEditor
+          players={notes.players}
+          min={MIN_PLAYERS}
+          max={MAX_PLAYERS}
+          hasScore={(p) => notes.entries.some((row) => row[p].bid !== null || row[p].tricks !== null)}
+          onSave={(edits) => {
+            const next = editSkullKingPlayers(notes, edits);
+            rememberNames(next.players);
+            persist(next);
+            setEditingPlayers(false);
+          }}
+          onCancel={() => setEditingPlayers(false)}
+        />
       </section>
     );
   }
@@ -257,10 +275,11 @@ export default function SkullKingSheet({ gameName }: Props) {
             다음 라운드
           </button>
         ) : (
-          <button class="primary" onClick={() => setFinished(true)}>
+          <button class="primary" onClick={() => persist({ ...notes, finished: true })}>
             게임 종료
           </button>
         )}
+        <button onClick={() => setEditingPlayers(true)}>이름·인원</button>
         <button class="ghost" onClick={reset}>
           초기화
         </button>

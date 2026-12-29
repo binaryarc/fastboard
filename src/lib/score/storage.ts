@@ -23,12 +23,23 @@ export interface HistoryEntry {
   totals: number[];
   ranks: number[];
   endedAt: string;
+  /** 항목·라운드별 점수(지난 판 자세히 보기). 2026-12-29 이전 기록에는 없다 */
+  rows?: { label: string; values: (number | null)[] }[];
+}
+
+/** 홈의 이어하기에 보여 줄 진행 중인 판 */
+export interface ActiveGame {
+  gameId: string;
+  /** 전용 기록지에 사람 이름이 없으면(디크립토) 빈 배열 */
+  players: string[];
+  startedAt: string;
 }
 
 export const HISTORY_LIMIT = 10;
 const PREFIX = 'fastboard:v1';
 const sessionKey = (gameId: string) => `${PREFIX}:session:${gameId}`;
 const HISTORY_KEY = `${PREFIX}:history`;
+const NAMES_KEY = `${PREFIX}:names`;
 
 function read<T>(kv: KV, key: string): T | null {
   try {
@@ -96,6 +107,31 @@ export function clearNotes(kv: KV, gameId: string): void {
   } catch {
     // 저장소 접근 불가 시 지울 것도 없다
   }
+}
+
+/** gameIds 가운데 진행 중인 판이 있는 것만, 최근에 시작한 순서로 */
+export function activeGames(kv: KV, gameIds: string[]): ActiveGame[] {
+  return gameIds
+    .flatMap((gameId) => {
+      const saved = loadSession(kv, gameId)?.current ?? read<Partial<ActiveGame>>(kv, notesKey(gameId));
+      if (typeof saved?.startedAt !== 'string') return [];
+      return [{ gameId, players: Array.isArray(saved.players) ? saved.players : [], startedAt: saved.startedAt }];
+    })
+    .sort((a, b) => b.startedAt.localeCompare(a.startedAt));
+}
+
+/** 이름을 적지 않아 붙은 기본 이름인지 */
+export const isDefaultName = (name: string): boolean => /^플레이어 \d+$/.test(name.trim());
+
+/** 다음 게임에서 다시 쓸 이름을 남긴다. 직접 적은 이름이 없으면 앞서 남긴 이름을 그대로 둔다 */
+export function saveNames(kv: KV, names: string[]): void {
+  const typed = names.map((n) => (isDefaultName(n) ? '' : n.trim()));
+  if (typed.some(Boolean)) write(kv, NAMES_KEY, typed);
+}
+
+export function loadNames(kv: KV): string[] | null {
+  const n = read<unknown>(kv, NAMES_KEY);
+  return Array.isArray(n) && n.length > 0 && n.every((x) => typeof x === 'string') ? n : null;
 }
 
 /**

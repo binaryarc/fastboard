@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import GameSearch from '../../components/GameSearch.astro';
 import Base from '../../layouts/Base.astro';
 import { DIFFICULTY_LABEL, playersText } from '../../lib/recommend';
 
@@ -12,10 +13,11 @@ const games = (await getCollection('games')).sort((a, b) => a.data.name.localeCo
 >
   <h1>게임 목록</h1>
   <p><a class="button block" href="/recommend/">인원·난이도·시간으로 게임 추천받기</a></p>
+  <GameSearch />
   <ul class="cards">
     {
       games.map((g) => (
-        <li>
+        <li data-names={[g.data.name, g.data.nameEn, ...g.data.aliases].join(' ')}>
           <a href={`/games/${g.id}/`} class:list={[{ 'has-icon': g.data.icon }]}>
             {g.data.icon && <img class="game-icon" src={g.data.icon} alt="" width="56" height="56" />}
             <strong>{g.data.name}</strong>

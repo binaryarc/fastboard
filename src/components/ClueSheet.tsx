@@ -1,6 +1,7 @@
 // 클루 추리 노트(Preact island). 추론은 lib/notes/clue, 저장은 lib/score/storage에만 위임한다.
 // 한 사람이 자기 휴대폰을 추리 노트 한 장처럼 쓴다. 흐린 표시는 자동으로 채운 것이다.
 import { useMemo, useState } from 'preact/hooks';
+import { editNames } from '../lib/score/engine';
 import {
   CLUE_EDITIONS,
   GROUPS,
@@ -20,6 +21,8 @@ import {
   type Mark,
 } from '../lib/notes/clue';
 import { clearNotes, loadNotes, saveNotes } from '../lib/score/storage';
+import PlayerEditor from './PlayerEditor';
+import PlayerNames, { rememberNames } from './PlayerNames';
 import { useWakeLock } from './ScoreSheet';
 import { useStored } from './useStored';
 
@@ -38,12 +41,17 @@ const defaultName = (i: number) => (i === 0 ? '나' : `${i + 1}번`);
 const cardsOf = (g: (typeof GROUPS)[number]) => Array.from({ length: g.count }, (_, i) => g.start + i);
 
 export default function ClueSheet({ gameName }: Props) {
-  const { value: notes, saveFailed, persist, clear } = useStored<ClueNotes>(GAME_ID, {
-    load: (kv) => loadNotes(kv, GAME_ID, isClueNotes),
-    save: (kv, next) => saveNotes(kv, GAME_ID, next),
-    clear: (kv) => clearNotes(kv, GAME_ID),
-  });
+  const { value: notes, saveFailed, persist, clear } = useStored<ClueNotes>(
+    GAME_ID,
+    {
+      load: (kv) => loadNotes(kv, GAME_ID, isClueNotes),
+      save: (kv, next) => saveNotes(kv, GAME_ID, next),
+      clear: (kv) => clearNotes(kv, GAME_ID),
+    },
+    () => setEditingPlayers(false),
+  );
   const [picking, setPicking] = useState(false);
+  const [editingPlayers, setEditingPlayers] = useState(false);
   const [edition, setEdition] = useState<Edition>('new');
   const [names, setNames] = useState<string[]>(() => Array(4).fill(''));
   const [cardNames, setCardNames] = useState<string[]>(() => Array(CLUE_EDITIONS.new.names.length).fill(''));
@@ -95,23 +103,7 @@ export default function ClueSheet({ gameName }: Props) {
         </div>
         <h2 class="pad-sub">플레이어</h2>
         <p class="muted">나부터 내 왼쪽으로 앉은 순서대로 적습니다. 순서가 맞아야 자동 표시가 정확합니다.</p>
-        <ol class="players">
-          {names.map((n, i) => (
-            <li key={i}>
-              <input
-                type="text"
-                value={n}
-                maxLength={12}
-                placeholder={defaultName(i)}
-                aria-label={`플레이어 ${i + 1} 이름`}
-                onInput={(e) => {
-                  const v = e.currentTarget.value;
-                  setNames((prev) => prev.map((old, j) => (j === i ? v : old)));
-                }}
-              />
-            </li>
-          ))}
-        </ol>
+        <PlayerNames names={names} onNames={setNames} min={MIN_PLAYERS} max={MAX_PLAYERS} placeholder={defaultName} />
         <details class="cl-rename">
           <summary>카드 이름 고치기</summary>
           <p class="muted">영화·캐릭터판처럼 카드 이름이 다르면 여기에 적으세요. 비워 두면 원래 이름을 씁니다.</p>
@@ -148,6 +140,7 @@ export default function ClueSheet({ gameName }: Props) {
           <button
             class="primary"
             onClick={() => {
+              rememberNames(names);
               const players = names.map((n, i) => n.trim() || defaultName(i));
               persist(createClueNotes(players, edition, cardNames, new Date().toISOString()));
               setPicking(true);
@@ -166,6 +159,24 @@ export default function ClueSheet({ gameName }: Props) {
     </p>
   );
   const hand = notes.marks.filter((row) => row[0] === 'yes').length;
+
+  if (editingPlayers) {
+    return (
+      <section class="sheet pad">
+        {padHead(notes.startedAt)}
+        <PlayerEditor
+          players={notes.players}
+          min={notes.players.length}
+          max={notes.players.length}
+          onSave={(edits) => {
+            persist({ ...notes, players: editNames(notes.players, edits) });
+            setEditingPlayers(false);
+          }}
+          onCancel={() => setEditingPlayers(false)}
+        />
+      </section>
+    );
+  }
 
   if (picking) {
     return (
@@ -389,6 +400,7 @@ export default function ClueSheet({ gameName }: Props) {
 
       <div class="actions">
         <button onClick={() => setPicking(true)}>내 카드 고치기</button>
+        <button onClick={() => setEditingPlayers(true)}>이름 고치기</button>
         <button class="ghost" onClick={reset}>
           초기화
         </button>

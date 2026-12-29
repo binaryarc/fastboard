@@ -3,7 +3,7 @@
 //  - 1 이상 예측: 맞히면 트릭당 20점 + 보너스, 틀리면 차이 1당 -10점(보너스 없음)
 //  - 0 예측: 맞히면 그 라운드에 받은 카드 수×10점 + 보너스, 틀리면 받은 카드 수×-10점
 //    (기본은 라운드 번호 = 받은 카드 수. 7~8인은 덱이 모자라 후반 라운드 장수를 반복하므로 따로 적는다)
-import { normalizePlayers } from '../score/engine';
+import { editNames, movePlayers, normalizePlayers, type PlayerEdit } from '../score/engine';
 
 export const ROUNDS = 10;
 export const MIN_PLAYERS = 2;
@@ -28,6 +28,8 @@ export interface SkullKingNotes {
   /** entries[라운드-1][플레이어] */
   entries: SkullKingEntry[][];
   startedAt: string;
+  /** 게임 종료를 눌러 결과를 보는 중인지. 새로고침해도 결과 화면이 남게 저장한다 */
+  finished?: boolean;
 }
 
 const BONUS_LIMIT = 9_999;
@@ -58,6 +60,18 @@ export function createSkullKingNotes(names: string[], now: string): SkullKingNot
     dealt: Array.from({ length: ROUNDS }, (_, i) => i + 1),
     entries: Array.from({ length: ROUNDS }, () => players.map(emptyEntry)),
     startedAt: now,
+  };
+}
+
+/** 진행 중에 이름을 바꾸고 사람을 더하거나 뺀다. 적은 예측·획득은 그 사람을 따라간다 */
+export function editSkullKingPlayers(notes: SkullKingNotes, edits: PlayerEdit[]): SkullKingNotes {
+  if (edits.length < MIN_PLAYERS || edits.length > MAX_PLAYERS) {
+    throw new RangeError(`플레이어 수는 ${MIN_PLAYERS}~${MAX_PLAYERS}명이어야 합니다`);
+  }
+  return {
+    ...notes,
+    players: editNames(notes.players, edits),
+    entries: notes.entries.map((row) => movePlayers(row, edits, emptyEntry)),
   };
 }
 

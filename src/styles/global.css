@@ -73,6 +73,15 @@ button:disabled { opacity: 0.4; cursor: not-allowed; }
   display: flex; flex-direction: column; gap: 2px; padding: 14px 16px;
   background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none;
 }
+/* 첫 화면의 짧은 목록: 휴대폰에서 두 줄로 놓아 길이를 줄인다 */
+.cards.compact { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+.cards.compact a.has-icon { height: 100%; padding: 10px; grid-template-columns: 44px 1fr; column-gap: 10px; align-content: center; }
+.cards.compact .game-icon { width: 44px; height: 44px; border-radius: 11px; }
+.cards.compact .muted { font-size: 0.82rem; }
+.game-search input {
+  width: 100%; min-height: var(--tap); padding: 0 14px; border-radius: var(--radius); border: 1px solid var(--line);
+  background: var(--bg); color: var(--ink); font: inherit;
+}
 .steps { padding-left: 1.4rem; }
 .steps li { margin: 0.4rem 0; }
 .breadcrumb { font-size: 0.9rem; color: var(--muted); }
@@ -121,7 +130,7 @@ figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 6px; line-heigh
 .pad-title { font-weight: 800; font-size: 1.05rem; letter-spacing: 0.02em; }
 .pad-title::before { content: 'SCORE · '; color: var(--muted); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.08em; }
 .pad-date { font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.pad-sub { font-size: 0.95rem; margin: 6px 0 8px; color: var(--muted); font-weight: 700; }
+.pad-sub { font-size: 0.95rem; margin: 6px 0 8px; color: var(--muted); font-weight: 700; scroll-margin-top: calc(var(--head-h) + 8px); }
 
 /* 지금 적는 칸 강조. 칸 종류별 배경 규칙보다 우선해야 한다(막대 입력은 제 초점 표시를 쓴다) */
 .sheet input:not([type='range']):focus { outline: none; background: #fff7c7; }
@@ -135,6 +144,8 @@ figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 6px; line-heigh
 .sheet input[type='text']::placeholder { color: #b4b0a5; }
 .players { padding-left: 1.8rem; display: grid; gap: 2px; margin: 0; }
 .players li::marker { color: var(--muted); font-weight: 700; }
+.player-edit { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; }
+.recall { margin-top: 12px; padding: 8px 14px; font-size: 0.92rem; text-align: left; }
 
 /* 격자 기록표 */
 .table-wrap { overflow-x: auto; margin: 0 -14px; padding: 0 14px 4px; }
@@ -163,6 +174,20 @@ figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 6px; line-heigh
 }
 .sheet input::-webkit-outer-spin-button, .sheet input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
+/* 적는 중인 칸의 이름과 항목. 표가 길어 이름 줄이 화면 밖에 있어도 보이게 머리글 바로 아래에 띄운다 */
+.typing {
+  position: fixed; top: calc(var(--head-h) + 6px); left: 50%; transform: translateX(-50%); z-index: 15; margin: 0;
+  max-width: calc(100vw - 32px); padding: 6px 16px; border-radius: 999px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background: var(--ink); color: #fff; font-weight: 700; pointer-events: none;
+}
+.pad td input { scroll-margin-top: calc(var(--head-h) + 52px); }
+.pad table th.on { background: #fff7c7; }
+/* 저절로 채워지는 보너스 칸 */
+.pad td.auto { font-size: 1.35rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pad td.auto small { display: block; color: var(--muted); font-size: 0.75rem; line-height: 1.2; }
+.fixes { display: grid; gap: 8px; margin-top: 12px; }
+.fixes button { min-height: var(--tap); padding: 8px 14px; font-size: 0.95rem; text-align: left; justify-content: flex-start; border-color: var(--felt); color: var(--felt); }
+
 /* 합계 줄: 두 줄 괘선, 우승자는 빨간 펜 동그라미 */
 .pad tfoot th, .pad tfoot td { border-top: 4px double var(--ink); }
 .pad tfoot td { padding: 6px 0; }
@@ -189,7 +214,15 @@ figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 6px; line-heigh
 .result .score { font-variant-numeric: tabular-nums; font-size: 1.15rem; }
 .history { margin-top: 18px; }
 .history summary { cursor: pointer; min-height: var(--tap); display: flex; align-items: center; color: var(--muted); }
-.history ul { padding-left: 1.2rem; font-size: 0.9rem; }
+.history ul { list-style: none; padding: 0; margin: 0; font-size: 0.9rem; }
+.history li { border-bottom: 1px solid var(--line); }
+.history li summary { gap: 10px; padding: 8px 0; color: var(--ink); }
+.history li summary::before { content: '▸'; color: var(--muted); }
+.history li details[open] summary::before { content: '▾'; }
+.history li time { flex: none; color: var(--muted); font-size: 0.85rem; }
+.history li td { padding: 6px 4px; font-variant-numeric: tabular-nums; }
+.history li details > button { margin: 10px 0 14px; }
+.share-note { flex-basis: 100%; margin: 0; }
 
 /* ── 디크립토 노트 시트 ─────────────────────────────── */
 .pad-title[data-kind='note']::before { content: 'NOTE · '; }
@@ -266,7 +299,7 @@ figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 6px; line-heigh
 .game-menu[open] summary { background: var(--bar-ink); color: var(--bar); border-color: var(--bar-ink); }
 .game-menu ul { color: var(--ink); }
 .game-menu ul {
-  position: absolute; right: 0; top: calc(100% + 6px); min-width: 230px; margin: 0; padding: 6px;
+  position: absolute; right: 0; top: calc(100% + 6px); min-width: 230px; width: max-content; margin: 0; padding: 6px;
   list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 12px;
   box-shadow: 0 12px 32px rgb(0 0 0 / 0.14);
   /* 게임이 많아 화면보다 길어지면 메뉴 안에서 넘긴다 */
