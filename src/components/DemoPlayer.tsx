@@ -6,12 +6,10 @@ import PieceView from './PieceView';
 
 interface Props {
   gameName: string;
-  /** 게임별 판 그림(없으면 기본 테이블) */
-  board?: string;
   demo: Demo;
 }
 
-export default function DemoPlayer({ gameName, demo, board }: Props) {
+export default function DemoPlayer({ gameName, demo }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const [i, setI] = useState(0);
@@ -36,7 +34,7 @@ export default function DemoPlayer({ gameName, demo, board }: Props) {
   return (
     <>
       <button class="button block demo-open" onClick={() => { setI(0); setOpen(true); }}>
-        <span aria-hidden="true">▶ </span>예시 진행 보기
+        예시 진행 보기
       </button>
       <dialog
         ref={ref}
@@ -59,7 +57,7 @@ export default function DemoPlayer({ gameName, demo, board }: Props) {
             ✕
           </button>
         </header>
-        <div class="demo-table" style={board ? { backgroundImage: `url('${board}')` } : undefined}>
+        <div class="demo-table">
           {SEATS.filter((s) => demo.seats.includes(s)).map((s) => {
             const z = step.seats[s];
             const sc = step.score?.[s];
@@ -100,11 +98,11 @@ export default function DemoPlayer({ gameName, demo, board }: Props) {
         </section>
         <div class="demo-nav">
           <button disabled={i === 0} onClick={() => go(i - 1)}>
-            ‹ 이전
+            이전
           </button>
           {i < last ? (
             <button class="primary" onClick={() => go(i + 1)}>
-              다음 턴 ›
+              다음 턴
             </button>
           ) : (
             <button class="primary" onClick={() => go(0)}>

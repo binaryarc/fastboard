@@ -48,7 +48,7 @@ export default function PlayerNames({ names, onNames, min, max, maxLength = 12, 
       </ol>
       {recall.some(Boolean) && names.every((n) => n === '') && (
         <button class="recall" onClick={() => onNames([...recall, ...Array<string>(Math.max(0, min - recall.length)).fill('')])}>
-          지난번 이름 쓰기 · {recall.filter(Boolean).join(', ')}
+          지난번 이름 쓰기: {recall.filter(Boolean).join(', ')}
         </button>
       )}
     </>

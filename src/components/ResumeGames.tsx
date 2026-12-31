@@ -1,11 +1,13 @@
 // 첫 화면의 이어하기. 이 기기에 진행 중인 판이 있을 때만 보인다.
 import { useEffect, useState } from 'preact/hooks';
 import { activeGames, browserKV, isDefaultName, type ActiveGame } from '../lib/score/storage';
+import GameBox from './GameBox';
 
 interface Props {
   games: { id: string; name: string; href: string; icon?: string }[];
 }
 
+const dayText = (iso: string) => new Date(iso).toLocaleDateString('ko-KR', { month: 'long', day: 'numeric' });
 const whoText = (players: string[]) =>
   players.length > 0 && players.every(isDefaultName) ? `${players.length}명` : players.join(', ');
 
@@ -25,18 +27,12 @@ export default function ResumeGames({ games }: Props) {
   return (
     <section aria-labelledby="resume-title">
       <h2 id="resume-title">이어하기</h2>
-      <ul class="cards">
+      <ul class="shelf">
         {active.map((a) => {
           const g = games.find((x) => x.id === a.gameId)!;
           return (
             <li key={a.gameId}>
-              <a href={g.href} class={g.icon ? 'has-icon' : undefined}>
-                {g.icon && <img class="game-icon" src={g.icon} alt="" width="56" height="56" />}
-                <strong>{g.name}</strong>
-                <span class="muted">
-                  {[new Date(a.startedAt).toLocaleDateString('ko-KR'), whoText(a.players)].filter(Boolean).join(' · ')}
-                </span>
-              </a>
+              <GameBox id={g.id} name={g.name} href={g.href} icon={g.icon} meta={[dayText(a.startedAt), whoText(a.players)].filter(Boolean)} />
             </li>
           );
         })}

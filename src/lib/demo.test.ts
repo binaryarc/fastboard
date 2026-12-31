@@ -9,8 +9,8 @@ describe('demo helpers', () => {
   it('자리마다 동물 플레이어가 앉는다(남쪽 자리는 나). 이름을 주면 이름이 우선', () => {
     expect(['N', 'E', 'S', 'W'].map((s) => seatTitle(s as 'N'))).toEqual(['곰', '여우', '나', '고양이']);
     expect(seatTitle('E', { E: '지우' })).toBe('지우');
-    expect(seatIcon('N')).toBe('/images/players/bear.webp');
-    expect(seatIcon('S')).toBe('/images/players/rabbit.webp');
+    expect(seatIcon('N')).toBe('/images/players/bear.svg');
+    expect(seatIcon('S')).toBe('/images/players/rabbit.svg');
   });
 
   it('단계 번호는 0~마지막 사이로 자른다', () => {

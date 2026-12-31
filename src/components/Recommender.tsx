@@ -1,6 +1,7 @@
 // 게임 추천(Preact island). 판단은 lib/recommend의 순수 함수에 맡기고, 여기서는 입력과 표시만 한다.
 import { useMemo, useState } from 'preact/hooks';
-import { DIFFICULTY_LABEL, recommend, type Difficulty, type GameInfo, type Recommendation } from '../lib/recommend';
+import { DIFFICULTY_LABEL, playersText, recommend, type Difficulty, type GameInfo, type Recommendation } from '../lib/recommend';
+import GameBox from './GameBox';
 
 export interface RecGame extends GameInfo {
   summary: string;
@@ -29,26 +30,22 @@ export default function Recommender({ games }: { games: RecGame[] }) {
     [games, players, difficulty, maxMinutes],
   );
 
-  const card = ({ game, reasons }: Recommendation<RecGame>) => (
-    <li key={game.id} class="rec-card">
-      <div class="rec-head">
-        {game.icon && <img class="game-icon" src={game.icon} alt="" width={56} height={56} loading="lazy" />}
-        <strong class="rec-name">{game.name}</strong>
-      </div>
-      <p class="muted">{game.summary}</p>
-      <ul class="chips">
-        {reasons.map((r) => (
-          <li key={r}>{r}</li>
-        ))}
-      </ul>
-      <div class="actions">
-        <a class="button primary" href={`/games/${game.id}/score/`}>
-          {game.name} {game.sheetName}
-        </a>
-        <a class="button" href={`/games/${game.id}/`}>
-          세팅·진행 방법
-        </a>
-      </div>
+  const item = ({ game, reasons }: Recommendation<RecGame>, offer: boolean) => (
+    <li key={game.id}>
+      <GameBox
+        id={game.id}
+        name={game.name}
+        href={`/games/${game.id}/`}
+        icon={game.icon}
+        meta={[`${playersText(game.players)}명`, `${game.playMinutes}분`, DIFFICULTY_LABEL[game.difficulty]]}
+        minutes={game.playMinutes}
+      />
+      {/* 조건에 맞는 게임의 이유(인원·난이도·시간)는 상자에 이미 적혀 있다 */}
+      {!offer && <p class="rec-why">{reasons.join(', ')}</p>}
+      <p>{game.summary}</p>
+      <a class="sheet-open" href={`/games/${game.id}/score/`}>
+        {game.name} {game.sheetName} 열기
+      </a>
     </li>
   );
 
@@ -105,7 +102,7 @@ export default function Recommender({ games }: { games: RecGame[] }) {
         {matches.length > 0 && (
           <>
             <h2>추천 게임 {matches.length}개</h2>
-            <ul class="rec-list rec-matches">{matches.map(card)}</ul>
+            <ul class="shelf wide rec-matches">{matches.map((m) => item(m, true))}</ul>
           </>
         )}
         {matches.length === 0 && others.length > 0 && (
@@ -114,7 +111,7 @@ export default function Recommender({ games }: { games: RecGame[] }) {
         {others.length > 0 && (
           <>
             <h2>{matches.length > 0 ? '조건을 조금 벗어나는 게임' : '할 수 있는 게임'}</h2>
-            <ul class="rec-list rec-others">{others.map(card)}</ul>
+            <ul class="shelf wide rec-others">{others.map((o) => item(o, false))}</ul>
           </>
         )}
         {matches.length === 0 && others.length === 0 && (

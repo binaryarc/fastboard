@@ -15,7 +15,7 @@
   "playMinutes": 30,
   "age": 10,
   "difficulty": 1,
-  "icon": "/images/games/splendor/icon.webp",
+  "icon": "/images/games/splendor/icon.svg",
   "summary": "보석 토큰으로 개발 카드를 사고, 산 카드의 할인으로 더 비싼 카드를 사는 게임입니다. 누군가 15점이 되면 그 바퀴까지만 하고 끝냅니다. 개발 카드와 귀족 점수를 휴대폰으로 더하세요.",
   "setup": [
     "개발 카드를 1단계, 2단계, 3단계로 나눠 따로 섞습니다.",
@@ -399,7 +399,7 @@
   ],
   "images": [
     {
-      "src": "/images/games/splendor/setup.webp",
+      "src": "/images/games/splendor/setup.svg",
       "alt": "스플렌더 세팅 예시. 위에 귀족 타일 5장, 왼쪽에 단계별 카드 더미 3개, 가운데에 펼친 개발 카드 12장, 오른쪽에 보석 토큰 5색과 황금 토큰",
       "width": 1200,
       "height": 800,
@@ -407,42 +407,42 @@
       "credit": "그림: fastboard 자체 제작 예시 (실제 구성물과 그림·색이 다릅니다)",
       "markers": [
         {
-          "x": 602,
-          "y": 77,
-          "rx": 362,
-          "ry": 68,
+          "x": 600,
+          "y": 78,
+          "rx": 376,
+          "ry": 72,
           "label": "귀족 타일",
           "note": "사람 수보다 1장 많게, 4명이면 5장"
         },
         {
-          "x": 122,
-          "y": 464,
+          "x": 124,
+          "y": 462,
           "rx": 82,
           "ry": 312,
           "label": "개발 카드 더미",
           "note": "위부터 3단계, 2단계, 1단계"
         },
         {
-          "x": 557,
-          "y": 463,
-          "rx": 342,
-          "ry": 312,
+          "x": 525,
+          "y": 456,
+          "rx": 302,
+          "ry": 310,
           "label": "펼친 개발 카드",
           "note": "단계마다 4장"
         },
         {
-          "x": 1039,
-          "y": 365,
-          "rx": 128,
-          "ry": 172,
+          "x": 1036,
+          "y": 329,
+          "rx": 148,
+          "ry": 152,
           "label": "보석 토큰",
           "note": "색마다 4명 7개, 3명 5개, 2명 4개"
         },
         {
           "x": 1102,
-          "y": 664,
-          "rx": 66,
-          "ry": 72,
+          "y": 566,
+          "rx": 68,
+          "ry": 68,
           "label": "황금 토큰",
           "note": "5개, 어떤 색으로든 쓸 수 있습니다"
         }
@@ -466,7 +466,11 @@
       }
     ],
     "tieBreaks": [
-      { "id": "cardCount", "label": "산 개발 카드 수", "lowerIsBetter": true }
+      {
+        "id": "cardCount",
+        "label": "산 개발 카드 수",
+        "lowerIsBetter": true
+      }
     ]
   },
   "reviewed": true,

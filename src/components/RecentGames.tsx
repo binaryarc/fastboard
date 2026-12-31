@@ -30,7 +30,7 @@ export default function RecentGames({ gameId }: { gameId: string }) {
                 <span>
                   {byRank(h)
                     .map((i) => `${h.ranks[i]}위 ${h.players[i]} ${h.totals[i]}`)
-                    .join(' · ')}
+                    .join(', ')}
                 </span>
               </summary>
               {h.rows && (

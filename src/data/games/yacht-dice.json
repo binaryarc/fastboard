@@ -17,7 +17,7 @@
   "playMinutes": 30,
   "age": 8,
   "difficulty": 1,
-  "icon": "/images/games/yacht-dice/icon.webp",
+  "icon": "/images/games/yacht-dice/icon.svg",
   "summary": "주사위 5개를 세 번까지 굴려 족보를 맞추고 12칸을 하나씩 채우는 주사위 게임입니다. 종이 점수표 대신 휴대폰으로 칸별 점수와 상단 보너스를 기록합니다.",
   "setup": [
     "주사위 5개와 주사위 컵(또는 트레이)을 테이블 가운데에 둡니다.",
@@ -411,28 +411,36 @@
   ],
   "images": [
     {
-      "src": "/images/games/yacht-dice/setup.webp",
-      "alt": "요트 다이스 세팅 예시. 나무 탁자 가운데 초록 펠트 트레이에 주사위 5개, 오른쪽에 가죽 주사위 컵",
+      "src": "/images/games/yacht-dice/setup.svg",
+      "alt": "요트 다이스 세팅 예시. 왼쪽 주사위 트레이에 주사위 5개, 오른쪽 위에 주사위 컵, 그 아래에 점수 기록지와 연필",
       "width": 1200,
       "height": 800,
       "caption": "세팅 예시입니다. 동그라미 번호는 아래 목록의 번호와 같습니다.",
       "credit": "그림: fastboard 자체 제작 예시 (실제 구성물과 그림·색이 다릅니다)",
       "markers": [
         {
-          "x": 595,
-          "y": 385,
-          "rx": 115,
-          "ry": 115,
+          "x": 420,
+          "y": 400,
+          "rx": 152,
+          "ry": 152,
           "label": "주사위 5개",
           "note": "눈만 있는 일반 6면 주사위"
         },
         {
-          "x": 865,
-          "y": 265,
-          "rx": 105,
-          "ry": 100,
+          "x": 800,
+          "y": 240,
+          "rx": 106,
+          "ry": 142,
           "label": "주사위 컵",
           "note": "컵이나 트레이 중 편한 것을 씁니다"
+        },
+        {
+          "x": 980,
+          "y": 560,
+          "rx": 122,
+          "ry": 184,
+          "label": "점수 기록지",
+          "note": "이 사이트의 점수표로 대신할 수 있습니다"
         }
       ]
     },
@@ -453,45 +461,52 @@
         "id": "ones",
         "label": "1 (에이스)",
         "hint": "1이 나온 눈의 합",
-        "color": "#3b82f6"
+        "color": "#2f6fd0"
       },
       {
         "id": "twos",
         "label": "2 (듀스)",
         "hint": "2가 나온 눈의 합",
-        "color": "#3b82f6"
+        "color": "#2f6fd0"
       },
       {
         "id": "threes",
         "label": "3 (트레이)",
         "hint": "3이 나온 눈의 합",
-        "color": "#3b82f6"
+        "color": "#2f6fd0"
       },
       {
         "id": "fours",
         "label": "4 (포)",
         "hint": "4가 나온 눈의 합",
-        "color": "#3b82f6"
+        "color": "#2f6fd0"
       },
       {
         "id": "fives",
         "label": "5 (파이브)",
         "hint": "5가 나온 눈의 합",
-        "color": "#3b82f6"
+        "color": "#2f6fd0"
       },
       {
         "id": "sixes",
         "label": "6 (식스)",
         "hint": "6이 나온 눈의 합",
-        "color": "#3b82f6"
+        "color": "#2f6fd0"
       },
       {
         "id": "bonus",
         "label": "보너스",
         "hint": "1~6 합 63 이상이면 35",
-        "color": "#f59e0b",
+        "color": "#d9a400",
         "bonus": {
-          "of": ["ones", "twos", "threes", "fours", "fives", "sixes"],
+          "of": [
+            "ones",
+            "twos",
+            "threes",
+            "fours",
+            "fives",
+            "sixes"
+          ],
           "min": 63,
           "score": 35
         }
@@ -500,37 +515,37 @@
         "id": "choice",
         "label": "초이스",
         "hint": "주사위 5개 합",
-        "color": "#10b981"
+        "color": "#2a8050"
       },
       {
         "id": "fourKind",
         "label": "포 오브 어 카인드",
         "hint": "같은 눈 4개 이상, 5개 합",
-        "color": "#10b981"
+        "color": "#2a8050"
       },
       {
         "id": "fullHouse",
         "label": "풀 하우스",
         "hint": "3개+2개 같은 눈, 5개 합",
-        "color": "#10b981"
+        "color": "#2a8050"
       },
       {
         "id": "smallStraight",
         "label": "스몰 스트레이트",
         "hint": "4개 연속이면 15",
-        "color": "#10b981"
+        "color": "#2a8050"
       },
       {
         "id": "largeStraight",
         "label": "라지 스트레이트",
         "hint": "5개 연속이면 30",
-        "color": "#10b981"
+        "color": "#2a8050"
       },
       {
         "id": "yacht",
         "label": "요트",
         "hint": "5개 모두 같으면 50",
-        "color": "#10b981"
+        "color": "#2a8050"
       }
     ]
   },

@@ -82,7 +82,7 @@ describe('TichuSheet', () => {
     }
     click('새 게임');
     expect(screen.getByText('최근 기록 1판')).toBeTruthy();
-    expect(document.querySelector('.history li')?.textContent).toContain('1위 나·곰 1000 · 2위 여우·고양이 0');
+    expect(document.querySelector('.history li')?.textContent).toContain('1위 나·곰 1000, 2위 여우·고양이 0');
   });
 
   it('진행 중에 초기화한 판은 최근 기록에 남기지 않는다', () => {

@@ -1,7 +1,10 @@
 // public/favicon.svg → favicon.ico·PWA 아이콘·OG 이미지(PNG) 생성. 아이콘을 바꾸면 `node scripts/gen-icons.mjs` 재실행.
 // sharp는 astro 의존성으로 이미 설치돼 있어 별도 추가하지 않는다.
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import sharp from 'sharp';
+import { THEMES } from '../src/lib/themes.ts';
 
 const svg = await readFile(new URL('../public/favicon.svg', import.meta.url));
 const out = (p) => new URL(`../public/${p}`, import.meta.url).pathname;
@@ -11,7 +14,7 @@ for (const size of [192, 512]) {
 }
 // maskable: 안전 영역(80%) 안에 아이콘을 두고 배경을 채운다
 const inner = await sharp(svg).resize(400, 400).png().toBuffer();
-await sharp({ create: { width: 512, height: 512, channels: 4, background: '#1f3a34' } })
+await sharp({ create: { width: 512, height: 512, channels: 4, background: '#1f5a4c' } })
   .composite([{ input: inner, gravity: 'center' }])
   .png()
   .toFile(out('icons/icon-maskable-512.png'));
@@ -37,13 +40,35 @@ pngs.forEach((png, i) => {
 });
 await writeFile(out('favicon.ico'), Buffer.concat([header, ...pngs]));
 
-// OG 이미지 1200×630
-const og = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
-  <rect width="1200" height="630" fill="#1f3a34"/>
-  <text x="96" y="270" font-family="sans-serif" font-size="120" font-weight="800" fill="#f6efe2">fast<tspan fill="#e2683c">board</tspan></text>
-  <text x="100" y="370" font-family="sans-serif" font-size="44" fill="#f6efe2" opacity=".85">Board game score sheets</text>
-  <text x="100" y="430" font-family="sans-serif" font-size="44" fill="#f6efe2" opacity=".85">&amp; quick setup guides</text>
-</svg>`);
-const icon = await sharp(svg).resize(260, 260).png().toBuffer();
-await sharp(og).composite([{ input: icon, top: 185, left: 860 }]).png().toFile(out('og.png'));
+// OG 이미지 1200×630: 선반에 쌓은 상자. 게임별 이미지는 scripts/gen-og.mjs가 만든다
+const res = await fetch('https://raw.githubusercontent.com/google/fonts/main/ofl/dohyeon/DoHyeon-Regular.ttf');
+if (!res.ok) throw new Error(`글꼴 내려받기 실패: ${res.status}`);
+const tmp = await mkdtemp(join(tmpdir(), 'fastboard-icons-'));
+try {
+  const fontfile = join(tmp, 'font.ttf');
+  await writeFile(fontfile, Buffer.from(await res.arrayBuffer()));
+  const label = (text, color, width, height) =>
+    sharp({ text: { text: `<span foreground="${color}">${text}</span>`, font: 'Do Hyeon', fontfile, rgba: true, width, height } }).png().toBuffer();
+  const ids = ['rummikub', 'uno', 'six-nimmt', 'yacht-dice', 'camel-up'];
+  const widths = [470, 430, 456, 410, 470];
+  const boxes = ids
+    .map((id, i) => `<rect x="650" y="${72 + i * 98}" width="${widths[i]}" height="94" fill="${THEMES[id].box}"/><rect x="650" y="${156 + i * 98}" width="${widths[i]}" height="10" opacity=".18"/>`)
+    .join('');
+  const marks = await Promise.all(
+    ids.map(async (id, i) => ({
+      input: await sharp(new URL(`../public/images/games/${id}/icon.svg`, import.meta.url).pathname, { density: 200 }).resize(80, 80).png().toBuffer(),
+      left: 662, top: 74 + i * 98,
+    })),
+  );
+  await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#fff"/>${boxes}</svg>`))
+    .composite([
+      ...marks,
+      { input: await label('fastboard', '#1d2422', 500, 110), left: 80, top: 190 },
+      { input: await label('보드게임 점수표와 룰', '#1d2422', 500, 60), left: 82, top: 350 },
+    ])
+    .png()
+    .toFile(out('og.png'));
+} finally {
+  await rm(tmp, { recursive: true });
+}
 console.log('icons generated');

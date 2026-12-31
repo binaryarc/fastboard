@@ -260,8 +260,7 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
         {padHead()}
         <h2 class="pad-sub">플레이어</h2>
         <p class="muted">
-          {minPlayers === max ? `${max}명` : `${minPlayers}~${max}명`} · 한 사람이 모두의 점수를
-          입력합니다
+          {minPlayers === max ? `${max}명` : `${minPlayers}~${max}명`}이 할 수 있습니다. 한 사람이 모두의 점수를 입력하세요.
         </p>
         <PlayerNames names={names} onNames={setNames} min={Math.max(minPlayers, 2)} max={max} />
         {names.length < minPlayers && (
@@ -377,7 +376,7 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
       )}
       {typing && (
         <p class="typing" aria-hidden="true">
-          {sheet.players[typing.player]} · {sheet.rows.find((r) => r.id === typing.rowId)?.label}
+          {sheet.players[typing.player]} <span>{sheet.rows.find((r) => r.id === typing.rowId)?.label}</span>
         </p>
       )}
       <div class="table-wrap">

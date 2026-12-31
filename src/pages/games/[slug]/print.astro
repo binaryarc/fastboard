@@ -21,17 +21,19 @@ const sub = sheet.kind === 'table' ? (sheet.subColumns ?? []) : [];
 ---
 
 <Base theme={game.id} image={`/images/games/${game.id}/og.jpg`} title={meta.title} description={meta.description}>
-  <nav class="breadcrumb no-print" aria-label="현재 위치">
-    <a href="/games/">게임</a> › <a href={`/games/${game.id}/`}>{g.name}</a> › 인쇄용 {sheetName}
-  </nav>
-  <div class="print-intro no-print">
+  <div class="lid no-print">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="/games/">게임</a> › <a href={`/games/${game.id}/`}>{g.name}</a> › 인쇄용 {sheetName}
+    </nav>
     <h1>{g.name} 인쇄용 {sheetName}</h1>
+  </div>
+  <div class="print-intro no-print">
     <p>
       종이에 인쇄해 쓰는 빈 {sheetName}입니다. 아래 버튼을 누르고 프린터를 고르거나, "PDF로 저장"을 골라 파일로
       받으세요. {sheet.orientation === 'landscape' ? '가로 방향 A4로 인쇄됩니다.' : 'A4 한 장에 맞춰 인쇄됩니다.'}
     </p>
     <p class="actions">
-      <button type="button" class="button primary" onclick="window.print()">인쇄 · PDF 저장</button>
+      <button type="button" class="button primary" onclick="window.print()">인쇄하거나 PDF로 저장</button>
       <a class="button" href={`/games/${game.id}/score/`}>휴대폰으로 기록하기</a>
     </p>
   </div>
@@ -55,7 +57,7 @@ const sub = sheet.kind === 'table' ? (sheet.subColumns ?? []) : [];
   <section class:list={['print-sheet', sheet.orientation]} aria-label={`${g.name} 빈 ${sheetName}`}>
     <header class="print-head">
       <strong>{g.name} {sheetName}</strong>
-      <span>날짜 ________ · fastboardapp.com</span>
+      <span>날짜 ________ fastboardapp.com</span>
     </header>
 
     {

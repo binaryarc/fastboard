@@ -39,10 +39,12 @@ const jsonLd = {
   description={meta.description}
   jsonLd={jsonLd}
 >
-  <nav class="breadcrumb" aria-label="현재 위치">
-    <a href="/games/">게임</a> › <a href={`/games/${game.id}/`}>{g.name}</a> › {sheetName}
-  </nav>
-  <h1>{g.name} {sheetName}</h1>
+  <div class="lid">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="/games/">게임</a> › <a href={`/games/${game.id}/`}>{g.name}</a> › {sheetName}
+    </nav>
+    <h1>{g.name} {sheetName}</h1>
+  </div>
   {
     template === 'decrypto' ? (
       <DecryptoSheet client:load gameName={g.name} />
@@ -63,10 +65,10 @@ const jsonLd = {
       />
     ) : null
   }
-  <p class="muted">
-    <a href={`/games/${game.id}/`}>{g.name} 세팅·진행 방법 보기</a> ·
-    <a href={`/games/${game.id}/print/`}>종이 인쇄용 빈 {sheetName}</a>
-  </p>
+  <ul class="sheet-links">
+    <li><a href={`/games/${game.id}/`}>{g.name} 세팅·진행 방법 보기</a></li>
+    <li><a href={`/games/${game.id}/print/`}>종이 인쇄용 빈 {sheetName}</a></li>
+  </ul>
   {/* 점수표를 밀어내지 않게 맨 아래에 둔다 */}
   <h2>{g.name} {sheetName === '점수표' ? '점수 계산기' : sheetName}</h2>
   <p class="muted">{meta.description}</p>

@@ -6,10 +6,10 @@ export type Seat = 'N' | 'E' | 'S' | 'W';
 export const SEATS: Seat[] = ['N', 'E', 'S', 'W'];
 /** 자리별 플레이어. 아래 자리(S)는 화면을 보는 사용자 자신이다. 시나리오 문장도 이 이름으로 쓴다 */
 const PLAYER: Record<Seat, { icon: string; name: string }> = {
-  N: { icon: '/images/players/bear.webp', name: '곰' },
-  E: { icon: '/images/players/fox.webp', name: '여우' },
-  S: { icon: '/images/players/rabbit.webp', name: '나' },
-  W: { icon: '/images/players/cat.webp', name: '고양이' },
+  N: { icon: '/images/players/bear.svg', name: '곰' },
+  E: { icon: '/images/players/fox.svg', name: '여우' },
+  S: { icon: '/images/players/rabbit.svg', name: '나' },
+  W: { icon: '/images/players/cat.svg', name: '고양이' },
 };
 
 export const PIECE_KINDS = ['card', 'tile', 'die', 'token', 'cube', 'pawn', 'label'] as const;

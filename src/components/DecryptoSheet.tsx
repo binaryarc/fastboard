@@ -57,7 +57,7 @@ export default function DecryptoSheet({ gameName }: Props) {
 
   const padHead = (date?: string) => (
     <header class="pad-head">
-      <span class="pad-title" data-kind="note">
+      <span class="pad-title">
         {gameName}
       </span>
       <span class="pad-date">{date ? new Date(date).toLocaleDateString('ko-KR') : '날짜 ____'}</span>
@@ -158,7 +158,7 @@ export default function DecryptoSheet({ gameName }: Props) {
         </p>
       )}
       <p class="pad-sub">
-        {notes.teamName} · {COLOR_NAME[notes.ourColor]} 가림막
+        {notes.teamName} ({COLOR_NAME[notes.ourColor]} 가림막)
       </p>
 
       <div class="side-tabs" role="group" aria-label="노트 면 선택">

@@ -88,7 +88,7 @@ describe('게임 이름 찾기', () => {
   it('맞는 게임만 남기고, 없으면 안내를 보인다', () => {
     document.body.innerHTML = `
       <div class="game-search"><input type="search" /><p hidden>없음</p></div>
-      <ul class="cards"><li data-names="루미큐브 Rummikub"></li><li data-names="우노 UNO"></li></ul>`;
+      <ul class="shelf"><li data-names="루미큐브 Rummikub"></li><li data-names="우노 UNO"></li></ul>`;
     setupGameSearch(document);
     const input = document.querySelector('input')!;
     const find = (q: string) => {

@@ -81,7 +81,7 @@ export default function ClueSheet({ gameName }: Props) {
 
   const padHead = (date?: string) => (
     <header class="pad-head">
-      <span class="pad-title" data-kind="note">
+      <span class="pad-title">
         {gameName}
       </span>
       <span class="pad-date">{date ? new Date(date).toLocaleDateString('ko-KR') : '날짜 ____'}</span>

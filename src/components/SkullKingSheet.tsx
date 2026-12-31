@@ -98,7 +98,7 @@ export default function SkullKingSheet({ gameName }: Props) {
         {padHead()}
         <h2 class="pad-sub">플레이어</h2>
         <p class="muted">
-          {MIN_PLAYERS}~{MAX_PLAYERS}명 · 한 사람이 모두의 예측과 획득 트릭을 입력합니다
+          {MIN_PLAYERS}~{MAX_PLAYERS}명이 할 수 있습니다. 한 사람이 모두의 예측과 획득 트릭을 입력하세요.
         </p>
         <PlayerNames names={names} onNames={setNames} min={MIN_PLAYERS} max={MAX_PLAYERS} />
         <div class="actions">

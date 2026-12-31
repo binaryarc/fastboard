@@ -3,6 +3,8 @@
 import { getCollection } from 'astro:content';
 import { shortSheetNameOf } from '../lib/sheet';
 import { CONTACT_EMAIL } from '../lib/privacy';
+import { themeOf, themeStyle } from '../lib/themes';
+import displayFont from '../assets/fonts/dohyeon-guide.woff2?url';
 import '../styles/global.css';
 
 interface Props {
@@ -11,30 +13,13 @@ interface Props {
   /** 구조화 데이터(JSON-LD). 배열이면 각각 출력 */
   jsonLd?: object | object[];
   noindex?: boolean;
-  /** 게임 테마(게임 id). 그 게임의 가이드·점수표 페이지 배경과 헤더 색을 바꾼다. 없으면 기본 'home' 테마 */
+  /** 게임 id. 그 게임의 상자 색(lib/themes)으로 헤더·버튼·주소창을 칠한다. 없으면 흰 바탕의 사이트 화면 */
   theme?: string;
   /** 공유 미리보기 이미지 경로(1200×630). 없으면 사이트 공통 /og.png */
   image?: string;
 }
 
 const { title, description, jsonLd, noindex = false, theme, image } = Astro.props;
-// 브라우저 주소창 색은 헤더 막대 색과 맞춘다(global.css의 [data-theme] --bar와 같은 값)
-const THEME_BAR: Record<string, string> = {
-  'seven-wonders': '#174a4c',
-  'camel-up': '#1d6fa8',
-  decrypto: '#15161a',
-  'skull-king': '#0f1a2b',
-  'yacht-dice': '#0e6aa8',
-  rummikub: '#12746b',
-  'six-nimmt': '#a8295e',
-  wingspan: '#3f6b4a',
-  'ticket-to-ride': '#6e1f2b',
-  clue: '#14231d',
-  splendor: '#4b2c7f',
-  tichu: '#8c1622',
-  uno: '#23262d',
-};
-const themeColor = (theme && THEME_BAR[theme]) || '#1f5a4c';
 const SITE_NAME = 'fastboard';
 const fullTitle = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -63,16 +48,17 @@ const games = (await getCollection('games')).sort((a, b) => a.data.name.localeCo
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <meta name="theme-color" content={themeColor} />
+    <meta name="theme-color" content={themeOf(theme).box} />
+    <link rel="preload" as="font" type="font/woff2" href={displayFont} crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
   </head>
-  <body data-theme={theme ?? 'home'}>
+  <body data-theme={theme ?? 'home'} style={themeStyle(theme)}>
     <header class="site-header">
-      <a href="/" class="brand">fast<span>board</span></a>
+      <a href="/" class="brand">fastboard</a>
       <nav aria-label="주요 메뉴">
         <details class="game-menu">
           <summary>게임 목록</summary>
@@ -105,10 +91,11 @@ const games = (await getCollection('games')).sort((a, b) => a.data.name.localeCo
         fastboard는 보드게임 진행을 돕는 비공식 도우미입니다. 게임 이름과 상표는 각 권리자에게
         있습니다.
       </p>
-      <p>
-        <a href="/privacy/">개인정보처리방침</a> · <a href={`mailto:${CONTACT_EMAIL}`}>문의</a> ·
-        <a href="https://github.com/binaryarc/fastboard">GitHub</a>
-      </p>
+      <ul>
+        <li><a href="/privacy/">개인정보처리방침</a></li>
+        <li><a href={`mailto:${CONTACT_EMAIL}`}>문의</a></li>
+        <li><a href="https://github.com/binaryarc/fastboard">GitHub</a></li>
+      </ul>
     </footer>
     <script>
       import { closeMenuOnEscape, setupOffline } from '../lib/page';

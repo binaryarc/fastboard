@@ -82,7 +82,7 @@ describe('SkullKingSheet', () => {
 
     // 새 게임을 눌러도 결과는 최근 기록에 남는다
     fireEvent.click(screen.getByText('새 게임'));
-    expect(document.querySelector('.history li summary')?.textContent).toContain('1위 A 20 · 2위 B 0');
+    expect(document.querySelector('.history li summary')?.textContent).toContain('1위 A 20, 2위 B 0');
     expect(document.querySelector('.history tbody tr')?.textContent).toBe('1라운드20');
   });
 

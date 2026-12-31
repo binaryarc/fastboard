@@ -50,6 +50,18 @@ describe('displayChars', () => {
   });
 });
 
+describe('제목 글꼴로 그리는 화면 문구', () => {
+  it('화면의 h1에 고정으로 적힌 글자가 모두 글자 모음에 있다', () => {
+    const have = displayChars([]);
+    const pages = readdirSync('src/pages', { recursive: true, encoding: 'utf-8' }).filter((f) => f.endsWith('.astro'));
+    const titles = pages.flatMap((f) =>
+      [...readFileSync(`src/pages/${f}`, 'utf-8').matchAll(/<h1>(.*?)<\/h1>/gs)].map((m) => m[1].replace(/<[^>]+>|\{[^}]*\}/g, '')),
+    );
+    expect(titles.length).toBeGreaterThanOrEqual(8);
+    expect([...new Set(titles.join('').replace(/\s/g, ''))].filter((c) => !have.has(c))).toEqual([]);
+  });
+});
+
 describe('isWide', () => {
   const tiles = (n: number) => Array.from({ length: n }, () => ({ kind: 'tile' as const }));
 

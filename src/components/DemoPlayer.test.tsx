@@ -28,16 +28,9 @@ const open = () => {
 };
 
 describe('DemoPlayer', () => {
-  it('게임판 그림을 주면 테이블 바탕으로 깐다', () => {
-    render(<DemoPlayer gameName="젝스님트" demo={demo} board="/images/games/six-nimmt/demo-board.webp" />);
-    fireEvent.click(screen.getByText('예시 진행 보기'));
-    const table = document.querySelector('.demo-table') as HTMLElement;
-    expect(table.style.backgroundImage).toContain('/images/games/six-nimmt/demo-board.webp');
-  });
-
   it('자리 메모는 · 로 나눈 덩어리마다 따로 감싸서, 좁은 자리에서 덩어리 사이에서만 줄이 바뀌게 한다', () => {
     open();
-    fireEvent.click(screen.getByText('다음 턴 ›'));
+    fireEvent.click(screen.getByText('다음 턴'));
     const parts = [...document.querySelectorAll('.seat-S small .note-part')].map((e) => e.textContent);
     expect(parts).toEqual(['손패 9장', '소 3마리']);
   });
@@ -49,15 +42,15 @@ describe('DemoPlayer', () => {
     expect(dialog.textContent).toContain('젝스님트 예시 진행');
     for (const s of ['곰', '여우', '나', '고양이']) expect(screen.getByText(s)).toBeTruthy();
     expect(dialog.textContent).not.toMatch(/북|남 ·/);
-    expect(document.querySelector('.seat-N img.avatar')?.getAttribute('src')).toBe('/images/players/bear.webp');
+    expect(document.querySelector('.seat-N img.avatar')?.getAttribute('src')).toBe('/images/players/bear.svg');
     expect(screen.getByText('세팅')).toBeTruthy();
     expect(screen.getByText('1 / 3')).toBeTruthy();
-    expect((screen.getByText('‹ 이전') as HTMLButtonElement).disabled).toBe(true);
+    expect((screen.getByText('이전') as HTMLButtonElement).disabled).toBe(true);
   });
 
   it('다음 턴을 누르면 한 단계씩 진행되고 차례인 자리와 새 말이 강조된다', () => {
     open();
-    fireEvent.click(screen.getByText('다음 턴 ›'));
+    fireEvent.click(screen.getByText('다음 턴'));
     expect(screen.getByText('1턴')).toBeTruthy();
     expect(document.querySelector('.seat-S')?.classList.contains('turn')).toBe(true);
     expect(document.querySelector('.demo-center .piece.hl')?.textContent).toBe('15');
@@ -67,8 +60,8 @@ describe('DemoPlayer', () => {
 
   it('마지막 단계에서는 처음부터 다시 볼 수 있다', () => {
     open();
-    fireEvent.click(screen.getByText('다음 턴 ›'));
-    fireEvent.click(screen.getByText('다음 턴 ›'));
+    fireEvent.click(screen.getByText('다음 턴'));
+    fireEvent.click(screen.getByText('다음 턴'));
     expect(screen.getByText('3 / 3')).toBeTruthy();
     fireEvent.click(screen.getByText('처음부터'));
     expect(screen.getByText('1 / 3')).toBeTruthy();

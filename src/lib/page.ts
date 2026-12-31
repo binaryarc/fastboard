@@ -18,7 +18,7 @@ export const matchesGame = (names: string, query: string): boolean => plain(name
 export function setupGameSearch(doc: Document) {
   const input = doc.querySelector<HTMLInputElement>('.game-search input');
   const none = doc.querySelector<HTMLElement>('.game-search p');
-  const items = [...doc.querySelectorAll<HTMLElement>('.cards [data-names]')];
+  const items = [...doc.querySelectorAll<HTMLElement>('.shelf [data-names]')];
   if (!input) return;
   const filter = () => {
     for (const li of items) li.hidden = !matchesGame(li.dataset.names ?? '', input.value);

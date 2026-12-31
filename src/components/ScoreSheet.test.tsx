@@ -362,7 +362,7 @@ describe('ScoreSheet', () => {
     first.unmount();
 
     render(<ScoreSheet {...props} gameId="other" />);
-    fireEvent.click(screen.getByText('지난번 이름 쓰기 · 진, 곰'));
+    fireEvent.click(screen.getByText('지난번 이름 쓰기: 진, 곰'));
     const names = () => (screen.getAllByRole('textbox') as HTMLInputElement[]).map((e) => e.value);
     expect(names()).toEqual(['진', '', '곰']);
     // 한 글자라도 적혀 있으면 권하지 않는다
@@ -411,7 +411,7 @@ describe('ScoreSheet', () => {
     expect(document.querySelector('.typing')).toBeNull();
     const cell = screen.getByLabelText('플레이어 2 항목B');
     fireEvent.focusIn(cell);
-    expect(document.querySelector('.typing')!.textContent).toBe('플레이어 2 · 항목B');
+    expect(document.querySelector('.typing')!.textContent).toBe('플레이어 2 항목B');
     expect([...document.querySelectorAll('th.on')].map((e) => e.textContent)).toEqual(['플레이어 2', '항목B']);
     fireEvent.focusOut(cell);
     expect(document.querySelector('.typing')).toBeNull();

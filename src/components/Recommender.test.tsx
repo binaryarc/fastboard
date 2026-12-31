@@ -9,7 +9,7 @@ const games: RecGame[] = [
 ];
 
 const names = (selector: string) =>
-  [...document.querySelectorAll(`${selector} .rec-name`)].map((e) => e.textContent);
+  [...document.querySelectorAll(`${selector} .box-name`)].map((e) => e.textContent);
 
 afterEach(cleanup);
 
@@ -22,7 +22,7 @@ describe('Recommender', () => {
 
   it('난이도·시간을 고르면 맞는 게임은 추천, 벗어난 게임은 대안으로 이유와 함께 보여 준다', () => {
     render(<Recommender games={games} />);
-    fireEvent.click(screen.getByText('보통'));
+    fireEvent.click(screen.getByRole('button', { name: '보통' }));
     fireEvent.click(screen.getByText('30분 이내'));
     expect(names('.rec-matches')).toEqual(['디크립토']);
     expect(names('.rec-others')).toEqual(['카멜 업']);
@@ -37,17 +37,14 @@ describe('Recommender', () => {
     expect(screen.getByText(/범용 점수표/)).toBeTruthy();
   });
 
-  it('게임 아이콘이 있으면 카드에 장식 이미지로 보여 준다', () => {
-    render(<Recommender games={[{ ...games[0], icon: '/images/games/camel/icon.webp' }, games[1]]} />);
-    const imgs = document.querySelectorAll('.rec-card img.game-icon');
-    expect(imgs).toHaveLength(1);
-    expect(imgs[0].getAttribute('src')).toBe('/images/games/camel/icon.webp');
-    expect(imgs[0].getAttribute('alt')).toBe('');
+  it('추천 게임의 상자를 누르면 가이드로, 아래 링크를 누르면 기록지로 간다', () => {
+    render(<Recommender games={games} />);
+    expect(screen.getByText('디크립토').closest('a')!.getAttribute('href')).toBe('/games/decrypto/');
+    expect(screen.getByText('디크립토 노트 시트 열기').getAttribute('href')).toBe('/games/decrypto/score/');
   });
 
-  it('추천 카드에서 가이드와 기록지로 바로 간다', () => {
+  it('조건에 맞는 게임은 상자에 적힌 인원·시간을 다시 늘어놓지 않는다', () => {
     render(<Recommender games={games} />);
-    const link = screen.getByText('디크립토 노트 시트');
-    expect(link.getAttribute('href')).toBe('/games/decrypto/score/');
+    expect(document.querySelector('.rec-matches .rec-why')).toBeNull();
   });
 });

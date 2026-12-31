@@ -48,24 +48,24 @@ const jsonLd = {
   description={meta.description}
   jsonLd={jsonLd}
 >
-  <nav class="breadcrumb" aria-label="현재 위치"><a href="/games/">게임</a> › {g.name}</nav>
-  <div class="game-title">
-    {g.icon && <img class="game-icon lg" src={g.icon} alt="" width="72" height="72" />}
-    <h1>{g.name} <small class="muted">{g.nameEn}</small></h1>
+  <div class="lid">
+    <nav class="breadcrumb" aria-label="현재 위치"><a href="/games/">게임</a> › {g.name}</nav>
+    <div class="game-title">
+      <h1>{g.name} <small>{g.nameEn}</small></h1>
+      {g.icon && <img class="lid-mark" src={g.icon} alt="" width="148" height="148" />}
+    </div>
+    {g.aliases.length > 0 && <p class="lid-note">다른 이름: {g.aliases.join(', ')}</p>}
+    <dl class="facts">
+      <div><dt class="sr-only">인원</dt><dd>{playersText(g.players)}명</dd></div>
+      <div><dt class="sr-only">시간</dt><dd>{g.playMinutes}분</dd></div>
+      <div><dt>난이도</dt><dd>{DIFFICULTY_LABEL[g.difficulty]}</dd></div>
+      <div><dt class="sr-only">나이</dt><dd>{g.age}세부터</dd></div>
+    </dl>
   </div>
-  {g.aliases.length > 0 && <p class="meta">다른 이름: {g.aliases.join(', ')}</p>}
   {g.buyUrl && <p class="ad-notice">{AFFILIATE_NOTICE}</p>}
-  <dl class="facts">
-    <div><dt>인원</dt><dd>{playersText(g.players)}명</dd></div>
-    <div><dt>시간</dt><dd>약 {g.playMinutes}분</dd></div>
-    <div><dt>난이도</dt><dd>{DIFFICULTY_LABEL[g.difficulty]}</dd></div>
-    <div><dt>나이</dt><dd>{g.age}세부터</dd></div>
-  </dl>
   <p>{g.summary} {guideIntro(g)}</p>
   <a class="button primary block" href={`/games/${game.id}/score/`}>{g.name} {sheetName} 열기</a>
-  {demo && (
-    <DemoPlayer client:visible gameName={g.name} demo={demo.data} board={`/images/games/${game.id}/demo-board.webp`} />
-  )}
+  {demo && <DemoPlayer client:visible gameName={g.name} demo={demo.data} />}
   {g.buyUrl && (
     <a class="button block buy-button no-print" href={g.buyUrl} rel="sponsored nofollow noopener" target="_blank">
       쿠팡에서 구매하기 <span class="ad-badge">광고</span>
@@ -78,7 +78,7 @@ const jsonLd = {
     )
   }
 
-  <div class="guide" style={`--board: url('/images/games/${game.id}/demo-board.webp')`}>
+  <div class="guide">
     <section id="setup">
       <GuideTabs tabs={tabs} current="setup" />
       <div class="rule">
