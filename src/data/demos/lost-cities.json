@@ -1,0 +1,795 @@
+{
+ "seats": [
+  "N",
+  "S"
+ ],
+ "steps": [
+  {
+   "title": "세팅 · 8장씩 받기",
+   "text": "카드 60장을 섞어 8장씩 나누면 뽑을 더미는 44장입니다. 게임판의 다섯 칸은 색깔별로 버리는 자리입니다. 나이가 많은 사람부터 시작합니다. 이번에는 내가 먼저입니다.",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "뽑을 더미"
+     },
+     {
+      "kind": "card",
+      "back": true
+     },
+     {
+      "kind": "label",
+      "label": "44장"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "버린 더미"
+     },
+     {
+      "kind": "label",
+      "label": "없음"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "손패 8장"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "손패 8장"
+    }
+   }
+  },
+  {
+   "title": "나 · 연구 카드로 시작",
+   "text": "노랑 높은 숫자가 손에 많아 노랑 연구 카드를 먼저 놓습니다. 이 탐험의 점수는 2배가 됩니다. 연구 카드는 숫자를 놓기 전에만 놓을 수 있습니다. 카드를 낸 뒤 뽑을 더미에서 1장을 가져옵니다.",
+   "turn": "S",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "뽑을 더미"
+     },
+     {
+      "kind": "card",
+      "back": true
+     },
+     {
+      "kind": "label",
+      "label": "43장"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "버린 더미"
+     },
+     {
+      "kind": "label",
+      "label": "없음"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "손패 8장"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "연구",
+       "color": "yellow",
+       "hl": true
+      }
+     ],
+     "note": "손패 8장"
+    }
+   }
+  },
+  {
+   "title": "곰 · 파랑 탐험 시작",
+   "text": "곰은 파랑 3을 놓아 새 탐험을 시작합니다. 탐험을 시작하는 순간 비용 20점이 생깁니다. 이 줄의 숫자 합이 20을 넘어야 이득입니다.",
+   "turn": "N",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "뽑을 더미"
+     },
+     {
+      "kind": "card",
+      "back": true
+     },
+     {
+      "kind": "label",
+      "label": "42장"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "버린 더미"
+     },
+     {
+      "kind": "label",
+      "label": "없음"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "3",
+       "color": "blue",
+       "hl": true
+      }
+     ],
+     "note": "손패 8장"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "연구",
+       "color": "yellow"
+      }
+     ],
+     "note": "손패 8장"
+    }
+   }
+  },
+  {
+   "title": "나 · 숫자 이어 놓기",
+   "text": "노랑 4를 놓습니다. 이제 노랑에는 4보다 큰 수만 놓을 수 있습니다. 숫자를 놓았으니 노랑 연구 카드도 더는 놓지 못합니다.",
+   "turn": "S",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "뽑을 더미"
+     },
+     {
+      "kind": "card",
+      "back": true
+     },
+     {
+      "kind": "label",
+      "label": "41장"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "버린 더미"
+     },
+     {
+      "kind": "label",
+      "label": "없음"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "3",
+       "color": "blue"
+      }
+     ],
+     "note": "손패 8장"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "연구",
+       "color": "yellow"
+      },
+      {
+       "kind": "card",
+       "label": "4",
+       "color": "yellow",
+       "hl": true
+      }
+     ],
+     "note": "손패 8장"
+    }
+   }
+  },
+  {
+   "title": "곰 · 필요 없는 카드 버리기",
+   "text": "놓을 카드가 마땅치 않으면 게임판의 같은 색 칸에 버립니다. 곰은 빨강 2를 버리고 뽑을 더미에서 1장을 가져옵니다. 방금 버린 카드는 자기가 바로 다시 가져올 수 없습니다.",
+   "turn": "N",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "뽑을 더미"
+     },
+     {
+      "kind": "card",
+      "back": true
+     },
+     {
+      "kind": "label",
+      "label": "40장"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "버린 더미"
+     },
+     {
+      "kind": "card",
+      "label": "2",
+      "color": "red",
+      "hl": true
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "3",
+       "color": "blue"
+      }
+     ],
+     "note": "손패 8장"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "연구",
+       "color": "yellow"
+      },
+      {
+       "kind": "card",
+       "label": "4",
+       "color": "yellow"
+      }
+     ],
+     "note": "손패 8장"
+    }
+   }
+  },
+  {
+   "title": "나 · 버린 카드 가져오기",
+   "text": "노랑 5를 놓고, 이번에는 곰이 버린 빨강 2를 가져옵니다. 뽑을 더미는 40장 그대로입니다. 시간을 벌고 싶을 때 이렇게 라운드를 늘립니다.",
+   "turn": "S",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "뽑을 더미"
+     },
+     {
+      "kind": "card",
+      "back": true
+     },
+     {
+      "kind": "label",
+      "label": "40장"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "버린 더미"
+     },
+     {
+      "kind": "label",
+      "label": "없음"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "3",
+       "color": "blue"
+      }
+     ],
+     "note": "손패 8장"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "연구",
+       "color": "yellow"
+      },
+      {
+       "kind": "card",
+       "label": "4",
+       "color": "yellow"
+      },
+      {
+       "kind": "card",
+       "label": "5",
+       "color": "yellow",
+       "hl": true
+      }
+     ],
+     "note": "손패 8장 · 빨강 2 포함"
+    }
+   }
+  },
+  {
+   "title": "곰 · 큰 수만 놓을 수 있다",
+   "text": "곰은 파랑 2와 6이 있습니다. 파랑 3이 이미 놓여 있어 2는 놓지 못합니다. 6을 놓으면 4와 5는 포기하는 셈이지만 합계를 빨리 올릴 수 있습니다.",
+   "turn": "N",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "뽑을 더미"
+     },
+     {
+      "kind": "card",
+      "back": true
+     },
+     {
+      "kind": "label",
+      "label": "39장"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "버린 더미"
+     },
+     {
+      "kind": "label",
+      "label": "없음"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "3",
+       "color": "blue"
+      },
+      {
+       "kind": "card",
+       "label": "6",
+       "color": "blue",
+       "hl": true
+      }
+     ],
+     "note": "손패 8장"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "연구",
+       "color": "yellow"
+      },
+      {
+       "kind": "card",
+       "label": "4",
+       "color": "yellow"
+      },
+      {
+       "kind": "card",
+       "label": "5",
+       "color": "yellow"
+      }
+     ],
+     "note": "손패 8장"
+    }
+   }
+  },
+  {
+   "title": "몇 차례 뒤 · 라운드 끝",
+   "text": "곰이 뽑을 더미의 마지막 카드를 가져옵니다. 라운드가 그 자리에서 끝나고 손에 남은 카드는 세지 않습니다. 이제 놓은 카드로 점수를 냅니다.",
+   "turn": "N",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "뽑을 더미"
+     },
+     {
+      "kind": "label",
+      "label": "0장"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "파랑 4장",
+       "color": "blue"
+      },
+      {
+       "kind": "token",
+       "label": "하양 6장",
+       "color": "white"
+      },
+      {
+       "kind": "token",
+       "label": "빨강 1장",
+       "color": "red"
+      }
+     ],
+     "note": "탐험 3개"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "token",
+       "label": "노랑 6장",
+       "color": "yellow"
+      },
+      {
+       "kind": "token",
+       "label": "초록 8장",
+       "color": "green"
+      },
+      {
+       "kind": "token",
+       "label": "빨강 2장",
+       "color": "red"
+      }
+     ],
+     "note": "탐험 3개"
+    }
+   }
+  },
+  {
+   "title": "내 점수 · 노랑 30점",
+   "text": "4+5+7+9+10은 35입니다. 비용 20을 빼면 15, 연구 카드가 1장이라 2배로 30점입니다. 모두 6장이라 8장 보너스는 없습니다.",
+   "turn": "S",
+   "center": [
+    [
+     {
+      "kind": "card",
+      "label": "연구",
+      "color": "yellow"
+     },
+     {
+      "kind": "card",
+      "label": "4",
+      "color": "yellow"
+     },
+     {
+      "kind": "card",
+      "label": "5",
+      "color": "yellow"
+     },
+     {
+      "kind": "card",
+      "label": "7",
+      "color": "yellow"
+     },
+     {
+      "kind": "card",
+      "label": "9",
+      "color": "yellow"
+     },
+     {
+      "kind": "card",
+      "label": "10",
+      "color": "yellow"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "35-20"
+     },
+     {
+      "kind": "label",
+      "label": "×2"
+     },
+     {
+      "kind": "token",
+      "label": "30",
+      "color": "yellow",
+      "hl": true
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [],
+     "note": "탐험 3개"
+    },
+    "S": {
+     "pieces": [],
+     "note": "탐험 3개"
+    }
+   }
+  },
+  {
+   "title": "내 점수 · 초록 45점, 빨강 -10점",
+   "text": "초록은 합이 45라 비용을 빼면 25점이고, 8장을 채워 20점을 더해 45점입니다. 빨강은 2+8이 10이라 비용을 빼면 -10점입니다. 30+45-10으로 내 점수는 65점입니다.",
+   "turn": "S",
+   "center": [
+    [
+     {
+      "kind": "card",
+      "label": "2",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "3",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "4",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "5",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "6",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "7",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "8",
+      "color": "green"
+     },
+     {
+      "kind": "card",
+      "label": "10",
+      "color": "green"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "45-20"
+     },
+     {
+      "kind": "label",
+      "label": "+20"
+     },
+     {
+      "kind": "token",
+      "label": "45",
+      "color": "green",
+      "hl": true
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "2",
+      "color": "red"
+     },
+     {
+      "kind": "card",
+      "label": "8",
+      "color": "red"
+     },
+     {
+      "kind": "label",
+      "label": "10-20"
+     },
+     {
+      "kind": "token",
+      "label": "-10",
+      "color": "red",
+      "hl": true
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [],
+     "note": "탐험 3개"
+    },
+    "S": {
+     "pieces": [],
+     "note": "탐험 3개"
+    }
+   },
+   "score": {
+    "S": 65
+   }
+  },
+  {
+   "title": "곰 점수 · 26점",
+   "text": "파랑 3+6+8+9는 26이라 6점입니다. 하양은 30에서 20을 빼 10, 연구 카드 2장이라 3배로 30점입니다. 빨강은 10 한 장이라 -10점입니다. 6+30-10으로 26점입니다.",
+   "turn": "N",
+   "center": [
+    [
+     {
+      "kind": "card",
+      "label": "3",
+      "color": "blue"
+     },
+     {
+      "kind": "card",
+      "label": "6",
+      "color": "blue"
+     },
+     {
+      "kind": "card",
+      "label": "8",
+      "color": "blue"
+     },
+     {
+      "kind": "card",
+      "label": "9",
+      "color": "blue"
+     },
+     {
+      "kind": "token",
+      "label": "6",
+      "color": "blue",
+      "hl": true
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "연구",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "연구",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "5",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "6",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "9",
+      "color": "white"
+     },
+     {
+      "kind": "card",
+      "label": "10",
+      "color": "white"
+     },
+     {
+      "kind": "token",
+      "label": "30",
+      "color": "white",
+      "hl": true
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "10",
+      "color": "red"
+     },
+     {
+      "kind": "token",
+      "label": "-10",
+      "color": "red",
+      "hl": true
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [],
+     "note": "탐험 3개"
+    },
+    "S": {
+     "pieces": [],
+     "note": "탐험 3개"
+    }
+   },
+   "score": {
+    "N": 26,
+    "S": 65
+   }
+  },
+  {
+   "title": "다음 라운드로",
+   "text": "점수표에 65와 26을 적습니다. 점수가 높은 내가 다음 라운드를 먼저 시작합니다. 카드 60장을 다시 섞어 8장씩 받고, 3라운드 합계가 높은 사람이 이깁니다.",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "뽑을 더미"
+     },
+     {
+      "kind": "card",
+      "back": true
+     },
+     {
+      "kind": "label",
+      "label": "44장"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "버린 더미"
+     },
+     {
+      "kind": "label",
+      "label": "없음"
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "손패 8장"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "back": true
+      }
+     ],
+     "note": "손패 8장"
+    }
+   },
+   "score": {
+    "N": 26,
+    "S": 65
+   }
+  }
+ ]
+}

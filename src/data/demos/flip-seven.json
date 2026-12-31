@@ -1,0 +1,776 @@
+{
+ "seats": [
+  "N",
+  "E",
+  "S",
+  "W"
+ ],
+ "steps": [
+  {
+   "title": "첫 카드 1장씩",
+   "text": "딜러(고양이)가 모두에게 앞면으로 1장씩 나눠 줍니다. 곰 5, 여우 12, 나 8, 고양이는 +4를 받았습니다. 곰부터 차례로 카드를 더 받을지 멈출지 정합니다.",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "덱"
+     },
+     {
+      "kind": "card",
+      "back": true
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "5",
+       "color": "black",
+       "hl": true
+      }
+     ]
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "12",
+       "color": "black",
+       "hl": true
+      }
+     ]
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "8",
+       "color": "black",
+       "hl": true
+      }
+     ]
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "+4",
+       "color": "orange",
+       "hl": true
+      }
+     ],
+     "note": "딜러"
+    }
+   }
+  },
+  {
+   "title": "곰 · 히트",
+   "text": "곰은 히트를 골라 9를 받습니다. 5와 다른 숫자라 안전합니다. 지금 멈추면 14점입니다.",
+   "turn": "N",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "덱"
+     },
+     {
+      "kind": "card",
+      "back": true
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "5",
+       "color": "black"
+      },
+      {
+       "kind": "card",
+       "label": "9",
+       "color": "black",
+       "hl": true
+      }
+     ],
+     "note": "지금 14점"
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "12",
+       "color": "black"
+      }
+     ]
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "8",
+       "color": "black"
+      }
+     ]
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "+4",
+       "color": "orange"
+      }
+     ],
+     "note": "딜러"
+    }
+   }
+  },
+  {
+   "title": "여우 · 버스트",
+   "text": "여우도 히트를 골랐는데 12가 또 나왔습니다. 같은 숫자가 두 장이면 버스트입니다. 이번 라운드는 0점이고 바로 빠집니다. 12는 12장이나 들어 있어 겹치기 쉽습니다.",
+   "turn": "E",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "덱"
+     },
+     {
+      "kind": "card",
+      "back": true
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "5",
+       "color": "black"
+      },
+      {
+       "kind": "card",
+       "label": "9",
+       "color": "black"
+      }
+     ]
+    },
+    "E": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "12",
+       "color": "black"
+      },
+      {
+       "kind": "card",
+       "label": "12",
+       "color": "black",
+       "hl": true
+      }
+     ],
+     "note": "버스트 · 0점"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "8",
+       "color": "black"
+      }
+     ]
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "+4",
+       "color": "orange"
+      }
+     ],
+     "note": "딜러"
+    }
+   }
+  },
+  {
+   "title": "나 · 세컨드 찬스",
+   "text": "히트로 세컨드 찬스가 나왔습니다. 앞에 두었다가 같은 숫자가 나왔을 때 한 번 살아날 수 있습니다. 한 사람이 1장만 가질 수 있습니다.",
+   "turn": "S",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "덱"
+     },
+     {
+      "kind": "card",
+      "back": true
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "5",
+       "color": "black"
+      },
+      {
+       "kind": "card",
+       "label": "9",
+       "color": "black"
+      }
+     ]
+    },
+    "E": {
+     "pieces": [],
+     "note": "버스트 · 0점"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "8",
+       "color": "black"
+      },
+      {
+       "kind": "card",
+       "label": "세컨드 찬스",
+       "color": "red",
+       "hl": true
+      }
+     ]
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "+4",
+       "color": "orange"
+      }
+     ],
+     "note": "딜러"
+    }
+   }
+  },
+  {
+   "title": "고양이 · 플립 쓰리를 곰에게",
+   "text": "고양이는 플립 쓰리를 뽑아 곰에게 씁니다. 곰은 3장을 한 장씩 연달아 받아야 합니다. 3, 11, ×2가 나와 버스트를 피했습니다.",
+   "turn": "W",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "덱"
+     },
+     {
+      "kind": "card",
+      "back": true
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "플립 쓰리",
+      "color": "yellow",
+      "hl": true
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "5",
+       "color": "black"
+      },
+      {
+       "kind": "card",
+       "label": "9",
+       "color": "black"
+      },
+      {
+       "kind": "card",
+       "label": "3",
+       "color": "black",
+       "hl": true
+      },
+      {
+       "kind": "card",
+       "label": "11",
+       "color": "black",
+       "hl": true
+      },
+      {
+       "kind": "card",
+       "label": "×2",
+       "color": "orange",
+       "hl": true
+      }
+     ],
+     "note": "3장 받음"
+    },
+    "E": {
+     "pieces": [],
+     "note": "버스트 · 0점"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "8",
+       "color": "black"
+      },
+      {
+       "kind": "card",
+       "label": "세컨드 찬스",
+       "color": "red"
+      }
+     ]
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "+4",
+       "color": "orange"
+      }
+     ],
+     "note": "딜러"
+    }
+   }
+  },
+  {
+   "title": "곰 · 스테이",
+   "text": "곰은 여기서 멈춥니다. 숫자 합 5+9+3+11은 28이고 ×2가 있어 56점입니다. 점수가 확정됐고 이번 라운드에는 더 받지 않습니다.",
+   "turn": "N",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "덱"
+     },
+     {
+      "kind": "card",
+      "back": true
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "5",
+       "color": "black"
+      },
+      {
+       "kind": "card",
+       "label": "9",
+       "color": "black"
+      },
+      {
+       "kind": "card",
+       "label": "3",
+       "color": "black"
+      },
+      {
+       "kind": "card",
+       "label": "11",
+       "color": "black"
+      },
+      {
+       "kind": "card",
+       "label": "×2",
+       "color": "orange"
+      }
+     ],
+     "note": "스테이 · 56점"
+    },
+    "E": {
+     "pieces": [],
+     "note": "버스트 · 0점"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "8",
+       "color": "black"
+      },
+      {
+       "kind": "card",
+       "label": "세컨드 찬스",
+       "color": "red"
+      }
+     ]
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "+4",
+       "color": "orange"
+      }
+     ],
+     "note": "딜러"
+    }
+   }
+  },
+  {
+   "title": "나 · 한 번 살아나기",
+   "text": "히트로 8이 또 나왔습니다. 세컨드 찬스와 방금 나온 8을 함께 버려 버스트를 막습니다. 처음의 8은 그대로 남습니다.",
+   "turn": "S",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "덱"
+     },
+     {
+      "kind": "card",
+      "back": true
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "버림"
+     },
+     {
+      "kind": "card",
+      "label": "세컨드 찬스",
+      "color": "red",
+      "hl": true
+     },
+     {
+      "kind": "card",
+      "label": "8",
+      "color": "black",
+      "hl": true
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [],
+     "note": "스테이 · 56점"
+    },
+    "E": {
+     "pieces": [],
+     "note": "버스트 · 0점"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "8",
+       "color": "black"
+      }
+     ],
+     "note": "계속"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "+4",
+       "color": "orange"
+      }
+     ],
+     "note": "딜러"
+    }
+   }
+  },
+  {
+   "title": "한 바퀴 더",
+   "text": "고양이는 10을 받아 14점, 나는 7을 받아 15점이 됐습니다. 남은 사람은 둘뿐입니다. 멈출지 더 받을지 고민할 때입니다.",
+   "turn": "S",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "덱"
+     },
+     {
+      "kind": "card",
+      "back": true
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [],
+     "note": "스테이 · 56점"
+    },
+    "E": {
+     "pieces": [],
+     "note": "버스트 · 0점"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "8",
+       "color": "black"
+      },
+      {
+       "kind": "card",
+       "label": "7",
+       "color": "black",
+       "hl": true
+      }
+     ],
+     "note": "지금 15점"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "+4",
+       "color": "orange"
+      },
+      {
+       "kind": "card",
+       "label": "10",
+       "color": "black",
+       "hl": true
+      }
+     ],
+     "note": "지금 14점"
+    }
+   }
+  },
+  {
+   "title": "고양이 · 프리즈를 나에게",
+   "text": "고양이가 프리즈를 뽑아 나에게 썼습니다. 나는 15점으로 확정하고 빠집니다. 혼자 남은 고양이는 다음 차례에 스테이해 14점을 지켰습니다.",
+   "turn": "W",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "덱"
+     },
+     {
+      "kind": "card",
+      "back": true
+     }
+    ],
+    [
+     {
+      "kind": "card",
+      "label": "프리즈",
+      "color": "blue",
+      "hl": true
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [],
+     "note": "스테이 · 56점"
+    },
+    "E": {
+     "pieces": [],
+     "note": "버스트 · 0점"
+    },
+    "S": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "8",
+       "color": "black"
+      },
+      {
+       "kind": "card",
+       "label": "7",
+       "color": "black"
+      }
+     ],
+     "note": "프리즈 · 15점"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "+4",
+       "color": "orange"
+      },
+      {
+       "kind": "card",
+       "label": "10",
+       "color": "black"
+      }
+     ],
+     "note": "스테이 · 14점"
+    }
+   },
+   "score": {
+    "N": 56,
+    "E": 0,
+    "S": 15,
+    "W": 14
+   }
+  },
+  {
+   "title": "2라운드 · 플립 7!",
+   "text": "여우가 0, 1, 4, 6, 7, 9, 12로 서로 다른 숫자 7장을 모았습니다. 라운드가 바로 끝나고 모두 멈춥니다. 여우는 합 39에 15점을 더해 54점입니다.",
+   "turn": "E",
+   "center": [
+    [
+     {
+      "kind": "card",
+      "label": "0",
+      "color": "black"
+     },
+     {
+      "kind": "card",
+      "label": "1",
+      "color": "black"
+     },
+     {
+      "kind": "card",
+      "label": "4",
+      "color": "black"
+     },
+     {
+      "kind": "card",
+      "label": "6",
+      "color": "black"
+     },
+     {
+      "kind": "card",
+      "label": "7",
+      "color": "black"
+     },
+     {
+      "kind": "card",
+      "label": "9",
+      "color": "black"
+     },
+     {
+      "kind": "card",
+      "label": "12",
+      "color": "black"
+     }
+    ],
+    [
+     {
+      "kind": "label",
+      "label": "39 + 15"
+     },
+     {
+      "kind": "token",
+      "label": "54",
+      "color": "orange",
+      "hl": true
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "6",
+       "color": "black"
+      },
+      {
+       "kind": "card",
+       "label": "10",
+       "color": "black"
+      }
+     ],
+     "note": "16점"
+    },
+    "E": {
+     "pieces": [],
+     "note": "숫자 7장"
+    },
+    "S": {
+     "pieces": [],
+     "note": "버스트 · 0점"
+    },
+    "W": {
+     "pieces": [
+      {
+       "kind": "card",
+       "label": "12",
+       "color": "black"
+      },
+      {
+       "kind": "card",
+       "label": "11",
+       "color": "black"
+      },
+      {
+       "kind": "card",
+       "label": "+2",
+       "color": "orange"
+      }
+     ],
+     "note": "25점"
+    }
+   },
+   "score": {
+    "N": 72,
+    "E": 54,
+    "S": 15,
+    "W": 39
+   }
+  },
+  {
+   "title": "200점 이상이면 끝",
+   "text": "몇 라운드 뒤 여우가 204점, 내가 211점이 됐습니다. 누군가 200점 이상이면 그 라운드까지 하고 끝냅니다. 먼저 채운 사람이 아니라 점수가 가장 높은 내가 이깁니다.",
+   "center": [
+    [
+     {
+      "kind": "label",
+      "label": "200점 이상"
+     },
+     {
+      "kind": "token",
+      "label": "여우 204",
+      "color": "orange"
+     },
+     {
+      "kind": "token",
+      "label": "나 211",
+      "color": "orange",
+      "hl": true
+     }
+    ]
+   ],
+   "seats": {
+    "N": {
+     "pieces": [],
+     "note": "187점"
+    },
+    "E": {
+     "pieces": [],
+     "note": "204점"
+    },
+    "S": {
+     "pieces": [],
+     "note": "211점 · 1위"
+    },
+    "W": {
+     "pieces": [],
+     "note": "150점"
+    }
+   },
+   "score": {
+    "N": 187,
+    "E": 204,
+    "S": 211,
+    "W": 150
+   }
+  }
+ ]
+}

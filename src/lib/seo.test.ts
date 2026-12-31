@@ -117,3 +117,12 @@ describe('다른 이름(aliases)', () => {
     }
   });
 });
+
+describe('카드로 계산하는 점수표 문구', () => {
+  it('로스트 시티와 플립7은 카드를 누르면 계산된다고 알린다', () => {
+    const meta = (id: string) => sheetMeta(JSON.parse(readFileSync(`src/data/games/${id}.json`, 'utf-8')));
+    expect(meta('lost-cities').description).toMatch(/카드를 누르면/);
+    expect(meta('flip-seven').description).toMatch(/카드를 누르면/);
+    expect(meta('uno').description).toMatch(/항목별 점수만/);
+  });
+});

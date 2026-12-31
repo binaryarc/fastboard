@@ -1,6 +1,8 @@
 // 인쇄용 빈 점수표 구조. 페이지(src/pages/games/[slug]/print.astro)는 이 결과를 표로 그리기만 한다.
 // "{게임} 종이", "{게임} 점수판 pdf" 검색 의도(종이에 인쇄해 쓰기)에 대응한다.
 
+import type { CardGame } from './score/engine';
+import { CARD_PADS } from './score/cards';
 import { CLUE_EDITIONS, GROUPS, MAX_PLAYERS as CLUE_MAX_PLAYERS } from './notes/clue';
 
 export interface PrintGameInput {
@@ -8,7 +10,7 @@ export interface PrintGameInput {
   players: { min: number; max: number };
   scoring:
     | { type: 'categories'; categories: { id: string; label: string; hint?: string; color?: string }[]; lowerIsBetter?: boolean }
-    | { type: 'rounds'; defaultRounds: number; lowerIsBetter?: boolean }
+    | { type: 'rounds'; defaultRounds: number; lowerIsBetter?: boolean; helper?: CardGame; target?: number }
     | { type: 'notes'; template: 'decrypto' | 'skull-king' | 'clue' | 'tichu' };
 }
 
@@ -32,6 +34,8 @@ export type PrintSheet =
       kind: 'table';
       rows: PrintRow[];
       subColumns?: string[];
+      /** 이름 아래 작은 칸이 있을 때 첫 칸의 머리글. 없으면 '라운드' */
+      rowHead?: string;
       /** 종이 한 장에 넣는 판 수(같은 표를 되풀이). 없으면 1 */
       games?: number;
     })
@@ -74,6 +78,22 @@ export function printSheetOf(g: PrintGameInput): PrintSheet {
     };
   }
 
+  if (s.type === 'rounds' && s.helper === 'lost-cities') {
+    return {
+      kind: 'table',
+      playerColumns: g.players.max,
+      orientation: 'portrait',
+      rowHead: '탐험',
+      subColumns: Array.from({ length: s.defaultRounds }, (_, i) => `${i + 1}라운드`),
+      rows: [...CARD_PADS[s.helper].groups.map((c) => ({ label: c.label, hint: c.hint })), TOTAL],
+      games: 2,
+      notes: [
+        '탐험마다 (숫자 합 - 20) × (연구 카드 수 + 1)을 적습니다. 그 탐험의 카드가 8장 이상이면 20점을 더합니다.',
+        '카드를 한 장도 놓지 않은 탐험은 0점입니다. 세 라운드 합계가 높은 사람이 이깁니다.',
+      ],
+    };
+  }
+
   if (s.type === 'rounds') {
     const n = Math.max(s.defaultRounds, MIN_PRINT_ROUNDS);
     return {
@@ -81,7 +101,13 @@ export function printSheetOf(g: PrintGameInput): PrintSheet {
       playerColumns,
       orientation: 'portrait',
       rows: [...Array.from({ length: n }, (_, i) => ({ label: `${i + 1}라운드` })), TOTAL],
-      notes: s.lowerIsBetter ? ['점수가 낮은 사람이 이깁니다. 끝나는 점수를 미리 정해 두세요.'] : [],
+      notes: [
+        ...(s.lowerIsBetter ? ['점수가 낮은 사람이 이깁니다. 끝나는 점수를 미리 정해 두세요.'] : []),
+        ...(s.helper === 'flip-seven'
+          ? ['숫자 합을 구하고, ×2 카드가 있으면 두 배로 한 뒤, 더하기 카드를 더합니다. 숫자 7장을 모았으면 15점을 더합니다.']
+          : []),
+        ...(s.target ? [`누군가 ${s.target}점 이상이 된 라운드까지 하고, 점수가 가장 높은 사람이 이깁니다.`] : []),
+      ],
     };
   }
 

@@ -506,3 +506,54 @@ describe('과학 점수 계산(세븐 원더스)', () => {
     expect(screen.queryByText('기호로 계산')).toBeNull();
   });
 });
+
+describe('낸 카드로 계산', () => {
+  const game = (helper: 'lost-cities' | 'flip-seven', defaultRounds: number, target?: number) => ({
+    ...props,
+    scoring: { type: 'rounds' as const, defaultRounds, helper, target },
+  });
+  const cell = (label: string) => (screen.getByLabelText(label) as HTMLInputElement).value;
+  const start = (scoring: ReturnType<typeof game>) => {
+    render(<ScoreSheet {...scoring} />);
+    fireEvent.click(screen.getByText('시작'));
+  };
+  const press = (...names: string[]) => names.forEach((name) => fireEvent.click(screen.getByRole('button', { name })));
+
+  it('로스트 시티: 사람마다 카드를 누르면 라운드 점수가 들어간다', () => {
+    start(game('lost-cities', 3));
+    press('1라운드 카드로 계산', '노랑 5', '노랑 8', '노랑 10');
+    fireEvent.click(screen.getByRole('button', { name: /^플레이어 2/ }));
+    // 상대가 낸 카드는 누를 수 없다
+    expect(screen.getByRole('button', { name: '노랑 5' }).hasAttribute('disabled')).toBe(true);
+    press('초록 연구 1', '초록 3', '점수표에 넣기');
+    expect([cell('플레이어 1 1라운드'), cell('플레이어 2 1라운드')]).toEqual(['3', '-34']);
+    expect(screen.getByRole('button', { name: '2라운드 카드로 계산' })).toBeTruthy();
+    fireEvent.click(screen.getByText('되돌리기'));
+    expect([cell('플레이어 1 1라운드'), cell('플레이어 2 1라운드')]).toEqual(['', '']);
+  });
+
+  it('카드를 누르지 않은 사람의 점수는 그대로 두고, 취소하면 아무것도 바꾸지 않는다', () => {
+    start(game('flip-seven', 3));
+    typeScore('플레이어 1 1라운드', '12');
+    press('1라운드 카드로 계산', '숫자 9', '취소');
+    expect([cell('플레이어 1 1라운드'), cell('플레이어 2 1라운드')]).toEqual(['12', '']);
+    press('1라운드 카드로 계산');
+    fireEvent.click(screen.getByRole('button', { name: /^플레이어 2/ }));
+    press('버스트', '점수표에 넣기');
+    expect([cell('플레이어 1 1라운드'), cell('플레이어 2 1라운드')]).toEqual(['12', '0']);
+  });
+
+  it('플립7: 라운드를 다 적었을 때 200점이 넘은 사람이 있으면 끝낼 때라고 알려 준다', () => {
+    start(game('flip-seven', 2, 200));
+    typeScore('플레이어 1 1라운드', '205');
+    expect(screen.queryByText(/200점/)).toBeNull(); // 아직 한 사람 점수가 비어 있다
+    typeScore('플레이어 2 1라운드', '40');
+    expect(screen.getByText(/플레이어 1.*200점/)).toBeTruthy();
+  });
+
+  it('카드 판이 없는 라운드형 게임에는 버튼이 없다', () => {
+    render(<ScoreSheet {...props} scoring={{ type: 'rounds', defaultRounds: 2 }} />);
+    fireEvent.click(screen.getByText('시작'));
+    expect(screen.queryByText(/카드로 계산/)).toBeNull();
+  });
+});

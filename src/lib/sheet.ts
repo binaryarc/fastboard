@@ -2,6 +2,8 @@
 export interface ScoringKind {
   type: string;
   template?: string;
+  /** 점수를 대신 계산해 주는 화면(라운드형) */
+  helper?: string;
 }
 
 /** 점수 없이 기록만 하는 전용 기록지 template → [이름, 메뉴용 짧은 이름] */

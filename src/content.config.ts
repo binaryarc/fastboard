@@ -124,6 +124,10 @@ const games = defineCollection({
         lowerIsBetter: z.boolean().optional(),
         // 한 라운드의 합이 늘 0인 게임(루미큐브). 승자 점수를 계산해 넣는 버튼이 나온다
         zeroSum: z.boolean().optional(),
+        // 낸 카드를 눌러 라운드 점수를 계산하는 화면(CardHelper.tsx). 카드 구성은 lib/score/cards.ts
+        helper: z.enum(['lost-cities', 'flip-seven']).optional(),
+        // 누군가 이 점수 이상이 된 라운드에 끝나는 게임. 점수표가 끝낼 때를 알려 준다
+        target: z.number().int().positive().optional(),
       }),
       // 점수 합산이 아닌 게임 전용 기록지(ADR-011). template마다 전용 컴포넌트가 있다
       z.object({

@@ -15,7 +15,14 @@ export type ScoringDef =
       lowerIsBetter?: boolean;
       /** 한 라운드의 합이 늘 0인 게임(루미큐브). 승자 점수를 나머지 사람 점수로 계산해 준다 */
       zeroSum?: boolean;
+      /** 낸 카드를 눌러 라운드 점수를 계산하는 화면(cards.ts) */
+      helper?: CardGame;
+      /** 누군가 이 점수 이상이 된 라운드에 끝나는 게임(플립7 200점) */
+      target?: number;
     };
+
+/** 카드 판이 있는 게임 */
+export type CardGame = 'lost-cities' | 'flip-seven';
 
 export interface Category {
   id: string;
@@ -224,6 +231,28 @@ export function scienceScore(counts: [number, number, number], wild = 0): number
     );
   }
   return a * a + b * b + c * c + 7 * Math.min(a, b, c);
+}
+
+/**
+ * 로스트 시티의 탐험 하나: (숫자 합 - 20) × (연구 카드 수 + 1). 8장 이상이면 20점을 더하고, 카드가 없으면 0점.
+ * 근거: 영문 룰북(Thames & Kosmos 2014) 3~4쪽
+ */
+export function expeditionScore(numbers: number[], research: number): number {
+  const cards = numbers.length + research;
+  if (cards === 0) return 0;
+  return (numbers.reduce((a, b) => a + b, 0) - 20) * (research + 1) + (cards >= 8 ? 20 : 0);
+}
+
+/** 플립7의 한 라운드: 숫자 합 → ×2 → 더하기 카드 → 숫자 7장이면 15점. 근거: 영문 룰북 3.1판 */
+export function flipSevenScore(numbers: number[], plus: number[], double: boolean): number {
+  const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
+  return sum(numbers) * (double ? 2 : 1) + sum(plus) + (numbers.length >= 7 ? 15 : 0);
+}
+
+/** 라운드를 모두 적었을 때 끝나는 점수(target)에 닿은 사람들의 번호. 적는 중이면 빈 배열 */
+export function reachedTarget(sheet: Sheet, target: number): number[] {
+  const counts = filledCounts(sheet);
+  return canRank(counts) ? totals(sheet).flatMap((t, p) => (t >= target ? [p] : [])) : [];
 }
 
 /** 사람마다 적은 칸 수. 0점도 적은 칸이다. 저절로 채워지는 칸(auto)은 세지 않는다 */

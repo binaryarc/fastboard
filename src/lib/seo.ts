@@ -70,6 +70,8 @@ export const printMeta = (g: GameSeoInput): PageMeta =>
 /** 전용 점수표에서 무엇을 적으면 되는지 */
 const SCORE_HOW: Record<string, string> = {
   'skull-king': '예측(비딩)·획득 트릭·보너스만 입력하면 라운드 점수와 누계, 순위가 자동 계산됩니다.',
+  'lost-cities': '낸 카드를 누르면 탐험 비용, 배수, 8장 보너스까지 계산해 라운드 점수와 합계가 나옵니다.',
+  'flip-seven': '앞에 놓인 카드를 누르면 두 배, 더하기, 7장 보너스까지 계산해 라운드 점수와 누계가 나옵니다.',
   tichu: '1등, 티츄 선언, 카드 점수만 고르면 두 팀의 라운드 점수와 누계가 자동 계산됩니다.',
 };
 
@@ -78,6 +80,6 @@ export const sheetMeta = (g: GameSeoInput): PageMeta =>
   noteMeta(g)?.sheet ?? {
     title: `${g.name} 점수표 · 점수판 · 점수 계산기`,
     description: `${namesText(g)} 점수판을 종이 없이 휴대폰으로. ${
-      SCORE_HOW[g.scoring.template ?? ''] ?? '항목별 점수만 입력하면 합계와 순위가 자동 계산됩니다.'
+      SCORE_HOW[g.scoring.template ?? g.scoring.helper ?? ''] ?? '항목별 점수만 입력하면 합계와 순위가 자동 계산됩니다.'
     }`,
   };

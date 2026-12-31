@@ -84,10 +84,18 @@ const ICONS = {
     at(30, 30, box(24, 36, C.red, { r: 3 }), { rot: -14 }) + at(48, 27, box(24, 36, C.yellow, { r: 3 })) + at(66, 30, box(24, 36, C.blue, { r: 3 }), { rot: 14 }) +
     box(72, 46, WHITE, { x: 48, y: 61, r: 3 }) + path('M12 40 L48 66 L84 40 V38 H12 Z', '#cfdad4') + dot(48, 64, 7, C.red),
   decrypto: () => at(51, 40, box(70, 40, '#b3322f', { r: 5 }), { rot: -7 }) + at(47, 54, box(74, 42, WHITE, { r: 5 }) + text('314', 38, INK)),
+  'flip-seven': (t) =>
+    at(34, 50, box(40, 58, WHITE, { r: 5 }) + text('12', 26, '#b9b3ad'), { rot: -16 }) + at(57, 47, box(46, 66, t.ink, { r: 5 }) + text('7', 54, WHITE), { rot: 8 }),
+  'lost-cities': (t) =>
+    [['4', 27], ['7', 46], ['10', 65]].map(([s, y]) => at(48, y, box(52, 44, '#f2c230', { r: 4, extra: ` stroke="${t.ink}" stroke-width="2.5"` }) + text(s, 20, t.ink, { y: s === '10' ? 0 : -12 }))).join(''),
   rummikub: () =>
     ['#bf3733', '#2560bd', INK].map((c, i) => at(21 + i * 27, 46, box(25, 38, TILE, { r: 4 }) + text('7', 30, c, { y: -1 }))).join('') + box(86, 9, '#c9964f', { x: 48, y: 72, r: 2 }),
   'seven-wonders': (t) =>
     path('M10 36 L48 14 L86 36 V41 H10 Z', WHITE) + times(4, (i) => box(9, 32, WHITE, { x: 21 + i * 18, y: 59 })) + box(76, 6, WHITE, { x: 48, y: 78 }) + dot(48, 30, 5, t.ink),
+  'seven-wonders-duel': () => {
+    const temple = (fill) => path('M-20 -12 L0 -26 L20 -12 V-7 H-20 Z', fill) + times(3, (i) => box(7, 26, fill, { x: -13 + i * 13, y: 9 })) + box(40, 6, fill, { y: 26 });
+    return at(26, 37, temple(WHITE), { k: 0.95 }) + at(70, 37, temple('#f0c36a'), { k: 0.95 }) + at(48, 76, box(82, 5, WHITE, { r: 2 }) + dot(0, 0, 8, '#d93a33'));
+  },
   'six-nimmt': (t) => at(48, 48, ox(WHITE, t.box), { k: 0.88 }),
   'skull-king': (t) =>
     path('M24 32 L19 12 L35 21 L48 8 L61 21 L77 12 L72 32 Z', C.yellow) + path('M20 54 A28 24 0 0 1 76 54 Q76 66 64 69 V80 H32 V69 Q20 66 20 54 Z', WHITE) +
@@ -164,6 +172,29 @@ const SETUPS = {
       at(600, 716, box(1070, 128, WHITE, { r: 3 }) + times(3, (i) => line(`M${-267.5 + i * 267.5} -64 V64`)) + line('M-535 -24 H535') + times(4, (i) => text(i + 1, 32, INK, { x: -401 + i * 267.5, y: -44 })))
     );
   },
+  'flip-seven': () => {
+    const back = '#a5303a';
+    const face = (s, fill = WHITE, ink = INK) => card(136, 192, fill, box(108, 164, 'none', { r: 6, extra: ` stroke="${ink}" stroke-width="3"` }) + text(s, 92, ink), 12);
+    return (
+      at(494, 398, deck(146, 206, back, box(108, 168, 'none', { r: 8, extra: ' stroke="#fff" stroke-width="5"' }) + text('7', 110, WHITE), 6)) +
+      at(712, 398, `<rect x="-73" y="-103" width="146" height="206" rx="12" fill="none" stroke="#9aa39e" stroke-width="4" stroke-dasharray="14 11"/>`) +
+      at(600, 690, face('8')) + at(600, 108, face('5'), { rot: 180 }) + at(150, 398, face('12'), { rot: 90 }) + at(1050, 398, face('+4', '#f3a53a'), { rot: -90 }) +
+      at(1022, 690, sheet(130, 160, 3, 6)) + at(1114, 684, pencil(), { k: 0.9 })
+    );
+  },
+  'lost-cities': () => {
+    const colors = ['#e9b72a', C.blue, WHITE, C.green, C.red];
+    const hand = (rot, y) => at(520, y, fan(8, 96, 144, 7, 330, () => ({ fill: '#6a4a26', inner: dot(0, 0, 26, '#f3e3bd') + path('M0 -20 L6 0 L0 20 L-6 0 Z', C.red) })), { rot });
+    const slot = (x, y) => `<rect x="${x - 62}" y="${y - 38}" width="124" height="76" rx="8" fill="none" stroke="#7f8f97" stroke-width="4" stroke-dasharray="12 10"/>`;
+    return (
+      at(520, 400, box(850, 182, '#7a5230', { r: 8 })) +
+      colors.map((c, i) => at(520 + (i - 2) * 164, 400, box(130, 150, mix(c, WHITE, 0.45), { r: 4 }) + dot(0, 0, 34, c) + path('M-18 14 L-6 -12 L4 4 L10 -4 L20 14 Z', c === WHITE ? '#9aa39e' : WHITE))).join('') +
+      times(5, (i) => slot(520 + (i - 2) * 164, 556) + slot(520 + (i - 2) * 164, 244)) +
+      hand(0, 700) + hand(180, 100) +
+      at(1072, 400, deck(128, 188, '#6a4a26', dot(0, 0, 38, '#f3e3bd') + path('M0 -30 L9 0 L0 30 L-9 0 Z', C.red), 6)) +
+      at(1052, 690, sheet(130, 150, 2, 4)) + at(1144, 684, pencil(), { k: 0.85 })
+    );
+  },
   rummikub: () => {
     const nums = [1, 2, 3, 7, 8, 9, 10, 4, 4, 11, 12, 13, 5, 6];
     const cols = ['#bf3733', '#bf3733', '#bf3733', '#2560bd', '#2560bd', '#2560bd', '#2560bd', INK, '#ad4e00', '#ad4e00', '#ad4e00', '#ad4e00', INK, INK];
@@ -183,6 +214,28 @@ const SETUPS = {
       [['I', '#a0673b', 296], ['II', '#6f93bd', 424], ['III', '#7b4fa0', 552]].map(([s, c, x]) => at(x, 400, deck(98, 146, c, text(s, 58, WHITE)))).join('') +
       [[0, 0], [44, -14], [-40, 16], [12, 38], [54, 34], [-24, -34], [20, -46]].map(([dx, dy]) => at(730 + dx, 398 + dy, coin(27, '#e9b72a'))).join('') +
       [[0, 0], [38, 18], [-26, 26], [16, -32]].map(([dx, dy], i) => at(906 + dx, 396 + dy, path('M-21 -23 H21 V6 Q21 20 0 28 Q-21 20 -21 6 Z', C.red) + text(i ? 1 : 3, 28, WHITE))).join('')
+    );
+  },
+  'seven-wonders-duel': () => {
+    const S = 42; // 군사 트랙 한 칸
+    const sum = [3, 3, 1];
+    const wonders = (x) => ['#d9a94a', '#4f86a8', '#5b8f5e', '#b0603c'].map((c, i) =>
+      at(x, 340 + i * 86, box(200, 78, c, { r: 5 }) + at(-20, 4, path('M-44 22 L-14 -22 L16 22 Z', WHITE) + path('M-2 22 L18 -8 L38 22 Z', '#f3ead3')) + box(30, 70, mix(c, INK, 0.7), { x: 82, r: 3 }))).join('') +
+      sum.map((v, i) => at(x - 56 + i * 56, 706, coin(v === 1 ? 23 : 28, v === 1 ? '#c9cdca' : '#d9b44a', text(v, 30, INK)))).join('');
+    const tops = [C.brown, C.blue, C.green, '#e9b72a', C.red, C.gray];
+    const front = (k) => card(78, 112, WHITE, path('M-39 -48 Q-39 -56 -31 -56 H31 Q39 -56 39 -48 V-26 H-39 Z', tops[k % 6]));
+    const rows = [2, 3, 4, 5, 6];
+    const token = (z, v) => at(600 + z * S, 250, box(v === 5 ? 92 : 78, 38, C.red, { r: 3 }) + text(v, 30, WHITE));
+    return (
+      at(600, 92, box(452, 110, '#2a6b57', { r: 10 })) + times(5, (i) => at(432 + i * 84, 86, dot(0, 0, 34, '#3d9a63') + dot(0, 0, 24, '#f3ead3'))) +
+      path('M160 214 L200 146 H1000 L1040 214 L1000 282 H200 Z', '#e8b37a') + times(19, (i) => `<ellipse cx="${600 + (i - 9) * S}" cy="190" rx="16" ry="26" fill="#f7e3c4" stroke-width="2.5"/>`) +
+      [-8.5, -5.5, -2.5, -0.5, 0.5, 2.5, 5.5, 8.5].map((z) => line(`M${600 + z * S} 152 V276`, '#8f4a22', 3, ' stroke-dasharray="6 9"')).join('') +
+      token(-7, 5) + token(-4, 2) + token(4, 2) + token(7, 5) + text(2, 28, '#2a6b57', { x: 600 - 1.5 * S, y: 250 }) + text(2, 28, '#2a6b57', { x: 600 + 1.5 * S, y: 250 }) +
+      at(600, 192, pawn(C.red), { k: 1.15 }) +
+      rows.map((count, r) => times(count, (i) => at(600 + (i - (count - 1) / 2) * 90, 408 + r * 71, r % 2 ? card(78, 112, '#b9683a', text('I', 46, '#f3ead3')) : front(i * 2 + r)))).join('') +
+      wonders(136) + wonders(1064) +
+      at(56, 96, deck(72, 104, '#3f7fa8', text('II', 36, WHITE))) + at(142, 96, deck(72, 104, '#9a6aa8', text('III', 36, WHITE))) +
+      [[1080, 100, 3], [1132, 84, 6], [1112, 134, 1]].map(([x, y, v]) => at(x, y, coin(28, v === 6 ? '#b5714a' : v === 3 ? '#d9b44a' : '#c9cdca', text(v, 30, INK)))).join('')
     );
   },
   'six-nimmt': () => {

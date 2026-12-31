@@ -213,6 +213,26 @@ figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 6px; line-heigh
 .pad .science thead th { padding: 6px 1px; font-size: 0.72rem; letter-spacing: -0.03em; white-space: normal; word-break: break-all; }
 .pad .science thead th:first-child { width: 21%; }
 .pad .science tbody th { white-space: normal; overflow-wrap: anywhere; }
+/* 낸 카드로 계산(로스트 시티, 플립7). 카드는 6장씩 한 줄, 누르면 그 색으로 채운다 */
+.card-players { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.card-players button { flex: 1 1 30%; min-width: 0; min-height: var(--tap); padding: 5px 8px; flex-direction: column; gap: 0; font-size: 0.88rem; line-height: 1.35; }
+.card-players span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-players b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.card-players button[aria-pressed='true'] { background: var(--action); border-color: var(--action); color: #fff; }
+.card-group { --pc: #23262b; --on: #fff; border: 0; margin: 0; padding: 0 0 12px; min-width: 0; }
+.card-group legend { display: flex; align-items: baseline; width: 100%; padding: 0 0 4px; font-weight: 700; }
+.card-group legend small { margin-left: 4px; color: var(--muted); font-weight: 400; }
+.card-group legend b { margin-left: auto; font-variant-numeric: tabular-nums; }
+.card-keys { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+.card-keys button, .card-zero button {
+  min-width: 0; min-height: var(--tap); padding: 0; border: 1.5px solid #8b918d; border-top: 6px solid var(--pc); border-radius: 4px;
+  background: #fff; color: var(--ink); font-size: 1.05rem; font-variant-numeric: tabular-nums;
+}
+.card-keys button[aria-pressed='true'], .card-zero button[aria-pressed='true'] { background: var(--pc); border-color: var(--ink); color: var(--on); font-weight: 700; }
+.card-keys button:disabled { opacity: 0.35; }
+.card-group.c-white { --pc: #cfd3cc; --on: #1d2422; }
+.card-zero { --on: #fff; margin-bottom: 4px; }
+.card-zero button { width: 100%; }
 .fixes { display: grid; gap: 8px; margin-top: 12px; }
 .fixes button { min-height: var(--tap); padding: 8px 14px; font-size: 0.95rem; text-align: left; justify-content: flex-start; border-color: var(--action); color: var(--action); }
 
@@ -379,7 +399,7 @@ body[data-theme='home'] .site-header { border-bottom: 1px solid var(--line); }
 .sheet-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--action); }
 
 /* 우노 카드는 테두리가 아니라 카드 전체가 색이다 */
-[data-theme='uno'] .piece.card:not(.back) { background: var(--pc); color: var(--on); border-color: #fff; }
+[data-theme='uno'] .piece.card:not(.back), [data-theme='lost-cities'] .piece.card:not(.back) { background: var(--pc); color: var(--on); border-color: #fff; }
 
 /* ── 스컬킹 점수표 ───────────────────────────────── */
 .sk-round-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; scroll-margin-top: calc(var(--head-h) + 8px); }

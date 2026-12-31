@@ -12,6 +12,7 @@ import {
   filledCounts,
   parseScore,
   rankPlayers,
+  reachedTarget,
   removeLastRound,
   setValue,
   tiedLeaders,
@@ -21,7 +22,9 @@ import {
   type ScoringDef,
   type Sheet,
 } from '../lib/score/engine';
+import { CARD_PADS } from '../lib/score/cards';
 import { clearSession, loadSession, saveSession, type HistoryEntry, type Session } from '../lib/score/storage';
+import CardHelper from './CardHelper';
 import NumberInput from './NumberInput';
 import PlayerEditor from './PlayerEditor';
 import PlayerNames, { rememberNames } from './PlayerNames';
@@ -74,7 +77,7 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
   const [tieValues, setTieValues] = useState<Record<string, (number | null)[]> | null>(null);
   const [reverted, setReverted] = useState(false);
   const [editingPlayers, setEditingPlayers] = useState(false);
-  /** 점수 계산 화면을 연 항목의 id */
+  /** 점수 계산 화면을 연 항목이나 라운드의 id */
   const [helping, setHelping] = useState<string | null>(null);
   /** 지금 적는 칸. 휴대폰 키보드가 이름 줄을 가려도 누구의 무슨 점수인지 보이게 한다 */
   const [typing, setTyping] = useState<{ rowId: string; player: number } | null>(null);
@@ -151,6 +154,11 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
           return fix ? [{ row, ...fix, wrong: sheet.values[row.id][fix.player] !== null }] : [];
         })
       : [];
+  // 낸 카드로 계산하는 게임(로스트 시티, 플립7): 아직 다 적지 않은 첫 라운드를 계산한다
+  const cardPad = scoring.type === 'rounds' && scoring.helper ? CARD_PADS[scoring.helper] : null;
+  const openRound = cardPad && sheet?.rows.find((r) => sheet.values[r.id].some((v) => v === null));
+  const target = scoring.type === 'rounds' ? scoring.target : undefined;
+  const reached = sheet && target ? reachedTarget(sheet, target) : [];
   const tieBreaks = (scoring.type === 'categories' && scoring.tieBreaks) || [];
   const tied = tiedLeaders(ranks);
   // 행 id → 색 띠. 시트에는 저장하지 않고 게임 정의에서 매번 읽는다(저장 형식 v1 유지)
@@ -306,18 +314,27 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
   }
 
   if (helping) {
+    const helper = {
+      players: sheet.players,
+      scores: sheet.values[helping],
+      onSave: (scores: (number | null)[]) => {
+        change(scores.reduce((s, v, p) => setValue(s, helping, p, v), sheet), sheet);
+        setHelping(null);
+      },
+      onCancel: () => setHelping(null),
+    };
     return (
       <section class="sheet pad">
         {padHead(sheet.startedAt)}
-        <ScienceHelper
-          players={sheet.players}
-          scores={sheet.values[helping]}
-          onSave={(scores) => {
-            change(scores.reduce((s, v, p) => setValue(s, helping, p, v), sheet), sheet);
-            setHelping(null);
-          }}
-          onCancel={() => setHelping(null)}
-        />
+        {cardPad ? (
+          <CardHelper
+            {...helper}
+            pad={cardPad}
+            title={`${sheet.rows.find((r) => r.id === helping)?.label} 점수 계산`}
+          />
+        ) : (
+          <ScienceHelper {...helper} />
+        )}
       </section>
     );
   }
@@ -455,6 +472,16 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
         <p class="notice" role="status">
           정수만 적을 수 있어 적기 전 점수로 되돌렸습니다. 음수는 -30처럼 적습니다.
         </p>
+      )}
+      {target && reached.length > 0 && (
+        <p class="notice" role="status">
+          {reached.map((p) => sheet.players[p]).join(', ')}: {target}점을 채웠습니다. 게임 종료를 누르면 결과를 기록합니다.
+        </p>
+      )}
+      {openRound && (
+        <div class="fixes">
+          <button onClick={() => setHelping(openRound.id)}>{openRound.label} 카드로 계산</button>
+        </div>
       )}
       {fixes.length > 0 && (
         <div class="fixes">

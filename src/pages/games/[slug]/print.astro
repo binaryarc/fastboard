@@ -67,7 +67,7 @@ const sub = sheet.kind === 'table' ? (sheet.subColumns ?? []) : [];
           <thead>
             <tr>
               <th rowspan={sub.length ? 2 : 1} class="row-head">
-                {sub.length ? '라운드' : '이름 →'}
+                {sub.length ? (sheet.rowHead ?? '라운드') : '이름 →'}
               </th>
               {cols.map(() => (
                 <th colspan={sub.length || 1} class="name-cell" />

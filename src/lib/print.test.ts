@@ -122,3 +122,27 @@ describe('printSheetOf — 티츄', () => {
     expect(sheet.rows.length).toBeGreaterThanOrEqual(12);
   });
 });
+
+describe('printSheetOf — 카드로 계산하는 라운드형', () => {
+  it('로스트 시티는 색마다 한 줄, 두 사람의 3라운드를 한 표에 적고 두 판을 넣는다', () => {
+    const sheet = printSheetOf({
+      ...base,
+      players: { min: 2, max: 2 },
+      scoring: { type: 'rounds', defaultRounds: 3, helper: 'lost-cities' },
+    });
+    if (sheet.kind !== 'table') throw new Error('표가 아님');
+    expect(sheet.playerColumns).toBe(2);
+    expect(sheet.subColumns).toEqual(['1라운드', '2라운드', '3라운드']);
+    expect(sheet.rows.map((r) => r.label)).toEqual(['노랑', '파랑', '하양', '초록', '빨강', '보라', '합계']);
+    expect(sheet.rowHead).toBe('탐험');
+    expect(sheet.games).toBe(2);
+    expect(sheet.notes.join(' ')).toMatch(/20.*8장/);
+  });
+
+  it('플립7은 라운드 줄을 그대로 쓰고 계산 순서와 끝나는 점수를 적어 준다', () => {
+    const sheet = printSheetOf({ ...base, scoring: { type: 'rounds', defaultRounds: 6, helper: 'flip-seven', target: 200 } });
+    if (sheet.kind !== 'table') throw new Error('표가 아님');
+    expect(sheet.rows).toHaveLength(11);
+    expect(sheet.notes.join(' ')).toMatch(/두 배.*200점/);
+  });
+});
