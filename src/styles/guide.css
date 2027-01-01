@@ -16,7 +16,7 @@
 }
 .guide section { scroll-margin-top: var(--head-h); }
 .guide-tabs {
-  position: sticky; top: var(--head-h); z-index: 10; display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; gap: 4px;
+  position: sticky; top: var(--head-h); z-index: 10; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: end; gap: 4px;
   padding: 6px 10px 0; background: var(--box);
 }
 .guide-tabs > * { margin: 0; padding: 12px 4px 11px; text-align: center; font: 400 1.05rem/1 var(--display); }

@@ -508,7 +508,7 @@ describe('과학 점수 계산(세븐 원더스)', () => {
 });
 
 describe('낸 카드로 계산', () => {
-  const game = (helper: 'lost-cities' | 'flip-seven', defaultRounds: number, target?: number) => ({
+  const game = (helper: 'lost-cities' | 'flip-seven' | 'rummikub', defaultRounds: number, target?: number) => ({
     ...props,
     scoring: { type: 'rounds' as const, defaultRounds, helper, target },
   });
@@ -563,6 +563,20 @@ describe('낸 카드로 계산', () => {
     typeScore('플레이어 2 2라운드', '20');
     expect(screen.queryByText(/한 라운드 더/)).toBeNull();
     expect(screen.getByText(/게임 종료를 누르면/)).toBeTruthy();
+  });
+
+  it('루미큐브: 남은 타일을 누르면 승자 점수까지 한 번에 들어간다', () => {
+    start(game('rummikub', 2));
+    press('1라운드 타일로 계산');
+    const save = () => screen.getByRole('button', { name: '점수표에 넣기' });
+    // 아무도 누르지 않으면 누가 이겼는지 알 수 없다
+    expect(save().hasAttribute('disabled')).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: /^플레이어 2/ }));
+    press('7', '7', '조커', '4');
+    press('4 빼기');
+    expect(screen.getByText(/플레이어 1.*\+44점/)).toBeTruthy();
+    fireEvent.click(save());
+    expect([cell('플레이어 1 1라운드'), cell('플레이어 2 1라운드')]).toEqual(['44', '-44']);
   });
 
   it('카드 판이 없는 라운드형 게임에는 버튼이 없다', () => {

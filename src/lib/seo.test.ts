@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
-import { guideIntro, guideMeta, printMeta, searchNames, sheetMeta } from './seo';
+import { guideIntro, guideMeta, printMeta, searchNames, sheetMeta, timerMeta } from './seo';
 
 const yacht = {
   name: '요트 다이스',
@@ -124,5 +124,26 @@ describe('카드로 계산하는 점수표 문구', () => {
     expect(meta('lost-cities').description).toMatch(/카드를 누르면/);
     expect(meta('flip-seven').description).toMatch(/카드를 누르면/);
     expect(meta('uno').description).toMatch(/항목별 점수만/);
+  });
+});
+
+describe('루미큐브 검색 문구', () => {
+  const rummikub = { ...yacht, name: '루미큐브', nameEn: 'Rummikub', aliases: [], scoring: { type: 'rounds', helper: 'rummikub' } };
+  const withTips = { ...rummikub, hasTips: true };
+
+  it('잘하는 법이 있는 게임은 제목과 첫 문단에 그 말을 넣는다', () => {
+    expect(guideMeta(withTips).title).toContain('잘하는 법');
+    expect(guideIntro(withTips)).toContain('잘하는 법');
+    expect(guideMeta(rummikub).title).not.toContain('잘하는 법');
+  });
+
+  it('타이머 제목은 게임 이름과 타이머로 시작하고, 설명에 제한 시간과 쓰는 법을 넣는다', () => {
+    const { title, description } = timerMeta(rummikub, 60);
+    expect(title.startsWith('루미큐브 타이머')).toBe(true);
+    for (const kw of ['1분', '설치 없이', 'Rummikub']) expect(description).toContain(kw);
+  });
+
+  it('점수표 설명은 남은 타일로 계산한다고 알려 준다', () => {
+    expect(sheetMeta(rummikub).description).toContain('남은 타일');
   });
 });

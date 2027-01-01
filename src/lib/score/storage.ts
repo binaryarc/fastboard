@@ -39,6 +39,7 @@ export const HISTORY_LIMIT = 10;
 const PREFIX = 'fastboard:v1';
 const sessionKey = (gameId: string) => `${PREFIX}:session:${gameId}`;
 const HISTORY_KEY = `${PREFIX}:history`;
+const timerKey = (gameId: string) => `${PREFIX}:timer:${gameId}`;
 const NAMES_KEY = `${PREFIX}:names`;
 
 function read<T>(kv: KV, key: string): T | null {
@@ -132,6 +133,21 @@ export function saveNames(kv: KV, names: string[]): void {
 export function loadNames(kv: KV): string[] | null {
   const n = read<unknown>(kv, NAMES_KEY);
   return Array.isArray(n) && n.length > 0 && n.every((x) => typeof x === 'string') ? n : null;
+}
+
+/** 차례 타이머 설정(TurnTimer.tsx). 흐르는 시간은 저장하지 않는다 */
+export interface TimerSettings {
+  seconds: number;
+  sound: boolean;
+}
+
+export function saveTimer(kv: KV, gameId: string, settings: TimerSettings): boolean {
+  return write(kv, timerKey(gameId), settings);
+}
+
+export function loadTimer(kv: KV, gameId: string): TimerSettings | null {
+  const t = read<TimerSettings>(kv, timerKey(gameId));
+  return t && Number.isInteger(t.seconds) && t.seconds > 0 && typeof t.sound === 'boolean' ? t : null;
 }
 
 /**

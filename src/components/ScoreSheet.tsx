@@ -1,5 +1,5 @@
 // 점수표 UI(Preact island). 계산은 lib/score/engine, 저장은 lib/score/storage에만 위임한다.
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useMemo, useRef, useState } from 'preact/hooks';
 import {
   MAX_PLAYERS,
   addRound,
@@ -32,6 +32,7 @@ import RecentGames, { keepResult } from './RecentGames';
 import ScienceHelper from './ScienceHelper';
 import ShareResult from './ShareResult';
 import { useStored } from './useStored';
+import { useWakeLock } from './useWakeLock';
 
 interface Props {
   gameId: string;
@@ -46,26 +47,6 @@ interface Done {
   entry: HistoryEntry;
   archived: boolean;
   tieBroken: boolean;
-}
-
-/** 플레이 중 화면 꺼짐 방지. 미지원 브라우저는 조용히 무시 */
-export function useWakeLock(active: boolean) {
-  useEffect(() => {
-    if (!active || !('wakeLock' in navigator)) return;
-    let lock: WakeLockSentinel | null = null;
-    const acquire = () =>
-      navigator.wakeLock
-        .request('screen')
-        .then((l) => (lock = l))
-        .catch(() => {});
-    const onVisible = () => document.visibilityState === 'visible' && acquire();
-    acquire();
-    document.addEventListener('visibilitychange', onVisible);
-    return () => {
-      document.removeEventListener('visibilitychange', onVisible);
-      lock?.release().catch(() => {});
-    };
-  }, [active]);
 }
 
 export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxPlayers }: Props) {
@@ -154,7 +135,7 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
           return fix ? [{ row, ...fix, wrong: sheet.values[row.id][fix.player] !== null }] : [];
         })
       : [];
-  // 낸 카드로 계산하는 게임(로스트 시티, 플립7): 아직 다 적지 않은 첫 라운드를 계산한다
+  // 낸 카드나 남은 타일로 계산하는 게임(로스트 시티, 플립7, 루미큐브): 아직 다 적지 않은 첫 라운드를 계산한다
   const cardPad = scoring.type === 'rounds' && scoring.helper ? CARD_PADS[scoring.helper] : null;
   const openRound = cardPad && sheet?.rows.find((r) => sheet.values[r.id].some((v) => v === null));
   const target = scoring.type === 'rounds' ? scoring.target : undefined;
@@ -483,7 +464,7 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
       )}
       {openRound && (
         <div class="fixes">
-          <button onClick={() => setHelping(openRound.id)}>{openRound.label} 카드로 계산</button>
+          <button onClick={() => setHelping(openRound.id)}>{openRound.label} {cardPad?.by} 계산</button>
         </div>
       )}
       {fixes.length > 0 && (

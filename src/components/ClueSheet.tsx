@@ -23,7 +23,7 @@ import {
 import { clearNotes, loadNotes, saveNotes } from '../lib/score/storage';
 import PlayerEditor from './PlayerEditor';
 import PlayerNames, { rememberNames } from './PlayerNames';
-import { useWakeLock } from './ScoreSheet';
+import { useWakeLock } from './useWakeLock';
 import { useStored } from './useStored';
 
 const GAME_ID = 'clue';

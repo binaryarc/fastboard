@@ -56,6 +56,13 @@ describe('한국어판과 다른 판의 차이', () => {
     expect(block.notes.join(' ')).toContain('다음 차례부터');
   });
 
+  it('루미큐브: 타일 개수를 합이 맞게 알려 준다', () => {
+    const { setupNotes, timer } = JSON.parse(guide('rummikub'));
+    const t = JSON.stringify(setupNotes);
+    for (const n of ['106', '104', '26', '8개', '78개', '64개', '50개', '160']) expect(t).toContain(n);
+    expect(timer.seconds).toBe(60);
+  });
+
   it('티츄: 라운드가 끝날 때 남은 트릭을 누가 갖는지 알려 준다', () => {
     expect(guide('tichu')).toContain('3등');
   });

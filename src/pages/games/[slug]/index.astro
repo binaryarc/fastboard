@@ -11,6 +11,7 @@ import { guideIntro, guideMeta } from '../../../lib/seo';
 import SetupFigure from '../../../components/SetupFigure.astro';
 import { DIFFICULTY_LABEL, playersText } from '../../../lib/recommend';
 import { scoreTabName, sheetNameOf } from '../../../lib/sheet';
+import { secondsText } from '../../../lib/timer';
 import '../../../styles/guide.css';
 
 export async function getStaticPaths() {
@@ -24,11 +25,13 @@ const g = game.data;
 const demo = await getEntry('demos', game.id);
 const sheetName = sheetNameOf(g.scoring);
 const url = (p: string) => new URL(p, Astro.site).href;
-const meta = guideMeta(g);
+const seo = { ...g, hasTips: g.tips !== undefined };
+const meta = guideMeta(seo);
 const tabs = [
   { id: 'setup', name: '세팅' },
   { id: 'flow', name: '진행 순서' },
   { id: 'score', name: scoreTabName(g.scoring) },
+  ...(g.tips ? [{ id: 'tips', name: '잘하는 법' }] : []),
 ];
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -63,8 +66,9 @@ const jsonLd = {
     </dl>
   </div>
   {g.buyUrl && <p class="ad-notice">{AFFILIATE_NOTICE}</p>}
-  <p>{g.summary} {guideIntro(g)}</p>
+  <p>{g.summary} {guideIntro(seo)}</p>
   <a class="button primary block" href={`/games/${game.id}/score/`}>{g.name} {sheetName} 열기</a>
+  {g.timer && <a class="button block" href={`/games/${game.id}/timer/`}>{secondsText(g.timer.seconds)} 차례 타이머</a>}
   {demo && <DemoPlayer client:visible gameName={g.name} demo={demo.data} />}
   {g.buyUrl && (
     <a class="button block buy-button no-print" href={g.buyUrl} rel="sponsored nofollow noopener" target="_blank">
@@ -96,6 +100,7 @@ const jsonLd = {
           {g.setup.map((s) => <li><label><input type="checkbox" /><span><Emphasis text={s} /></span></label></li>)}
         </ol>
       </div>
+      {g.setupNotes?.map((b) => <GuideBlock block={b} />)}
     </section>
 
     <section id="flow">
@@ -111,5 +116,14 @@ const jsonLd = {
         <p class="print-link"><a href={`/games/${game.id}/print/`}>종이에 인쇄할 빈 {sheetName} (PDF 저장)</a></p>
       </div>
     </section>
+
+    {
+      g.tips && (
+        <section id="tips">
+          <GuideTabs tabs={tabs} current="tips" />
+          {g.tips.map((b) => <GuideBlock block={b} />)}
+        </section>
+      )
+    }
   </div>
 </Base>

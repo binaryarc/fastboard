@@ -21,7 +21,7 @@ import {
 } from '../lib/notes/decrypto';
 import { clearNotes, loadNotes, saveNotes } from '../lib/score/storage';
 import NumberInput from './NumberInput';
-import { useWakeLock } from './ScoreSheet';
+import { useWakeLock } from './useWakeLock';
 import { useStored } from './useStored';
 
 const GAME_ID = 'decrypto';

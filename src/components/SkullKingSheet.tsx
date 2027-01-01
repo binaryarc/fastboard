@@ -22,7 +22,7 @@ import NumberInput from './NumberInput';
 import PlayerEditor from './PlayerEditor';
 import PlayerNames, { rememberNames } from './PlayerNames';
 import RecentGames, { keepResult } from './RecentGames';
-import { useWakeLock } from './ScoreSheet';
+import { useWakeLock } from './useWakeLock';
 import ShareResult from './ShareResult';
 import { useStored } from './useStored';
 

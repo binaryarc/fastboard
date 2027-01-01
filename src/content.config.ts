@@ -89,8 +89,14 @@ const games = defineCollection({
     difficulty: z.union([z.literal(1), z.literal(2), z.literal(3)]),
     summary: z.string().max(160),
     setup: z.array(z.string()).min(1),
+    // 세팅 순서 아래에 붙는 구성물 설명(타일 개수처럼 따로 찾는 내용)
+    setupNotes: z.array(block).optional(),
     flow: z.array(block).min(1),
     scoringNotes: z.array(block).min(1),
+    // "잘하는 법" 탭. 규칙에서 따져 볼 수 있는 내용만 적는다
+    tips: z.array(block).min(1).optional(),
+    // 차례마다 제한 시간이 있는 게임의 타이머(/games/<slug>/timer/). late는 시간을 넘겼을 때의 규칙
+    timer: z.object({ seconds: z.number().int().positive(), late: z.array(z.string()).min(1) }).optional(),
     images: z
       .array(
         z.object({
@@ -125,7 +131,7 @@ const games = defineCollection({
         // 한 라운드의 합이 늘 0인 게임(루미큐브). 승자 점수를 계산해 넣는 버튼이 나온다
         zeroSum: z.boolean().optional(),
         // 낸 카드를 눌러 라운드 점수를 계산하는 화면(CardHelper.tsx). 카드 구성은 lib/score/cards.ts
-        helper: z.enum(['lost-cities', 'flip-seven']).optional(),
+        helper: z.enum(['lost-cities', 'flip-seven', 'rummikub']).optional(),
         // 누군가 이 점수 이상이 된 라운드에 끝나는 게임. 점수표가 끝낼 때를 알려 준다
         target: z.number().int().positive().optional(),
       }),

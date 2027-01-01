@@ -1,6 +1,6 @@
-// 낸 카드를 눌러 라운드 점수를 계산하는 카드 판(ADR-004). 화면은 CardHelper.tsx, 점수식은 engine.ts
+// 낸 카드나 남은 타일을 눌러 라운드 점수를 계산하는 판(ADR-004). 화면은 CardHelper.tsx, 점수식은 engine.ts
 import type { PIECE_COLORS } from '../demo';
-import { expeditionScore, flipSevenScore, type CardGame } from './engine';
+import { expeditionScore, flipSevenScore, rummikubRound, type CardGame } from './engine';
 
 export interface Card {
   id: string;
@@ -8,6 +8,8 @@ export interface Card {
   label: string;
   /** 화면 낭독기가 읽는 이름 */
   name: string;
+  /** 똑같은 것이 여러 개면 모두 합친 개수. 누를 때마다 하나씩 더하고, 아래 목록에서 뺀다 */
+  copies?: number;
 }
 
 export interface CardGroup {
@@ -21,6 +23,8 @@ export interface CardGroup {
 
 export interface CardPad {
   guide: string;
+  /** 단추 글자 "1라운드 카드로 계산"의 가운데 말 */
+  by: '카드로' | '타일로';
   groups: CardGroup[];
   /** 한 장뿐인 카드라 한 사람만 낼 수 있다 */
   unique?: boolean;
@@ -28,7 +32,10 @@ export interface CardPad {
   limit?: { group: number; max: number };
   /** 누르면 다른 카드를 모두 빼고 0점이 되는 버튼 */
   zero?: Card;
+  /** 한 사람이 누른 것의 점수. round가 있으면 남은 합이다 */
   score: (held: string[]) => number;
+  /** 모두의 합을 견줘야 점수가 나오는 게임(루미큐브). 아직 정할 수 없으면 null */
+  round?: (sums: number[]) => (number | null)[];
 }
 
 const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
@@ -72,12 +79,14 @@ const MODIFIERS: CardGroup = {
 
 export const CARD_PADS: Record<CardGame, CardPad> = {
   'lost-cities': {
+    by: '카드로',
     guide: '탐험마다 자기 앞에 놓은 카드를 모두 누르세요. 탐험 비용 20점, 연구 카드 배수, 8장 보너스까지 계산합니다.',
     groups: expeditions,
     unique: true,
     score: (held) => expeditions.reduce((sum, g) => sum + g.score!(held), 0),
   },
   'flip-seven': {
+    by: '카드로',
     guide: '라운드가 끝났을 때 자기 앞에 있는 카드를 모두 누르세요.',
     groups: [NUMBERS, MODIFIERS],
     limit: { group: 0, max: 7 },
@@ -85,19 +94,44 @@ export const CARD_PADS: Record<CardGame, CardPad> = {
     score: (held) =>
       held.includes('bust') ? 0 : flipSevenScore(valuesOf(held, 'n'), valuesOf(held, 'p'), held.includes('x2')),
   },
+  rummikub: {
+    by: '타일로',
+    guide: '받침대에 남은 타일을 모두 누르세요. 색은 상관없습니다. 타일을 다 낸 사람은 비워 둡니다.',
+    groups: [
+      {
+        label: '남은 타일',
+        hint: '조커는 30점',
+        cards: [
+          ...range(1, 13).map((n) => ({ id: `t${n}`, label: `${n}`, name: `${n}`, copies: 8 })),
+          { id: 'joker', label: '조커', name: '조커', copies: 2 },
+        ],
+      },
+    ],
+    score: (held) =>
+      valuesOf(held, 't').reduce((a, b) => a + b, 0) + held.filter((id) => id === 'joker').length * 30,
+    round: rummikubRound,
+  },
 };
 
 /** 카드를 누르거나 뺀다. 0점 버튼은 다른 카드와 함께 있을 수 없다 */
 export function toggleCard(pad: CardPad, held: string[], id: string): string[] {
+  if (pad.groups.some((g) => g.cards.some((c) => c.id === id && c.copies))) return [...held, id];
   if (held.includes(id)) return held.filter((h) => h !== id);
   if (id === pad.zero?.id) return [id];
   return [...held.filter((h) => h !== pad.zero?.id), id];
 }
 
+/** 여러 번 누른 것 가운데 하나만 뺀다 */
+export const removeCard = (held: string[], index: number): string[] => held.filter((_, i) => i !== index);
+
 /** player가 지금 누를 수 없는 카드 */
 export function blockedCards(pad: CardPad, hands: string[][], player: number): Set<string> {
   const mine = hands[player];
   const blocked = new Set(pad.unique ? hands.flatMap((h, i) => (i === player ? [] : h)) : []);
+  const all = hands.flat();
+  for (const c of pad.groups.flatMap((g) => g.cards)) {
+    if (c.copies && all.filter((id) => id === c.id).length >= c.copies) blocked.add(c.id);
+  }
   if (pad.limit) {
     const ids = pad.groups[pad.limit.group].cards.map((c) => c.id);
     if (ids.filter((id) => mine.includes(id)).length >= pad.limit.max) {

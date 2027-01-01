@@ -1,0 +1,61 @@
+---
+// 차례 타이머. 차례마다 제한 시간이 있는 게임(JSON의 timer)에만 만든다.
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Emphasis from '../../../components/Emphasis.astro';
+import TurnTimer from '../../../components/TurnTimer';
+import Base from '../../../layouts/Base.astro';
+import { timerMeta } from '../../../lib/seo';
+import { sheetNameOf } from '../../../lib/sheet';
+import { secondsText } from '../../../lib/timer';
+
+export async function getStaticPaths() {
+  const games = await getCollection('games', (g) => g.data.timer !== undefined);
+  return games.map((game) => ({ params: { slug: game.id }, props: { game } }));
+}
+
+const { game } = Astro.props as { game: CollectionEntry<'games'> };
+const g = game.data;
+const { seconds, late } = g.timer!;
+const meta = timerMeta(g, seconds);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: `${g.name} 차례 타이머`,
+  applicationCategory: 'GameApplication',
+  operatingSystem: 'Any',
+  inLanguage: 'ko',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' },
+  url: new URL(`/games/${game.id}/timer/`, Astro.site).href,
+};
+---
+
+<Base
+  theme={game.id}
+  image={`/images/games/${game.id}/og.jpg`}
+  title={meta.title}
+  description={meta.description}
+  jsonLd={jsonLd}
+>
+  <div class="lid">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="/games/">게임</a> › <a href={`/games/${game.id}/`}>{g.name}</a> › 차례 타이머
+    </nav>
+    <h1>{g.name} 차례 타이머</h1>
+  </div>
+  <TurnTimer
+    client:load
+    gameId={game.id}
+    seconds={seconds}
+    minPlayers={g.players.min}
+    maxPlayers={g.players.max}
+    late={late}
+  />
+  <ul class="sheet-links">
+    <li><a href={`/games/${game.id}/score/`}>{g.name} {sheetNameOf(g.scoring)}</a></li>
+    <li><a href={`/games/${game.id}/`}>{g.name} 세팅·진행 방법 보기</a></li>
+  </ul>
+  <h2>{g.name} 제한 시간은 {secondsText(seconds)}</h2>
+  <p>한 사람이 한 차례를 {secondsText(seconds)} 안에 마쳐야 합니다. 시간을 넘기면 이렇게 합니다.</p>
+  <ul>{late.map((l) => <li><Emphasis text={l} /></li>)}</ul>
+  <p class="muted">휴대폰을 가운데 두고, 차례를 마친 사람이 큰 단추를 누르세요. 어린이나 처음 하는 사람이 있으면 시간을 늘려도 됩니다.</p>
+</Base>

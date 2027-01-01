@@ -230,11 +230,35 @@ figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 6px; line-heigh
 }
 .card-keys button[aria-pressed='true'], .card-zero button[aria-pressed='true'] { background: var(--pc); border-color: var(--ink); color: var(--on); font-weight: 700; }
 .card-keys button:disabled { opacity: 0.35; }
+.card-keys.tiles { grid-template-columns: repeat(5, 1fr); }
+/* 누른 타일 목록. 하나씩 눌러 뺀다 */
+.held { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+.held button { min-width: 44px; min-height: 44px; padding: 0 10px; border-color: var(--ink); background: #fbf6e6; font-weight: 700; font-variant-numeric: tabular-nums; }
+.held button span { color: var(--muted); font-weight: 400; }
+.round-winner { font-weight: 700; color: var(--action); }
 .card-group.c-white { --pc: #cfd3cc; --on: #1d2422; }
 .card-zero { --on: #fff; margin-bottom: 4px; }
 .card-zero button { width: 100%; }
 .fixes { display: grid; gap: 8px; margin-top: 12px; }
 .fixes button { min-height: var(--tap); padding: 8px 14px; font-size: 0.95rem; text-align: left; justify-content: flex-start; border-color: var(--action); color: var(--action); }
+
+/* 차례 타이머: 큰 단추 하나가 시계이자 넘기는 단추다. 멀리서도 보이게 상태마다 바탕색을 통째로 바꾼다 */
+.choices-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.choices-row button[aria-pressed='true'] { background: var(--action); border-color: var(--action); color: #fff; }
+.turn {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; overflow: hidden;
+  width: 100%; min-height: min(44dvh, 420px); margin-top: 8px; padding: 16px 12px 40px; border: 0; background: var(--mat); color: #fff; touch-action: manipulation;
+}
+.turn[data-state='warn'] { background: #f4cc2f; color: #241c00; }
+.turn[data-state='over'] { background: #b3261e; }
+.turn[data-state='stop'] { background: #565c58; }
+.turn-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.6rem; font-weight: 700; }
+.turn-left { font: 400 clamp(6rem, 34vw, 11rem)/1 var(--display); font-variant-numeric: tabular-nums; }
+.turn-hint { font-size: 1rem; font-weight: 400; }
+.turn-bar { position: absolute; inset: auto 16px 16px; height: 10px; background: rgb(0 0 0 / 0.28); }
+.turn-bar span { display: block; height: 100%; background: currentColor; }
+.timer .notice { margin-top: 12px; }
+.timer .notice ul { margin: 6px 0 0; padding-left: 1.2rem; }
 
 /* 합계 줄: 두 줄 괘선, 우승자는 빨간 펜 동그라미 */
 .pad tfoot th, .pad tfoot td { border-top: 4px double var(--ink); }

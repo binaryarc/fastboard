@@ -64,13 +64,15 @@ interface GuideGame {
   name: string;
   flow: GuideBlock[];
   scoringNotes: GuideBlock[];
+  setupNotes?: GuideBlock[];
+  tips?: GuideBlock[];
 }
 
 /** 게임 데이터 밖에서 제목 글꼴로 그리는 문구. 화면의 h1·상자 글자를 바꾸면 여기도 고친다(guide.test.ts가 확인) */
 const DISPLAY_TEXTS = [
   'fastboard', '보드게임 점수표, 휴대폰에 바로 적으세요', '게임별 점수표와 룰', '이어하기', '게임 목록', '범용 점수표',
   '오늘 뭐 하지? 게임 추천', '추천 게임', '조건을 조금 벗어나는 게임', '할 수 있는 게임', '개인정보처리방침', '페이지를 찾을 수 없어요',
-  '인쇄용 점수표 노트 시트 추리 노트',
+  '인쇄용 점수표 노트 시트 추리 노트', '차례 타이머', '잘하는 법',
 ];
 
 /** 제목 글꼴로 그리는 글자 모음. 글꼴 파일에는 이 글자만 넣는다(scripts/gen-font.mjs) */
@@ -78,7 +80,7 @@ export function displayChars(games: GuideGame[]): Set<string> {
   const texts = ['0123456789~+−-×·.,?!()% 명분세부터약', '세팅진행 순서점수 계산승패 확인하나씩 확인하며 놓기', '난이도 쉬움보통어려움', 'OX', ...DISPLAY_TEXTS];
   for (const g of games) {
     texts.push(g.name);
-    for (const b of [...g.flow, ...g.scoringNotes]) {
+    for (const b of [...g.flow, ...g.scoringNotes, ...(g.setupNotes ?? []), ...(g.tips ?? [])]) {
       const pieces = [
         ...(b.examples ?? []).flatMap((e) => e.rows.flat()),
         ...(b.choices ?? []).map((c) => c.piece),

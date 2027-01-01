@@ -22,7 +22,7 @@ export type ScoringDef =
     };
 
 /** 카드 판이 있는 게임 */
-export type CardGame = 'lost-cities' | 'flip-seven';
+export type CardGame = 'lost-cities' | 'flip-seven' | 'rummikub';
 
 export interface Category {
   id: string;
@@ -247,6 +247,18 @@ export function expeditionScore(numbers: number[], research: number): number {
 export function flipSevenScore(numbers: number[], plus: number[], double: boolean): number {
   const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
   return sum(numbers) * (double ? 2 : 1) + sum(plus) + (numbers.length >= 7 ? 15 : 0);
+}
+
+/**
+ * 루미큐브 한 판. 받침대에 남은 합이 가장 작은 사람이 승자이고, 나머지는 승자와의 차이만큼 잃고 승자는 그 합을 얻는다.
+ * 타일을 다 낸 사람이 있으면 그 사람의 합이 0이라 같은 식이 된다. 가장 작은 사람이 여럿인 경우는 룰북에 없어 정하지 않는다(null).
+ * 근거: 영문 룰북(2019) 4쪽
+ */
+export function rummikubRound(left: number[]): (number | null)[] {
+  const low = Math.min(...left);
+  if (left.filter((v) => v === low).length !== 1) return left.map(() => null);
+  const won = left.reduce((sum, v) => sum + v - low, 0);
+  return left.map((v) => (v === low ? won : low - v));
 }
 
 /** 라운드를 모두 적었을 때 끝나는 점수(target)에 닿은 사람들의 번호. 적는 중이면 빈 배열 */

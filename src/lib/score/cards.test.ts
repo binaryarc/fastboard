@@ -1,7 +1,7 @@
 // 낸 카드를 눌러 점수를 계산하는 규칙(로스트 시티, 플립7). 근거: docs/CONTENT_GUIDE.md "룰 검수 기준"
 import { describe, expect, it } from 'vitest';
-import { CARD_PADS, blockedCards, toggleCard } from './cards';
-import { expeditionScore, flipSevenScore } from './engine';
+import { CARD_PADS, blockedCards, removeCard, toggleCard } from './cards';
+import { expeditionScore, flipSevenScore, rummikubRound } from './engine';
 
 describe('로스트 시티 탐험 점수', () => {
   it('룰북 예시: 다섯 탐험의 합이 18점이다', () => {
@@ -96,5 +96,42 @@ describe('카드 판: 플립7', () => {
 
   it('한 번 더 누르면 카드가 빠진다', () => {
     expect(toggleCard(pad, ['n5', 'n6'], 'n5')).toEqual(['n6']);
+  });
+});
+
+describe('루미큐브 한 판 점수', () => {
+  it('룰북 점수표 예시와 같다: 나머지는 남은 합만큼 잃고 승자가 모두 받는다', () => {
+    expect(rummikubRound([0, 5, 16, 3])).toEqual([24, -5, -16, -3]);
+  });
+
+  it('더미가 떨어져 끝나면 가장 적게 남은 사람이 이기고, 나머지는 그 사람과의 차이만큼 잃는다', () => {
+    expect(rummikubRound([12, 5, 30])).toEqual([-7, 32, -25]);
+  });
+
+  it('가장 적게 남은 사람이 한 명이 아니면 점수를 정하지 않는다', () => {
+    expect(rummikubRound([0, 0, 9])).toEqual([null, null, null]);
+    expect(rummikubRound([7, 7, 9])).toEqual([null, null, null]);
+  });
+});
+
+describe('타일 판: 루미큐브', () => {
+  const pad = CARD_PADS.rummikub;
+  const press = (...ids: string[]) => ids.reduce((held, id) => toggleCard(pad, held, id), [] as string[]);
+
+  it('1~13과 조커가 있고, 같은 숫자를 여러 번 누르면 그만큼 더한다', () => {
+    expect(pad.groups[0].cards.map((c) => c.label)).toEqual([...Array.from({ length: 13 }, (_, i) => `${i + 1}`), '조커']);
+    expect(pad.score(press('t4', 't7'))).toBe(11);
+    expect(pad.score(press('t7', 't7', 't7'))).toBe(21);
+    expect(pad.score(press('joker', 't1'))).toBe(31);
+  });
+
+  it('잘못 누른 타일은 하나만 뺀다', () => {
+    expect(removeCard(press('t7', 't4', 't7'), 0)).toEqual(['t4', 't7']);
+  });
+
+  it('같은 숫자는 모두 합쳐 8개, 조커는 2개까지만 누를 수 있다', () => {
+    expect(blockedCards(pad, [['joker'], ['joker']], 0).has('joker')).toBe(true);
+    expect(blockedCards(pad, [['joker'], []], 0).has('joker')).toBe(false);
+    expect(blockedCards(pad, [Array(5).fill('t9'), Array(3).fill('t9')], 1).has('t9')).toBe(true);
   });
 });
