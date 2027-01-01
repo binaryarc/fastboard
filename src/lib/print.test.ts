@@ -143,6 +143,6 @@ describe('printSheetOf — 카드로 계산하는 라운드형', () => {
     const sheet = printSheetOf({ ...base, scoring: { type: 'rounds', defaultRounds: 6, helper: 'flip-seven', target: 200 } });
     if (sheet.kind !== 'table') throw new Error('표가 아님');
     expect(sheet.rows).toHaveLength(11);
-    expect(sheet.notes.join(' ')).toMatch(/두 배.*200점/);
+    expect(sheet.notes.join(' ')).toMatch(/두 배.*200점.*동점이면 모두 한 라운드 더/);
   });
 });

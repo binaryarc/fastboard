@@ -106,7 +106,7 @@ export function printSheetOf(g: PrintGameInput): PrintSheet {
         ...(s.helper === 'flip-seven'
           ? ['숫자 합을 구하고, ×2 카드가 있으면 두 배로 한 뒤, 더하기 카드를 더합니다. 숫자 7장을 모았으면 15점을 더합니다.']
           : []),
-        ...(s.target ? [`누군가 ${s.target}점 이상이 된 라운드까지 하고, 점수가 가장 높은 사람이 이깁니다.`] : []),
+        ...(s.target ? [`누군가 ${s.target}점 이상이 된 라운드까지 하고, 점수가 가장 높은 사람이 이깁니다. 1위가 동점이면 모두 한 라운드 더 합니다.`] : []),
       ],
     };
   }

@@ -61,7 +61,7 @@ tags: [adr, architecture, decisions]
   - `categories[].helper`(`science`): 항목 이름 아래에 계산 화면을 여는 버튼을 붙인다(세븐 원더스 과학). 기호 개수로 `scienceScore`가 계산하고, "점수표에 넣기"를 눌러야 반영된다. 기호 개수는 저장하지 않는다. 근거 규칙: 공식 룰북(Repos Production 2020, 영문) 8쪽.
 - 추가(2026-12-31): 라운드형에 카드로 계산하기와 목표 점수를 둔다.
   - `rounds`의 `helper`(`lost-cities`, `flip-seven`): 앞에 놓인 카드를 누르면 라운드 점수를 계산하는 화면을 연다. 식은 `engine.ts`의 `expeditionScore`·`flipSevenScore`, 카드 구성은 `src/lib/score/cards.ts`에 둔다. "점수표에 넣기"를 눌러야 반영되고, 누른 카드는 저장하지 않는다. 점수를 직접 적어도 된다.
-  - `rounds`의 `target`: 누군가 이 점수 이상이 된 라운드에 안내한다(플립7 200점). 게임을 저절로 끝내지 않는다. 남은 사람의 점수를 아직 적는 중일 수 있어서다.
+  - `rounds`의 `target`: 누군가 이 점수 이상이 된 라운드에 안내한다(플립7 200점). 게임을 저절로 끝내지 않는다. 남은 사람의 점수를 아직 적는 중일 수 있어서다. 1위가 동점이면 모두 한 라운드 더 하라고 안내한다(플립7 [제작사 FAQ](https://theop.games/pages/flip-7-faqs)). 동점 규칙이 다른 게임에 `target`을 쓰게 되면 이 안내를 나눈다.
   - 근거 규칙: 로스트 시티 영문 룰북(Thames & Kosmos 2014), 플립7 영문 룰북(3.1).
   - 범용성 점검: 7원더스 대결은 스키마를 바꾸지 않고 `categories`와 `tieBreaks`만으로 표현했다.
 

@@ -475,7 +475,10 @@ export default function ScoreSheet({ gameId, gameName, scoring, minPlayers, maxP
       )}
       {target && reached.length > 0 && (
         <p class="notice" role="status">
-          {reached.map((p) => sheet.players[p]).join(', ')}: {target}점을 채웠습니다. 게임 종료를 누르면 결과를 기록합니다.
+          {/* 목표 점수에 닿은 공동 1위는 모두가 라운드를 더 해서 가린다(플립7 제작사 FAQ) */}
+          {tied.length > 0
+            ? `${tied.map((p) => sheet.players[p]).join(', ')}: ${target}점을 채운 공동 1위입니다. 승자가 나올 때까지 모두 한 라운드 더 합니다.`
+            : `${reached.map((p) => sheet.players[p]).join(', ')}: ${target}점을 채웠습니다. 게임 종료를 누르면 결과를 기록합니다.`}
         </p>
       )}
       {openRound && (

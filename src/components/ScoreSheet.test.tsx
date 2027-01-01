@@ -551,6 +551,20 @@ describe('낸 카드로 계산', () => {
     expect(screen.getByText(/플레이어 1.*200점/)).toBeTruthy();
   });
 
+  it('플립7: 200점을 넘은 1위가 여럿이면 끝내지 말고 한 라운드 더 하라고 알려 준다', () => {
+    start(game('flip-seven', 2, 200));
+    typeScore('플레이어 1 1라운드', '210');
+    typeScore('플레이어 2 1라운드', '210');
+    expect(screen.getByText(/공동 1위.*모두 한 라운드 더/)).toBeTruthy();
+    expect(screen.queryByText(/게임 종료를 누르면/)).toBeNull();
+
+    // 다음 라운드에서 승자가 가려지면 끝낼 때라고 알려 준다
+    typeScore('플레이어 1 2라운드', '10');
+    typeScore('플레이어 2 2라운드', '20');
+    expect(screen.queryByText(/한 라운드 더/)).toBeNull();
+    expect(screen.getByText(/게임 종료를 누르면/)).toBeTruthy();
+  });
+
   it('카드 판이 없는 라운드형 게임에는 버튼이 없다', () => {
     render(<ScoreSheet {...props} scoring={{ type: 'rounds', defaultRounds: 2 }} />);
     fireEvent.click(screen.getByText('시작'));
